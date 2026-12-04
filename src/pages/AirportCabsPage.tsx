@@ -14,8 +14,15 @@ import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { HomeBookingDraft, loadBookingDraft } from '../utils/bookingTransfer';
 import { LocationAutocompleteInput } from '../components/LocationAutocompleteInput';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const AirportCabsPage: React.FC = () => {
+  usePageSeo({
+    title: 'Vijayawada Airport Cabs & Hyderabad Shamshabad Airport Taxi Service | Amaravathi Car Travels',
+    description:
+      '24/7 Vijayawada Airport (Gannavaram VGA) cabs, Vijayawada airport taxi service, Hyderabad Airport cabs & Shamshabad Airport (RGIA) cab booking & airport rental cars from Vijayawada, Guntur, Tenali, Eluru, Machilipatnam & Nuzvid.',
+  });
+
   const location = useLocation();
   const navState = (location.state || null) as (Partial<HomeBookingDraft> & { fromHomeBooking?: boolean }) | null;
   const saved = loadBookingDraft();
@@ -85,10 +92,10 @@ export const AirportCabsPage: React.FC = () => {
             24/7 Airport Taxi Desk • Gannavaram (VGA) &amp; Hyderabad (RGIA)
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold">
-            On-Time Airport Pickup &amp; Drop Services
+            Vijayawada &amp; Shamshabad Airport Cabs &amp; Taxi Service
           </h1>
           <p className="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
-            Guaranteed doorstep airport transfers across Amaravati, Vijayawada, Guntur &amp; Mangalagiri with live flight tracking, 60-min free waiting, and zero surge pricing.
+            Guaranteed doorstep airport car travels across Vijayawada Airport (Gannavaram VGA) &amp; Hyderabad Shamshabad Airport (RGIA) — serving Vijayawada, Guntur, Tenali, Eluru, Machilipatnam &amp; Hyderabad with live flight tracking, 60-min free waiting, and zero surge pricing.
           </p>
         </div>
       </section>

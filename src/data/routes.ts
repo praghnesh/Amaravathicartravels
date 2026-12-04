@@ -34,8 +34,18 @@ export const HUB_LOCATIONS: HubLocation[] = [
   { id: 'visakhapatnam', name: 'Visakhapatnam (Vizag)', shortName: 'Visakhapatnam', coords: [17.6868, 83.2185], region: 'Coastal AP' },
   { id: 'bhadrachalam', name: 'Bhadrachalam Temple', shortName: 'Bhadrachalam', coords: [17.6688, 80.8936], region: 'Pilgrimage' },
   { id: 'chennai', name: 'Chennai', shortName: 'Chennai', coords: [13.0827, 80.2707], region: 'Tamil Nadu' },
-  { id: 'bangalore', name: 'Bengaluru (Bangalore)', shortName: 'Bangalore', coords: [12.9716, 77.5946], region: 'Karnataka' },
+  { id: 'bangalore', name: 'Bengaluru (Bangalore)', shortName: 'Bengaluru', coords: [12.9716, 77.5946], region: 'Karnataka' },
   { id: 'rajahmundry', name: 'Rajahmundry', shortName: 'Rajahmundry', coords: [17.0005, 81.804], region: 'East Godavari' },
+  { id: 'eluru', name: 'Eluru', shortName: 'Eluru', coords: [16.7107, 81.0952], region: 'Eluru District' },
+  { id: 'machilipatnam', name: 'Machilipatnam', shortName: 'Machilipatnam', coords: [16.1875, 81.1389], region: 'Krishna District' },
+  { id: 'nuzvid', name: 'Nuzvid (Nuzivid)', shortName: 'Nuzvid', coords: [16.7878, 80.8466], region: 'Eluru District' },
+  { id: 'ongole', name: 'Ongole', shortName: 'Ongole', coords: [15.5057, 80.0499], region: 'Prakasam District' },
+  { id: 'bhimavaram', name: 'Bhimavaram', shortName: 'Bhimavaram', coords: [16.5449, 81.5212], region: 'West Godavari' },
+  { id: 'tadepalligudem', name: 'Tadepalligudem', shortName: 'Tadepalligudem', coords: [16.8146, 81.5271], region: 'West Godavari' },
+  { id: 'tanuku', name: 'Tanuku', shortName: 'Tanuku', coords: [16.7541, 81.6817], region: 'West Godavari' },
+  { id: 'bapatla', name: 'Bapatla', shortName: 'Bapatla', coords: [15.9044, 80.4675], region: 'Bapatla District' },
+  { id: 'gudivada', name: 'Gudivada', shortName: 'Gudivada', coords: [16.435, 80.9953], region: 'Krishna District' },
+  { id: 'shamshabad', name: 'Shamshabad Airport (Hyderabad RGIA)', shortName: 'Shamshabad Airport', coords: [17.2403, 78.4294], region: 'Hyderabad Airport' },
 ];
 
 export const POPULAR_ROUTES: PopularRoute[] = [

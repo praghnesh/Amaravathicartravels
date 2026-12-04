@@ -6,8 +6,15 @@ import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { HomeBookingDraft, loadBookingDraft } from '../utils/bookingTransfer';
 import { LocationAutocompleteInput } from '../components/LocationAutocompleteInput';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const FleetPage: React.FC = () => {
+  usePageSeo({
+    title: 'Innova Crysta 7 Seater Luxury Vehicles, Force Urbania 16-Seater, Tempo Traveller & 24 Seater Mini Bus Vijayawada',
+    description:
+      'Rent luxury cars in Vijayawada, Innova Crysta 7 seater luxury vehicles, Toyota Innova taxi rental, Tempo Traveller hire, 12 & 16 seater Force Urbania (Urbaniya), 24 seater Mini Bus & 40 seater AC Luxury Coach.',
+  });
+
   const location = useLocation();
   const navState = (location.state || null) as (Partial<HomeBookingDraft> & { fromHomeBooking?: boolean }) | null;
   const saved = loadBookingDraft();
@@ -64,10 +71,10 @@ export const FleetPage: React.FC = () => {
             Official Verified Fleet Showroom
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold">
-            Our Sanitized Tourist Permit Fleet
+            Luxury Vehicles, Innova Crysta, Urbania &amp; Mini Bus Fleet
           </h1>
           <p className="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
-            Choose from fuel-efficient 4-seater sedans, 6/7-seater Ertiga &amp; Innova Crystas, 17-seater Force Tempo Travellers &amp; VIP Urbanias, 26-seater AC Mini Buses, and 40-seater AC Luxury Coaches.
+            Choose from fuel-efficient 4-seater sedans, 6/7-seater Ertiga &amp; Innova Crysta luxury vehicles, Tempo Traveller, 12 &amp; 16-seater Force Urbania (Urbaniya), 24-seater AC Mini Bus &amp; 40-seater AC Luxury Coaches in Vijayawada &amp; Hyderabad.
           </p>
         </div>
       </section>

@@ -5,6 +5,7 @@ import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { HomeBookingDraft, loadBookingDraft } from '../utils/bookingTransfer';
 import { LocationAutocompleteInput } from '../components/LocationAutocompleteInput';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 type DurationKey = '4h' | '6h' | '8h' | '10h' | '12h';
 
@@ -17,6 +18,12 @@ const PACKAGES: { id: DurationKey; title: string; subtitle: string; kms: string 
 ];
 
 export const HourlyRentalsPage: React.FC = () => {
+  usePageSeo({
+    title: 'Corporate Cab Booking, Local Cab Service & Bus Rental in Vijayawada, Guntur & Tenali',
+    description:
+      'Flexible 4h to 12h local cab booking, corporate cab booking, executive travel & bus rental for Vijayawada local travel across Amaravati, Guntur, Tenali & Hyderabad.',
+  });
+
   const location = useLocation();
   const navState = (location.state || null) as (Partial<HomeBookingDraft> & { fromHomeBooking?: boolean }) | null;
   const saved = loadBookingDraft();
@@ -58,10 +65,10 @@ export const HourlyRentalsPage: React.FC = () => {
             Local Hourly Cab Rentals • Amaravati, Vijayawada &amp; Guntur
           </div>
           <h1 className="font-display text-3xl sm:text-5xl font-extrabold">
-            Flexible 4h to 12h City Car Packages
+            Local Hourly Packages, Corporate Cab Booking &amp; Bus Rentals
           </h1>
           <p className="text-slate-300 mt-3 max-w-2xl text-sm sm:text-base">
-            Ideal for Amaravati Secretariat official meetings, weddings, doctor visits, and multi-stop city shopping. Fuel &amp; Driver Batta 100% included.
+            Ideal for corporate cab booking, Amaravati Secretariat official meetings, weddings, bus rental for Vijayawada local travel, and city shopping across Vijayawada, Guntur &amp; Tenali. Fuel &amp; Driver Batta 100% included.
           </p>
         </div>
       </section>

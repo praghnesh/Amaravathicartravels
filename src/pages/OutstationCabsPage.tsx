@@ -16,8 +16,15 @@ import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { LocationAutocompleteInput } from '../components/LocationAutocompleteInput';
 import { OutstationRouteMap } from '../components/OutstationRouteMap';
 import { HomeBookingDraft, loadBookingDraft } from '../utils/bookingTransfer';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 export const OutstationCabsPage: React.FC = () => {
+  usePageSeo({
+    title: 'Outstation & One-Way Cabs | Hyderabad to Vijayawada, Guntur, Tirupati, Chennai & Bengaluru Taxi',
+    description:
+      'Book affordable one-way & round-trip outstation taxi service: Hyderabad to Vijayawada, Guntur, Rajahmundry, Eluru, Tenali, Bapatla, Ongole, Tanuku, Tadepalligudem, Machilipatnam, Gudivada, Tirupati, Bengaluru, Chennai & Srisailam cabs.',
+  });
+
   const location = useLocation();
   const navState = (location.state || null) as (Partial<HomeBookingDraft> & { fromHomeBooking?: boolean }) | null;
   const saved = loadBookingDraft();
@@ -161,8 +168,8 @@ export const OutstationCabsPage: React.FC = () => {
               One-Way Drops
             </span>
           </h1>
-          <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
-            Reliable highway travel from Amaravati, Vijayawada &amp; Guntur to Hyderabad, Tirupati, Vizag, Srisailam, Bangalore &amp; Chennai with verified drivers.
+          <p className="text-slate-300 text-sm sm:text-base mt-2 max-w-3xl">
+            Reliable intercity taxi service connecting Hyderabad, Vijayawada, Guntur, Tenali, Eluru, Machilipatnam, Nuzvid, Rajahmundry, Ongole, Bhimavaram, Tadepalligudem, Tanuku, Bapatla &amp; Gudivada to Tirupati, Srisailam, Bengaluru &amp; Chennai.
           </p>
         </div>
       </section>

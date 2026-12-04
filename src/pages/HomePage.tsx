@@ -18,9 +18,11 @@ import { InstantBookingWidget } from '../components/InstantBookingWidget';
 import { RoutePackagesSection } from '../components/RoutePackagesSection';
 import { PromoCarousel } from '../components/PromoCarousel';
 import { SocialMediaSection } from '../components/SocialMediaSection';
+import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { TOUR_PACKAGES } from '../data/packages';
 import { FLEET, VehicleCategory } from '../data/fleet';
 import { saveBookingDraft } from '../utils/bookingTransfer';
+import { usePageSeo } from '../hooks/usePageSeo';
 
 const FLEET_FILTERS: { id: 'all' | VehicleCategory; label: string }[] = [
   { id: 'all', label: 'All Vehicles' },
@@ -32,6 +34,13 @@ const FLEET_FILTERS: { id: 'all' | VehicleCategory; label: string }[] = [
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
+
+  usePageSeo({
+    title:
+      'Amaravathi Car Travels | Best Car Travels, Taxi Service, Airport Cabs & Tempo Traveller in Vijayawada, Guntur, Amaravati & Hyderabad',
+    description:
+      'Best car travels & 24/7 taxi service near you across Vijayawada, Amaravati, Guntur, Tenali, Eluru, Machilipatnam, Nuzvid & Hyderabad. Book Vijayawada & Shamshabad Hyderabad Airport cabs, Corporate cab booking, Innova Crysta 7-seater luxury vehicles, 12 & 16 seater Force Urbania, Tempo Traveller & 24 seater Mini Bus rentals.',
+  });
 
   // Fleet section state
   const [fleetTripMode, setFleetTripMode] = useState<'roundtrip' | 'oneway'>('roundtrip');
@@ -105,8 +114,8 @@ export const HomePage: React.FC = () => {
               </h1>
 
               <p className="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-                Premium chauffeur-driven cab rentals across{' '}
-                <strong className="text-white">Amaravati, Vijayawada &amp; Guntur</strong> with transparent per-km billing, zero advance deposit, and 24/7 dispatch.
+                Trusted <strong className="text-white">car travels &amp; 24/7 taxi service</strong> across{' '}
+                <strong className="text-white">Vijayawada, Amaravati, Guntur, Tenali, Eluru, Machilipatnam, Nuzvid &amp; Hyderabad</strong> — for Airport cabs, corporate cab booking, Innova Crysta 7-seaters, Tempo Travellers, 16-seater Force Urbania &amp; outstation drops.
               </p>
 
               {/* 4 Trust Blocks */}
@@ -433,6 +442,9 @@ export const HomePage: React.FC = () => {
 
       {/* 5. SOCIAL MEDIA SECTION */}
       <SocialMediaSection />
+
+      {/* 6. SERVICE LOCATIONS, AIRPORT CABS, LUXURY FLEET & INTERCITY ROUTES SEO DIRECTORY */}
+      <ServiceCoverageSeoSection />
     </div>
   );
 };
