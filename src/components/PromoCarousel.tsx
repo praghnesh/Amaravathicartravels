@@ -170,7 +170,7 @@ export const PromoCarousel: React.FC = () => {
                 decoding="async"
                 onLoad={() => setIsLoaded(true)}
                 onError={handleImageError}
-                className={`w-full h-full object-cover sm:object-contain bg-slate-950 transition-opacity duration-300 ${
+                className={`w-full h-full object-contain bg-slate-950 transition-opacity duration-300 ${
                   isLoaded ? 'opacity-100' : 'opacity-0'
                 }`}
               />
@@ -270,16 +270,16 @@ export const PromoCarousel: React.FC = () => {
           </div>
 
           {/* Mini Preview Strip (Clickable Thumbnails) */}
-          <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 mt-4 pt-3 border-t border-slate-200/80">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 pt-3 border-t border-slate-200/80">
             {banners.map((b, idx) => (
               <button
                 key={b.id}
                 type="button"
                 onClick={() => setCurrentIndex(idx)}
-                className={`relative rounded-xl overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
+                className={`relative w-[22%] sm:w-[70px] md:w-[74px] rounded-xl overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
                   currentIndex === idx
                     ? 'border-amber-500 ring-2 ring-amber-400/50 scale-105 shadow-md'
-                    : 'border-slate-200 opacity-60 hover:opacity-100'
+                    : 'border-slate-200 opacity-65 hover:opacity-100'
                 }`}
               >
                 <img

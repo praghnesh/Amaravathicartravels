@@ -21,6 +21,11 @@ import promoOnewayCabsImg from './images/promo-oneway-cabs.jpg';
 import promoHydVjaImg from './images/promo-hyd-vja.jpg';
 import promoTeluguVjaHydImg from './images/promo-telugu-vja-hyd.jpg';
 import promoTeluguBusToursImg from './images/promo-telugu-bus-tours.jpg';
+import promoVjaHyd4999Img from './images/promo-vja-hyd-4999.jpg';
+import promoGntHyd4999Img from './images/promo-gnt-hyd-4999.jpg';
+import promoHydGnt4999Img from './images/promo-hyd-gnt-4999.jpg';
+import promoHydVja4999Img from './images/promo-hyd-vja-4999.jpg';
+import promoVjaHydOfferImg from './images/promo-vja-hyd-offer.jpg';
 import urbaniaCockpitImg from './images/urbania-cockpit.jpg';
 import urbaniaFrontImg from './images/urbania-front.jpg';
 import urbaniaSeatsImg from './images/urbania-seats.jpg';
@@ -49,6 +54,56 @@ export const MEDIA = {
   fleetMinibus: fleetMinibusImg,
   fleetBus40: fleetBus40Img,
   banners: [
+    {
+      id: 'promo-vja-hyd-4999',
+      title: 'Vijayawada to Hyderabad One Way Cabs — ₹4,999/-',
+      subtitle: 'Low Price ₹4,999/- • Comfortable Journey • AC Cars • On-Time Pickup',
+      image: promoVjaHyd4999Img,
+      fallbackUrl: '/images/promo-vja-hyd-4999.jpg',
+      phone: '9393591444',
+      badge: 'Offer ₹4,999/-',
+      link: '/outstation-cabs',
+    },
+    {
+      id: 'promo-hyd-vja-4999',
+      title: 'Hyderabad to Vijayawada One Way Cabs — ₹4,999/-',
+      subtitle: 'Special Offer ₹4,999/- • Safe & Reliable AC Cabs • 24x7 Dispatch',
+      image: promoHydVja4999Img,
+      fallbackUrl: '/images/promo-hyd-vja-4999.jpg',
+      phone: '9393591444',
+      badge: 'Offer ₹4,999/-',
+      link: '/outstation-cabs',
+    },
+    {
+      id: 'promo-gnt-hyd-4999',
+      title: 'Guntur to Hyderabad One Way Cabs — ₹4,999/-',
+      subtitle: 'Special Offer ₹4,999/- • Comfortable AC Ride • Doorstep Pickup',
+      image: promoGntHyd4999Img,
+      fallbackUrl: '/images/promo-gnt-hyd-4999.jpg',
+      phone: '9393591444',
+      badge: 'Gnt → Hyd ₹4,999',
+      link: '/outstation-cabs',
+    },
+    {
+      id: 'promo-hyd-gnt-4999',
+      title: 'Hyderabad to Guntur One Way Cabs — ₹4,999/-',
+      subtitle: 'Special Offer ₹4,999/- • AC Cars Available • On-Time Pickup & Drop',
+      image: promoHydGnt4999Img,
+      fallbackUrl: '/images/promo-hyd-gnt-4999.jpg',
+      phone: '9393591444',
+      badge: 'Hyd → Gnt ₹4,999',
+      link: '/outstation-cabs',
+    },
+    {
+      id: 'promo-vja-hyd-offer',
+      title: 'Vijayawada ⇄ Hyderabad One Way Express — ₹4,999/-',
+      subtitle: '₹4,999/- Only • Clean AC Cabs • Verified Highway Chauffeurs',
+      image: promoVjaHydOfferImg,
+      fallbackUrl: '/images/promo-vja-hyd-offer.jpg',
+      phone: '9393591444',
+      badge: 'Special ₹4,999/-',
+      link: '/outstation-cabs',
+    },
     {
       id: 'promo-sleeper-bus',
       title: 'Amaravathi Luxury Sleeper Bus',
