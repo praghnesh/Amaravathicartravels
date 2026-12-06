@@ -53,11 +53,11 @@ export const FleetGrid: React.FC<FleetGridProps> = ({ limit, showFilters = true 
             className="group bg-white rounded-3xl border border-slate-200 shadow-sm hover:shadow-xl hover:border-amber-400/60 transition-all overflow-hidden flex flex-col"
           >
             {/* Image Header */}
-            <div className="relative h-52 bg-slate-900 overflow-hidden">
+            <div className="relative h-56 bg-slate-950 overflow-hidden flex items-center justify-center">
               <img
                 src={car.image}
                 alt={car.name}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
               {car.badge && (

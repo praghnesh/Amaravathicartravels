@@ -363,7 +363,7 @@ export const OutstationCabsPage: React.FC = () => {
                         <img
                           src={car.image}
                           alt={car.name}
-                          className="w-20 h-14 object-cover rounded-xl shrink-0 bg-slate-900 border border-slate-100"
+                          className="w-20 h-14 object-contain rounded-xl shrink-0 bg-slate-950 border border-slate-100"
                         />
                         <div className="min-w-0">
                           <div className="font-black text-sm text-slate-900 leading-snug">

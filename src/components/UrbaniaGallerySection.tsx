@@ -233,7 +233,7 @@ export const UrbaniaGallerySection: React.FC = () => {
                         : 'bg-slate-50 border-slate-200 hover:border-amber-400 hover:shadow-2xl'
                     }`}
                   >
-                    <div className="relative h-72 sm:h-80 bg-slate-950 overflow-hidden">
+                    <div className="relative h-64 sm:h-72 bg-slate-950 overflow-hidden flex items-center justify-center p-2">
                       <img
                         src={photo.image}
                         alt={photo.alt}
@@ -245,15 +245,14 @@ export const UrbaniaGallerySection: React.FC = () => {
                             target.src = photo.fallbackUrl;
                           }
                         }}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-black/25" />
 
-                      <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-slate-950/85 backdrop-blur-md text-amber-300 border border-amber-400/40 text-[10px] font-black uppercase tracking-wider">
+                      <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-slate-950/90 backdrop-blur-md text-amber-300 border border-amber-400/40 text-[10px] font-black uppercase tracking-wider shadow">
                         {photo.badge}
                       </span>
 
-                      <span className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-950/75 backdrop-blur-md text-white/90 group-hover:bg-amber-500 group-hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors">
+                      <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/85 backdrop-blur-md text-white/90 group-hover:bg-amber-500 group-hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors shadow">
                         <ZoomIn className="w-4 h-4" />
                       </span>
                     </div>

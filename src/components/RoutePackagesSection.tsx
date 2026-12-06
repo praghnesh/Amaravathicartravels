@@ -140,11 +140,11 @@ export const RoutePackagesSection: React.FC = () => {
             >
               <div>
                 {/* Vehicle Image Header */}
-                <div className="relative h-44 bg-slate-900 overflow-hidden">
+                <div className="relative h-48 bg-slate-950 overflow-hidden flex items-center justify-center">
                   <img
                     src={car.image}
                     alt={car.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                   {car.badge && (

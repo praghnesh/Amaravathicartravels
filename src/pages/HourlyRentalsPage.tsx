@@ -186,8 +186,8 @@ export const HourlyRentalsPage: React.FC = () => {
                   className="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-lg transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="h-44 bg-slate-900 relative">
-                      <img src={car.image} alt={car.name} className="w-full h-full object-cover" />
+                    <div className="h-48 bg-slate-950 relative flex items-center justify-center">
+                      <img src={car.image} alt={car.name} className="w-full h-full object-contain" />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                       <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between text-white">
                         <div>

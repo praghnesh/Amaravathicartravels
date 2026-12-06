@@ -91,7 +91,7 @@ export const FleetPage: React.FC = () => {
                 <img
                   src={activeCar.image}
                   alt={activeCar.name}
-                  className="w-24 h-16 rounded-xl object-cover bg-slate-900 shrink-0"
+                  className="w-24 h-16 rounded-xl object-contain bg-slate-950 shrink-0"
                 />
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold mb-1">

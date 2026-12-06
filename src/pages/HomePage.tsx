@@ -372,11 +372,11 @@ export const HomePage: React.FC = () => {
                   className="group bg-white rounded-3xl p-4 shadow-sm hover:shadow-xl transition-all border border-slate-200 flex flex-col justify-between"
                 >
                   <div>
-                    <div className="relative h-44 bg-slate-900 rounded-2xl overflow-hidden mb-3">
+                    <div className="relative h-48 sm:h-52 bg-slate-950 rounded-2xl overflow-hidden mb-3 flex items-center justify-center">
                       <img
                         src={car.image}
                         alt={car.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
                       />
                       <span className="bg-white/95 text-slate-800 text-[10px] font-black uppercase px-2.5 py-0.5 rounded-md absolute top-2.5 left-2.5">
                         {car.categoryLabel}
