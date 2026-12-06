@@ -29,6 +29,8 @@ import bus40ExteriorImg from './images/bus40-exterior.jpg';
 import bus40InteriorImg from './images/bus40-interior.jpg';
 import bus40LightingImg from './images/bus40-lighting.jpg';
 import bus40SmlImg from './images/bus40-sml.jpg';
+import bus40SleeperWhiteImg from './images/bus40-sleeper-white.jpg';
+import bus40SleeperGoldImg from './images/bus40-sleeper-gold.jpg';
 
 export const MEDIA = {
   logo: amaravathiLogoImg,
@@ -202,6 +204,24 @@ export const MEDIA = {
       image: bus40SmlImg,
       fallbackUrl: '/images/bus40-sml.jpg',
       alt: '24 seater mini bus and 40 seater bus rental for Vijayawada local travel',
+    },
+    {
+      id: 'bus40-sleeper-white',
+      title: 'AC Luxury Sleeper Berths',
+      caption: 'Fresh white bedsheets, soft pillows, privacy curtains & smooth overnight sleeping comfort.',
+      badge: 'AC Sleeper Coach',
+      image: bus40SleeperWhiteImg,
+      fallbackUrl: '/images/bus40-sleeper-white.jpg',
+      alt: 'Amaravathi luxury AC sleeper bus berths Vijayawada to Hyderabad Tirupati',
+    },
+    {
+      id: 'bus40-sleeper-gold',
+      title: 'VIP Dual-AC Sleeper Cabins',
+      caption: 'Quilted luxury sleeper beds, personal AC vents, reading lights & upper/lower cabin privacy.',
+      badge: 'VIP Sleeper Suite',
+      image: bus40SleeperGoldImg,
+      fallbackUrl: '/images/bus40-sleeper-gold.jpg',
+      alt: 'Luxury VIP AC sleeper coach interior cabins Vijayawada Amaravathi Car Travels',
     },
   ],
 } as const;

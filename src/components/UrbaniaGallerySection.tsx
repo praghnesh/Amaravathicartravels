@@ -104,12 +104,12 @@ export const UrbaniaGallerySection: React.FC = () => {
     {
       id: 'bus40-gallery',
       ariaLabel: '40-Seater AC Luxury Bus Real Gallery',
-      badgeText: 'Large Group Coach • 40-Seater & 24-Seater AC Buses',
+      badgeText: 'Large Group Coach • 40-Seater, Sleeper & 24-Seater AC Buses',
       badgeIcon: <Bus className="w-3.5 h-3.5 text-amber-600" />,
-      headingPrefix: '40-Seater AC Luxury Bus —',
+      headingPrefix: '40-Seater AC Luxury & Sleeper Bus —',
       headingHighlight: 'Coach & Interior Gallery',
       description:
-        'View our 40-seater AC luxury coach and 24-seater mini bus with 2×2 pushback recliner seats, LED mood lighting, dual high-capacity AC vents, privacy curtains & heavy under-floor luggage bays for weddings, pilgrimages & Vijayawada local travel.',
+        'View our 40-seater AC luxury coach, VIP AC sleeper berths, and 24-seater mini bus with 2×2 pushback recliner seats, fresh sleeper linens, dual AC vents, LED mood lighting & heavy under-floor luggage bays for weddings, pilgrimages & outstation group yatras.',
       vehicleId: 'luxury-bus-40',
       ctaLabel: 'Book 40-Seater Bus',
       whatsappMsg:
@@ -201,8 +201,12 @@ export const UrbaniaGallerySection: React.FC = () => {
                 </div>
               </div>
 
-              {/* 4-Photo Responsive Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+              {/* Photo Responsive Grid */}
+              <div
+                className={`grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 ${
+                  g.photos.length === 6 ? 'lg:grid-cols-3' : 'lg:grid-cols-4'
+                }`}
+              >
                 {g.photos.map((photo, idx) => (
                   <div
                     key={photo.id}
