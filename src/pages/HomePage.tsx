@@ -441,14 +441,14 @@ export const HomePage: React.FC = () => {
       {/* 4. EXCLUSIVE BANNERS CAROUSEL */}
       <PromoCarousel />
 
-      {/* 5. SOCIAL MEDIA SECTION */}
+      {/* 5. REAL FLEET GALLERIES: FORCE URBANIA & 40-SEATER LUXURY BUS */}
+      <UrbaniaGallerySection />
+
+      {/* 6. SOCIAL MEDIA SECTION */}
       <SocialMediaSection />
 
-      {/* 6. SERVICE LOCATIONS, AIRPORT CABS, LUXURY FLEET & INTERCITY ROUTES SEO DIRECTORY */}
+      {/* 7. SERVICE LOCATIONS, AIRPORT CABS, LUXURY FLEET & INTERCITY ROUTES SEO DIRECTORY */}
       <ServiceCoverageSeoSection />
-
-      {/* 7. REAL FLEET GALLERIES: FORCE URBANIA & 40-SEATER LUXURY BUS (BELOW KEYWORDS) */}
-      <UrbaniaGallerySection />
     </div>
   );
 };
