@@ -19,6 +19,7 @@ import { RoutePackagesSection } from '../components/RoutePackagesSection';
 import { PromoCarousel } from '../components/PromoCarousel';
 import { SocialMediaSection } from '../components/SocialMediaSection';
 import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
+import { UrbaniaGallerySection } from '../components/UrbaniaGallerySection';
 import { TOUR_PACKAGES } from '../data/packages';
 import { FLEET, VehicleCategory } from '../data/fleet';
 import { saveBookingDraft } from '../utils/bookingTransfer';
@@ -445,6 +446,9 @@ export const HomePage: React.FC = () => {
 
       {/* 6. SERVICE LOCATIONS, AIRPORT CABS, LUXURY FLEET & INTERCITY ROUTES SEO DIRECTORY */}
       <ServiceCoverageSeoSection />
+
+      {/* 7. REAL FLEET GALLERIES: FORCE URBANIA & 40-SEATER LUXURY BUS (BELOW KEYWORDS) */}
+      <UrbaniaGallerySection />
     </div>
   );
 };

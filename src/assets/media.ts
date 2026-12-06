@@ -21,6 +21,14 @@ import promoOnewayCabsImg from './images/promo-oneway-cabs.jpg';
 import promoHydVjaImg from './images/promo-hyd-vja.jpg';
 import promoTeluguVjaHydImg from './images/promo-telugu-vja-hyd.jpg';
 import promoTeluguBusToursImg from './images/promo-telugu-bus-tours.jpg';
+import urbaniaCockpitImg from './images/urbania-cockpit.jpg';
+import urbaniaFrontImg from './images/urbania-front.jpg';
+import urbaniaSeatsImg from './images/urbania-seats.jpg';
+import urbaniaCabinImg from './images/urbania-cabin.jpg';
+import bus40ExteriorImg from './images/bus40-exterior.jpg';
+import bus40InteriorImg from './images/bus40-interior.jpg';
+import bus40LightingImg from './images/bus40-lighting.jpg';
+import bus40SmlImg from './images/bus40-sml.jpg';
 
 export const MEDIA = {
   logo: amaravathiLogoImg,
@@ -118,6 +126,82 @@ export const MEDIA = {
       phone: '9948924786',
       badge: 'Bus Tours',
       link: '/tour-packages',
+    },
+  ],
+  urbaniaGallery: [
+    {
+      id: 'urbania-front',
+      title: 'Force Urbania VIP Exterior',
+      caption: 'Brand-new Force Urbania 12 & 16-Seater Coach ready for VIP, Wedding & Pilgrimage tours.',
+      badge: 'Brand New Coach',
+      image: urbaniaFrontImg,
+      fallbackUrl: '/images/urbania-front.jpg',
+      alt: 'Force Urbania 16 seater rental front view in Vijayawada Amaravathi Car Travels',
+    },
+    {
+      id: 'urbania-cabin',
+      title: 'Spacious Full-Length Cabin',
+      caption: 'Wide standing headroom, dual roof luggage racks, window curtains & panoramic side glass.',
+      badge: '12 & 16 Seater',
+      image: urbaniaCabinImg,
+      fallbackUrl: '/images/urbania-cabin.jpg',
+      alt: 'Force Urbania spacious passenger cabin interior Vijayawada to Tirupati Hyderabad rental',
+    },
+    {
+      id: 'urbania-seats',
+      title: 'Plush Pushback Recliner Seats',
+      caption: 'Individual armrests, contoured head support, personal AC vents & reading lamps for every seat.',
+      badge: 'Jet-Style AC & Recliner',
+      image: urbaniaSeatsImg,
+      fallbackUrl: '/images/urbania-seats.jpg',
+      alt: 'Force Urbania pushback recliner seats interior luxury tempo traveller Vijayawada',
+    },
+    {
+      id: 'urbania-cockpit',
+      title: 'Executive Cockpit & Safety',
+      caption: 'Ergonomic modern dashboard, car-like suspension comfort & experienced highway chauffeur.',
+      badge: 'Ultra Smooth Ride',
+      image: urbaniaCockpitImg,
+      fallbackUrl: '/images/urbania-cockpit.jpg',
+      alt: 'Force Urbania modern dashboard cockpit cabin Amaravathi Car Travels',
+    },
+  ],
+  bus40Gallery: [
+    {
+      id: 'bus40-exterior',
+      title: '40-Seater AC Luxury Coach',
+      caption: 'Full-size 40+2 seater Volvo-style AC tourist coach for weddings, pilgrimages & college tours.',
+      badge: '40-Seater Luxury AC',
+      image: bus40ExteriorImg,
+      fallbackUrl: '/images/bus40-exterior.jpg',
+      alt: '40 seater AC luxury bus rental in Vijayawada Guntur Amaravathi Car Travels',
+    },
+    {
+      id: 'bus40-interior',
+      title: '2×2 Pushback Recliner Cabin',
+      caption: 'Clean headrest covers, wide aisle, full-length privacy curtains & spacious overhead baggage racks.',
+      badge: '2×2 Pushback Seats',
+      image: bus40InteriorImg,
+      fallbackUrl: '/images/bus40-interior.jpg',
+      alt: '40 seater luxury bus interior pushback seats Vijayawada wedding bus rental',
+    },
+    {
+      id: 'bus40-lighting',
+      title: 'LED Mood Lighting & Dual AC',
+      caption: 'High-capacity roof AC ducting, LED strip illumination & party disco lighting with audio system.',
+      badge: 'Audio & Mood Lights',
+      image: bus40LightingImg,
+      fallbackUrl: '/images/bus40-lighting.jpg',
+      alt: '40 seater AC bus interior lighting audio system Amaravathi Car Travels',
+    },
+    {
+      id: 'bus40-sml',
+      title: 'Executive AC Tourist Coach',
+      caption: 'Available in 24-Seater Mini Bus & 40-Seater Luxury Coach configurations for local & outstation travel.',
+      badge: 'Mini & Large Coaches',
+      image: bus40SmlImg,
+      fallbackUrl: '/images/bus40-sml.jpg',
+      alt: '24 seater mini bus and 40 seater bus rental for Vijayawada local travel',
     },
   ],
 } as const;
