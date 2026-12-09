@@ -48,6 +48,17 @@ import aboutVjaHydCardImg from './images/about-vja-hyd-card.jpg';
 import aboutGntHydCardImg from './images/about-gnt-hyd-card.jpg';
 import aboutHydGntCardImg from './images/about-hyd-gnt-card.jpg';
 import aboutUrbaniaPosterImg from './images/about-urbania-poster.jpg';
+import bus40MercedesInteriorImg from './images/bus40-mercedes-interior.jpg';
+import aboutAllBusesImg from './images/about-all-buses.jpg';
+import aboutTeluguBusesImg from './images/about-telugu-buses.jpg';
+import aboutTempo16Img from './images/about-tempo-16.jpg';
+import aboutTours16Img from './images/about-tours-16.jpg';
+import aboutTaxiPackagesImg from './images/about-taxi-packages.jpg';
+import aboutMinibusPosterImg from './images/about-minibus-poster.jpg';
+import aboutVjaHydCardImg from './images/about-vja-hyd-card.jpg';
+import aboutGntHydCardImg from './images/about-gnt-hyd-card.jpg';
+import aboutHydGntCardImg from './images/about-hyd-gnt-card.jpg';
+import aboutUrbaniaPosterImg from './images/about-urbania-poster.jpg';
 
 export const MEDIA = {
   logo: amaravathiLogoImg,
@@ -73,6 +84,9 @@ export const MEDIA = {
   bus40Interior: bus40InteriorImg,
   bus40SleeperWhite: bus40SleeperWhiteImg,
   bus40SleeperGold: bus40SleeperGoldImg,
+  bus40MercedesInterior: bus40MercedesInteriorImg,
+  aboutAllBuses: aboutAllBusesImg,
+  aboutTempo16: aboutTempo16Img,
   bus40MercedesInterior: bus40MercedesInteriorImg,
   aboutAllBuses: aboutAllBusesImg,
   aboutTempo16: aboutTempo16Img,
