@@ -16,10 +16,9 @@ export const Navbar: React.FC = () => {
   const { openBooking } = useBookingModal();
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
-      isActive
-        ? 'text-amber-400 bg-white/10'
-        : 'text-slate-200 hover:text-amber-300 hover:bg-white/5'
+    `px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${isActive
+      ? 'text-amber-400 bg-white/10'
+      : 'text-slate-200 hover:text-amber-300 hover:bg-white/5'
     }`;
 
   return (

@@ -36,6 +36,18 @@ import bus40LightingImg from './images/bus40-lighting.jpg';
 import bus40SmlImg from './images/bus40-sml.jpg';
 import bus40SleeperWhiteImg from './images/bus40-sleeper-white.jpg';
 import bus40SleeperGoldImg from './images/bus40-sleeper-gold.jpg';
+import minibusInteriorImg from './images/minibus-interior.jpg';
+import bus40MercedesInteriorImg from './images/bus40-mercedes-interior.jpg';
+import aboutAllBusesImg from './images/about-all-buses.jpg';
+import aboutTeluguBusesImg from './images/about-telugu-buses.jpg';
+import aboutTempo16Img from './images/about-tempo-16.jpg';
+import aboutTours16Img from './images/about-tours-16.jpg';
+import aboutTaxiPackagesImg from './images/about-taxi-packages.jpg';
+import aboutMinibusPosterImg from './images/about-minibus-poster.jpg';
+import aboutVjaHydCardImg from './images/about-vja-hyd-card.jpg';
+import aboutGntHydCardImg from './images/about-gnt-hyd-card.jpg';
+import aboutHydGntCardImg from './images/about-hyd-gnt-card.jpg';
+import aboutUrbaniaPosterImg from './images/about-urbania-poster.jpg';
 
 export const MEDIA = {
   logo: amaravathiLogoImg,
@@ -53,6 +65,17 @@ export const MEDIA = {
   fleetUrbania: fleetUrbaniaImg,
   fleetMinibus: fleetMinibusImg,
   fleetBus40: fleetBus40Img,
+  minibusInterior: minibusInteriorImg,
+  urbaniaFront: urbaniaFrontImg,
+  urbaniaSeats: urbaniaSeatsImg,
+  urbaniaCabin: urbaniaCabinImg,
+  bus40Exterior: bus40ExteriorImg,
+  bus40Interior: bus40InteriorImg,
+  bus40SleeperWhite: bus40SleeperWhiteImg,
+  bus40SleeperGold: bus40SleeperGoldImg,
+  bus40MercedesInterior: bus40MercedesInteriorImg,
+  aboutAllBuses: aboutAllBusesImg,
+  aboutTempo16: aboutTempo16Img,
   banners: [
     {
       id: 'promo-vja-hyd-4999',
@@ -277,6 +300,88 @@ export const MEDIA = {
       image: bus40SleeperGoldImg,
       fallbackUrl: '/images/bus40-sleeper-gold.jpg',
       alt: 'Luxury VIP AC sleeper coach interior cabins Vijayawada Amaravathi Car Travels',
+    },
+  ],
+  aboutPosters: [
+    {
+      id: 'about-all-buses',
+      title: 'Amaravathi Luxury Bus, Sleeper & Mini Bus Fleet',
+      caption: 'Luxury Bus • Sleeper Bus • AC Volvo Bus • 40-Seater Bus • Mini Bus — 24/7 Dispatch',
+      tag: 'Multi-Coach Fleet',
+      image: aboutAllBusesImg,
+      fallbackUrl: '/images/about-all-buses.jpg',
+    },
+    {
+      id: 'about-telugu-buses',
+      title: 'అమరావతి ట్రావెల్స్ — Luxury & Sleeper Buses',
+      caption: 'AC 2+1 & 2+2 Pushback • 40-Seater Buses • Mini Buses • Call 9393 591 444',
+      tag: 'Luxury Coaches',
+      image: aboutTeluguBusesImg,
+      fallbackUrl: '/images/about-telugu-buses.jpg',
+    },
+    {
+      id: 'about-tempo-16',
+      title: 'అమరావతి ట్రావెల్స్ — 16 Seater Tempo Traveller',
+      caption: 'Vijayawada ⇄ Amaravati & All Over India • Family, Temple & Pilgrimage Tours',
+      tag: '16-Seater Tempo',
+      image: aboutTempo16Img,
+      fallbackUrl: '/images/about-tempo-16.jpg',
+    },
+    {
+      id: 'about-tours-16',
+      title: 'Vijayawada 16 Seater Tempo Traveller Tours',
+      caption: 'School Tours • College Tours • Family Tours • Group Tours • Call 9393 591 444',
+      tag: 'School & Group Tours',
+      image: aboutTours16Img,
+      fallbackUrl: '/images/about-tours-16.jpg',
+    },
+    {
+      id: 'about-taxi-packages',
+      title: 'Local, Marriage, Tour & Monthly Car Packages',
+      caption: 'Daily Rentals & Hourly Packages across Vijayawada, Guntur & Amaravati',
+      tag: 'Local & Wedding Cabs',
+      image: aboutTaxiPackagesImg,
+      fallbackUrl: '/images/about-taxi-packages.jpg',
+    },
+    {
+      id: 'about-urbania-poster',
+      title: 'Force Urbania & 22–30 Seater Tempo Coaches',
+      caption: 'Force Urbania 16 to 24 Seater • 22 to 30 Seater Coaches in Vijayawada & Guntur',
+      tag: 'Force Urbania VIP',
+      image: aboutUrbaniaPosterImg,
+      fallbackUrl: '/images/about-urbania-poster.jpg',
+    },
+    {
+      id: 'about-minibus-poster',
+      title: 'Mini Bus Rental Vijayawada — 12, 16 & 40 Seater',
+      caption: 'SML AC Mini Buses & Luxury Group Coaches for Weddings & Pilgrimage Yatras',
+      tag: 'Mini Bus Rentals',
+      image: aboutMinibusPosterImg,
+      fallbackUrl: '/images/about-minibus-poster.jpg',
+    },
+    {
+      id: 'about-vja-hyd-card',
+      title: 'Vijayawada to Hyderabad Cabs — 4 Seater & Innova Crysta',
+      caption: 'Doorstep Pickups • Sedan One-Way & Innova Crysta Express Highway Service',
+      tag: 'Vijayawada → Hyd',
+      image: aboutVjaHydCardImg,
+      fallbackUrl: '/images/about-vja-hyd-card.jpg',
+    },
+    {
+      id: 'about-gnt-hyd-card',
+      title: 'Guntur to Hyderabad Cabs — Sedan & Innova Crysta',
+      caption: '24/7 One-Way & Round-Trip Cabs between Guntur & Hyderabad',
+      tag: 'Guntur → Hyd',
+      image: aboutGntHydCardImg,
+      fallbackUrl: '/images/about-gnt-hyd-card.jpg',
+    },
+    {
+      id: 'about-hyd-gnt-card',
+      title: 'Hyderabad to Guntur Cabs — Swift Sedan & Crysta',
+      caption: 'Fast Highway Drops from Hyderabad / Shamshabad Airport to Guntur',
+      tag: 'Hyd → Guntur',
+      image: aboutHydGntCardImg,
+      fallbackUrl: '/images/about-hyd-gnt-card.jpg',
     },
   ],
 } as const;

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -20,22 +20,56 @@ import {
   Star,
   ChevronDown,
   Camera,
+  ZoomIn,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Tag,
 } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { MEDIA } from '../assets/media';
 import { useBookingModal } from '../context/BookingModalContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
+interface LightboxPhoto {
+  title: string;
+  image: string;
+  fallback: string;
+  tag: string;
+  caption?: string;
+}
+
 export const AboutUsPage: React.FC = () => {
   const { openBooking } = useBookingModal();
   const [openFaq, setOpenFaq] = useState<number>(0);
+  const [lightbox, setLightbox] = useState<{
+    photos: LightboxPhoto[];
+    index: number;
+  } | null>(null);
 
   usePageSeo({
     title:
       'About Us | Amaravathi Car Travels — Vijayawada Car, Force Urbania, Tempo Traveller & Bus Rentals',
     description:
-      'Learn about Amaravathi Car Travels in Vijayawada, Amaravati, Guntur & Hyderabad. Trusted 24/7 local & outstation car rentals, Force Urbania 12/16 seater, Tempo Traveller, 24 seater Mini Bus & 40 seater Luxury Bus service. Call +91 93935 91444.',
+      'Learn about Amaravathi Car Travels in Vijayawada, Amaravati, Guntur & Hyderabad. Trusted 24/7 local & outstation car rentals, Force Urbania 12/16 seater, Tempo Traveller, 24 seater SML Mini Bus & 40 seater Luxury Bus service. Call +91 93935 91444.',
   });
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightbox(null);
+      if (e.key === 'ArrowRight') {
+        setLightbox((p) => (p ? { ...p, index: (p.index + 1) % p.photos.length } : null));
+      }
+      if (e.key === 'ArrowLeft') {
+        setLightbox((p) =>
+          p ? { ...p, index: (p.index - 1 + p.photos.length) % p.photos.length } : null
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   const whyChooseUs = [
     {
@@ -103,28 +137,28 @@ export const AboutUsPage: React.FC = () => {
       tag: 'VIP Luxury Coach',
       desc: 'Spacious standing cabin, individual jet-style AC vents, pushback seats & car-like air suspension comfort.',
       rate: '₹30/km',
-      image: MEDIA.fleetUrbania,
+      image: MEDIA.urbaniaFront,
     },
     {
-      name: 'Innova Crysta & Sedans (4+1 to 7+1)',
-      tag: 'Luxury & Family Cabs',
-      desc: 'Swift Dzire, Toyota Etios, Maruti Ertiga, Toyota Innova & Innova Crysta for smooth highway & corporate rides.',
-      rate: 'From ₹12/km',
-      image: MEDIA.fleetCrysta,
-    },
-    {
-      name: 'Tempo Traveller (12 to 17 Seater)',
-      tag: 'Group Sightseeing',
-      desc: 'Pushback Maharaja seats, ample overhead/rear luggage bays & dual AC — favorite for Tirupati & family yatras.',
+      name: 'Force Tempo / VIP Interior (12–17 Seater)',
+      tag: 'Pushback Group Comfort',
+      desc: 'Plush ergonomic recliner seats with individual armrests, ample overhead luggage bays & chilled cabin AC.',
       rate: '₹24/km',
-      image: MEDIA.fleetTraveller,
+      image: MEDIA.urbaniaSeats,
     },
     {
-      name: 'Mini Bus (20–26s) & 40-Seater Luxury Bus',
-      tag: 'Mega Events & Tours',
-      desc: 'SML AC Mini Buses & 40-seater luxury seater/sleeper coaches for marriage barat, college excursions & mass yatras.',
-      rate: 'From ₹35/km',
-      image: MEDIA.fleetBus40,
+      name: 'SML AC Mini Bus (20–26 Seater)',
+      tag: 'Red-Carpet Luxury Cabin',
+      desc: 'Brand-new SML luxury mini bus with red-carpet aisle, fresh 2×2 wrapped recliner seats & full roof AC.',
+      rate: '₹35/km',
+      image: MEDIA.minibusInterior,
+    },
+    {
+      name: '40-Seater AC Seater & Sleeper Bus',
+      tag: 'Mega Events & Yatras',
+      desc: 'Volvo-style 40-seater AC tourist coach, 2×2 luxury leather pushback interior & VIP dual-AC sleeper beds.',
+      rate: '₹48/km',
+      image: MEDIA.bus40Exterior,
     },
   ];
 
@@ -155,54 +189,95 @@ export const AboutUsPage: React.FC = () => {
     },
   ];
 
-  const gallerySlots = [
+  // 5 Uploaded One-Way Offer Posters (Rs. 4,999/-)
+  const offerBanners: LightboxPhoto[] = MEDIA.banners.slice(0, 5).map((b) => ({
+    title: b.title,
+    image: b.image,
+    fallback: b.fallbackUrl,
+    tag: b.badge,
+    caption: b.subtitle,
+  }));
+
+  // 10 Newly Uploaded Fleet, Tempo Traveller, Mini Bus & Route Posters
+  const servicePosters: LightboxPhoto[] = MEDIA.aboutPosters.map((p) => ({
+    title: p.title,
+    image: p.image,
+    fallback: p.fallbackUrl,
+    tag: p.tag,
+    caption: p.caption,
+  }));
+
+  // All 10 Uploaded Real Tempo / Urbania, SML Mini Bus & 40-Seater Luxury / Sleeper Bus Photos
+  const fleetGalleryPhotos: LightboxPhoto[] = [
     {
-      title: 'Force Urbania Front Exterior',
-      image: '/images/urbania-front.jpg',
-      fallback: MEDIA.fleetUrbania,
-      tag: 'Force Urbania VIP',
+      title: 'Force Urbania VIP Exterior',
+      image: MEDIA.urbaniaFront,
+      fallback: '/images/urbania-front.jpg',
+      tag: 'Tempo / Urbania',
+      caption: 'Brand-new Force Urbania front view ready for VIP weddings & outstation tours.',
     },
     {
-      title: 'Force Urbania Pushback Cabin',
-      image: '/images/urbania-seats.jpg',
-      fallback: MEDIA.fleetUrbania,
-      tag: '16-Seater Interior',
+      title: 'Force Urbania Pushback Seats',
+      image: MEDIA.urbaniaSeats,
+      fallback: '/images/urbania-seats.jpg',
+      tag: 'Recliner Seats',
+      caption: 'Wide contoured pushback seats with individual armrests & curtains.',
     },
     {
-      title: '40-Seater AC Luxury Coach',
-      image: '/images/bus40-exterior.jpg',
-      fallback: MEDIA.fleetBus40,
-      tag: '40-Seater Tourist Bus',
+      title: 'Force Urbania Full Cabin Interior',
+      image: MEDIA.urbaniaCabin,
+      fallback: '/images/urbania-cabin.jpg',
+      tag: '16-Seater Cabin',
+      caption: 'Full-length high-roof cabin with overhead baggage racks & dual AC.',
     },
     {
-      title: 'Luxury 2×2 Pushback Bus Cabin',
-      image: '/images/bus40-interior.jpg',
-      fallback: MEDIA.fleetBus40,
-      tag: 'Pushback Seating',
-    },
-    {
-      title: 'VIP Dual-AC Sleeper Coach',
-      image: '/images/bus40-sleeper-gold.jpg',
-      fallback: MEDIA.fleetBus40,
-      tag: 'AC Sleeper Berths',
-    },
-    {
-      title: 'SML AC Mini Bus (24 Seater)',
+      title: 'SML AC Mini Bus Exterior',
       image: MEDIA.fleetMinibus,
       fallback: '/images/fleet-minibus.jpg',
-      tag: 'Mini Bus Coach',
+      tag: 'Mini Bus',
+      caption: '20 to 26-seater SML AC coach ideal for weddings, colleges & corporate outings.',
     },
     {
-      title: 'Toyota Innova Crysta (7+1)',
-      image: MEDIA.fleetCrysta,
-      fallback: '/images/fleet-crysta.jpg',
-      tag: 'Executive SUV',
+      title: 'SML Mini Bus Luxury Interior',
+      image: MEDIA.minibusInterior,
+      fallback: '/images/minibus-interior.jpg',
+      tag: 'Red-Carpet Cabin',
+      caption: 'Fresh wrapped 2×2 pushback seating, red-carpet aisle & overhead AC vents.',
     },
     {
-      title: '17-Seater Tempo Traveller',
-      image: MEDIA.fleetTraveller,
-      fallback: '/images/fleet-traveller.jpg',
-      tag: 'Group Traveller',
+      title: '40-Seater AC Luxury Bus Exterior',
+      image: MEDIA.bus40Exterior,
+      fallback: '/images/bus40-exterior.jpg',
+      tag: '40-Seater Coach',
+      caption: 'Full-size Volvo-style 40+2 seater luxury AC coach for mega tours & yatras.',
+    },
+    {
+      title: '2×2 Luxury Pushback Coach Interior',
+      image: MEDIA.bus40MercedesInterior,
+      fallback: '/images/bus40-mercedes-interior.jpg',
+      tag: 'Luxury Seating',
+      caption: 'Premium leather-finished 2×2 recliner seats with LED aisle lighting & AC.',
+    },
+    {
+      title: 'Curtained 2×2 Pushback Cabin',
+      image: MEDIA.bus40Interior,
+      fallback: '/images/bus40-interior.jpg',
+      tag: '40-Seater Cabin',
+      caption: 'Clean white headrest covers, spacious aisle, LED roof lighting & privacy curtains.',
+    },
+    {
+      title: 'AC Luxury Sleeper Berths',
+      image: MEDIA.bus40SleeperWhite,
+      fallback: '/images/bus40-sleeper-white.jpg',
+      tag: 'Sleeper Bus',
+      caption: 'Crisp white bedsheets, soft pillows & smooth overnight sleeper cabins.',
+    },
+    {
+      title: 'VIP Dual-AC Sleeper Cabins',
+      image: MEDIA.bus40SleeperGold,
+      fallback: '/images/bus40-sleeper-gold.jpg',
+      tag: 'VIP Sleeper',
+      caption: 'Quilted gold-beige luxury berths with personal AC louvers & reading lamps.',
     },
   ];
 
@@ -246,6 +321,53 @@ export const AboutUsPage: React.FC = () => {
     },
   ];
 
+  const renderPhotoGrid = (photos: LightboxPhoto[], heightClass = 'h-56') => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      {photos.map((item, idx) => (
+        <div
+          key={item.title}
+          onClick={() => setLightbox({ photos, index: idx })}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setLightbox({ photos, index: idx });
+            }
+          }}
+          className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
+        >
+          <div className={`relative ${heightClass} bg-slate-950 flex items-center justify-center p-2`}>
+            <img
+              src={item.image}
+              alt={item.title}
+              loading="lazy"
+              onError={(e) => {
+                const target = e.currentTarget;
+                if (target.src !== item.fallback) {
+                  target.src = item.fallback;
+                }
+              }}
+              className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+            />
+            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/90 text-amber-300 border border-amber-400/40 text-[10px] font-black uppercase">
+              {item.tag}
+            </span>
+            <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/80 text-white group-hover:bg-amber-500 group-hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors">
+              <ZoomIn className="w-4 h-4" />
+            </span>
+          </div>
+          <div className="p-3.5 text-center space-y-1">
+            <div className="font-display text-sm font-black text-slate-900">{item.title}</div>
+            {item.caption && (
+              <div className="text-[11px] text-slate-500 line-clamp-2">{item.caption}</div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* 1. HERO / PAGE BANNER */}
@@ -267,9 +389,9 @@ export const AboutUsPage: React.FC = () => {
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
               <strong className="text-white">{BRAND.name}</strong> is a premier chauffeur-driven cab,
-              Force Urbania, Tempo Traveller &amp; Luxury Bus service headquartered at Benz Circle,
-              Vijayawada. We deliver safe, comfortable, transparent journeys for families, pilgrims,
-              weddings, schools &amp; corporate teams across South India.
+              Force Urbania, Tempo Traveller, Mini Bus &amp; 40-Seater Luxury Bus service headquartered
+              at Benz Circle, Vijayawada. We deliver safe, comfortable, transparent journeys for
+              families, pilgrims, weddings, schools &amp; corporate teams across South India.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -302,27 +424,47 @@ export const AboutUsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Hero Visual Spotlight */}
+          {/* Hero Visual Spotlight (Multi-Coach Fleet Banner) */}
           <div className="lg:col-span-5">
-            <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/40 bg-slate-950 shadow-2xl p-2">
-              <div className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center">
+            <div className="relative rounded-3xl overflow-hidden border-2 border-amber-400/50 bg-slate-950 shadow-2xl p-2">
+              <div
+                onClick={() => setLightbox({ photos: servicePosters, index: 0 })}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setLightbox({ photos: servicePosters, index: 0 });
+                  }
+                }}
+                className="relative h-64 sm:h-72 rounded-2xl overflow-hidden bg-slate-950 flex items-center justify-center cursor-pointer group"
+              >
                 <img
-                  src={BRAND.heroBg}
-                  alt={`${BRAND.name} Vijayawada Fleet`}
-                  className="w-full h-full object-contain"
+                  src={servicePosters[0].image}
+                  alt={servicePosters[0].title}
+                  onError={(e) => {
+                    const target = e.currentTarget;
+                    if (target.src !== servicePosters[0].fallback) {
+                      target.src = servicePosters[0].fallback;
+                    }
+                  }}
+                  className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                 />
+                <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/80 text-white border border-white/20 flex items-center justify-center">
+                  <ZoomIn className="w-4 h-4" />
+                </span>
               </div>
               <div className="p-3.5 bg-slate-900/95 rounded-b-2xl flex items-center justify-between gap-3">
                 <div>
                   <div className="text-xs font-extrabold text-amber-300 uppercase tracking-wider">
-                    24/7 Dispatch Desk
+                    All-India Tourist Permit Fleet
                   </div>
                   <div className="text-sm font-black text-white">
-                    {BRAND.headOffice.title}
+                    {BRAND.name} • {BRAND.phoneDisplay}
                   </div>
                 </div>
                 <span className="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-black">
-                  4.9 ★ Rated
+                  24/7 Dispatch
                 </span>
               </div>
             </div>
@@ -331,7 +473,7 @@ export const AboutUsPage: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-        {/* 2. WELCOME / STORY SECTION + STATS STRIP */}
+        {/* 2. WELCOME / STORY SECTION + REAL 4-IMAGE COLLAGE */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
@@ -343,9 +485,9 @@ export const AboutUsPage: React.FC = () => {
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Founded in {BRAND.foundedYear} in Vijayawada, <strong className="text-slate-900">{BRAND.name}</strong> has
               grown into one of Andhra Pradesh’s most dependable car, Force Urbania, Tempo Traveller, and
-              luxury bus operators. Whether it is a solo airport drop, family Tirumala pilgrimage,
-              corporate delegation, wedding baraat, or multi-city South India tour, we match your trip
-              with immaculate AC vehicles and courteous local chauffeurs.
+              luxury seater/sleeper bus operators. Whether it is a solo airport drop, family Tirumala
+              pilgrimage, corporate delegation, wedding baraat, or multi-city South India tour, we match
+              your trip with immaculate AC vehicles and courteous local chauffeurs.
             </p>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Every quotation is shared cleanly before departure — covering per-km rates or fixed package
@@ -374,43 +516,103 @@ export const AboutUsPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Split Section Right Side Showcase Image Frame */}
+          {/* Split Section Right Side 4 Real Uploaded Photos Collage */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-lg space-y-3">
               <div className="grid grid-cols-2 gap-3">
-                <div className="h-44 rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={MEDIA.fleetUrbania}
-                    alt="Amaravathi Force Urbania VIP Coach"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="h-44 rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={MEDIA.fleetCrysta}
-                    alt="Amaravathi Toyota Innova Crysta"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="h-40 rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={MEDIA.fleetMinibus}
-                    alt="Amaravathi SML AC Mini Bus"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="h-40 rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={MEDIA.fleetBus40}
-                    alt="Amaravathi 40-Seater Luxury Coach"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
+                {[
+                  { img: MEDIA.aboutAllBuses, alt: 'Amaravathi Multi-Bus Luxury Fleet' },
+                  { img: MEDIA.aboutTempo16, alt: '16-Seater Tempo Traveller Amaravati' },
+                  { img: MEDIA.urbaniaFront, alt: 'Force Urbania VIP Exterior' },
+                  { img: MEDIA.minibusInterior, alt: 'SML Mini Bus Luxury Interior' },
+                ].map((c) => (
+                  <div
+                    key={c.alt}
+                    className="h-44 rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center p-1"
+                  >
+                    <img
+                      src={c.img}
+                      alt={c.alt}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                ))}
               </div>
               <div className="text-center text-xs font-semibold text-slate-500 pt-1">
-                Innova Crysta • Force Urbania 16-Seater • SML Mini Bus • 40-Seater AC Luxury Coach
+                Force Urbania VIP • SML AC Mini Bus • 40-Seater AC Luxury Coach • 2×2 Pushback Interior
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* 2.5 ONE-WAY SPECIAL OFFER POSTERS (5 Uploaded Banners) */}
+        <section className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
+                <Tag className="w-3.5 h-3.5 text-amber-600" />
+                One-Way Corridor Specials • ₹4,999/-
+              </div>
+              <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
+                Vijayawada ⇄ Hyderabad &amp; Guntur ⇄ Hyderabad Offers
+              </h2>
+            </div>
+            <a
+              href={`tel:${BRAND.phoneRaw}`}
+              className="px-4 py-2.5 rounded-xl bg-[#008a00] hover:bg-[#007500] text-white font-black text-xs sm:text-sm inline-flex items-center gap-2 shadow"
+            >
+              <Phone className="w-4 h-4 fill-white text-white" />
+              <span>Book Offer: 09393591444</span>
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {offerBanners.map((banner, idx) => (
+              <div
+                key={banner.title}
+                onClick={() => setLightbox({ photos: offerBanners, index: idx })}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setLightbox({ photos: offerBanners, index: idx });
+                  }
+                }}
+                className="group bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col"
+              >
+                <div className="relative h-52 sm:h-56 bg-slate-950 flex items-center justify-center p-1.5">
+                  <img
+                    src={banner.image}
+                    alt={banner.title}
+                    loading="lazy"
+                    onError={(e) => {
+                      const target = e.currentTarget;
+                      if (target.src !== banner.fallback) {
+                        target.src = banner.fallback;
+                      }
+                    }}
+                    className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
+                  />
+                  <span className="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/80 text-white group-hover:bg-amber-500 group-hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors">
+                    <ZoomIn className="w-4 h-4" />
+                  </span>
+                </div>
+                <div className="p-4 flex items-center justify-between gap-2 border-t border-slate-100">
+                  <div className="min-w-0">
+                    <div className="font-display text-sm font-black text-slate-900 truncate">
+                      {banner.title}
+                    </div>
+                    <div className="text-[11px] text-slate-500 truncate mt-0.5">
+                      {banner.caption}
+                    </div>
+                  </div>
+                  <span className="shrink-0 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[10px] font-black uppercase">
+                    {banner.tag}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -540,7 +742,7 @@ export const AboutUsPage: React.FC = () => {
                 Versatile AC Fleet
               </div>
               <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
-                Vehicles for Solo Trips to 40+ Guest Coaches
+                Tempo, Urbania, Mini Bus &amp; 40-Seater Luxury Coaches
               </h2>
             </div>
             <Link
@@ -558,7 +760,7 @@ export const AboutUsPage: React.FC = () => {
                 className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="relative h-48 bg-slate-950 flex items-center justify-center p-2">
+                  <div className="relative h-52 bg-slate-950 flex items-center justify-center p-2">
                     <img
                       src={f.image}
                       alt={f.name}
@@ -643,49 +845,44 @@ export const AboutUsPage: React.FC = () => {
           </div>
         </section>
 
-        {/* 8. OUR GALLERY (Ready for Extra Custom Images) */}
+        {/* 8. COMPLETE TEMPO, URBANIA, MINI BUS & LUXURY BUS GALLERY (All 10 Real Photos) */}
         <section className="space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 text-amber-300 text-xs font-extrabold uppercase tracking-wider">
                 <Camera className="w-3.5 h-3.5" />
-                Our Fleet &amp; Journey Gallery
+                Real Fleet &amp; Bus Photo Gallery
               </div>
               <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
-                Inspect Our Vehicles &amp; Cabins
+                Tempo Traveller, SML Mini Bus &amp; 40-Seater Luxury Coaches
               </h2>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Tap any photo below to zoom in and inspect our Force Urbania, SML AC Mini Bus &amp; 40-Seater Seater/Sleeper Bus cabins.
+              </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {gallerySlots.map((item) => (
-              <div
-                key={item.title}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all flex flex-col"
-              >
-                <div className="relative h-56 bg-slate-950 flex items-center justify-center p-2">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (target.src !== item.fallback) {
-                        target.src = item.fallback;
-                      }
-                    }}
-                    className="w-full h-full object-contain"
-                  />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/90 text-amber-300 border border-amber-400/40 text-[10px] font-black uppercase">
-                    {item.tag}
-                  </span>
-                </div>
-                <div className="p-3.5 text-center font-display text-sm font-bold text-slate-900">
-                  {item.title}
-                </div>
+          {renderPhotoGrid(fleetGalleryPhotos, 'h-56')}
+        </section>
+
+        {/* 8B. SERVICE BROCHURES, TEMPO TRAVELLER & BUS SHOWCASE POSTERS */}
+        <section className="space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                Fleet Banners, Tempo &amp; Route Posters
               </div>
-            ))}
+              <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
+                Buses, 16-Seater Tempo Traveller &amp; Highway Tariffs
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600">
+                Explore our official {BRAND.name} coach posters, school &amp; college tour flyers, and Vijayawada / Guntur ↔ Hyderabad quick-reference posters. Tap any poster to enlarge.
+              </p>
+            </div>
           </div>
+
+          {renderPhotoGrid(servicePosters, 'h-60')}
         </section>
 
         {/* 9. TESTIMONIALS & FAQ */}
@@ -813,6 +1010,89 @@ export const AboutUsPage: React.FC = () => {
           </div>
         </section>
       </div>
+
+      {/* Fullscreen Lightbox Modal */}
+      {lightbox && (
+        <div
+          className="fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
+          onClick={() => setLightbox(null)}
+        >
+          <div
+            className="relative max-w-4xl w-full bg-slate-950 rounded-3xl border border-amber-400/40 overflow-hidden shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={() => setLightbox(null)}
+              aria-label="Close preview"
+              className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-slate-900/90 hover:bg-amber-500 text-white hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="relative h-[60vh] sm:h-[70vh] bg-black flex items-center justify-center">
+              <img
+                src={lightbox.photos[lightbox.index].image}
+                alt={lightbox.photos[lightbox.index].title}
+                onError={(e) => {
+                  const target = e.currentTarget;
+                  const fb = lightbox.photos[lightbox.index].fallback;
+                  if (target.src !== fb) target.src = fb;
+                }}
+                className="w-full h-full object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox({
+                    ...lightbox,
+                    index: (lightbox.index - 1 + lightbox.photos.length) % lightbox.photos.length,
+                  })
+                }
+                aria-label="Previous photo"
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/80 hover:bg-amber-500 text-white hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightbox({
+                    ...lightbox,
+                    index: (lightbox.index + 1) % lightbox.photos.length,
+                  })
+                }
+                aria-label="Next photo"
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-slate-950/80 hover:bg-amber-500 text-white hover:text-slate-950 border border-white/20 flex items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+
+            <div className="p-4 sm:p-5 bg-slate-900 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div className="font-display text-base sm:text-lg font-black text-white">
+                  {lightbox.photos[lightbox.index].title}
+                </div>
+                {lightbox.photos[lightbox.index].caption && (
+                  <div className="text-xs text-slate-300 mt-0.5">
+                    {lightbox.photos[lightbox.index].caption}
+                  </div>
+                )}
+              </div>
+              <a
+                href={`tel:${BRAND.phoneRaw}`}
+                className="px-4 py-2 rounded-xl bg-[#008a00] hover:bg-[#007500] text-white font-black text-xs sm:text-sm inline-flex items-center gap-1.5"
+              >
+                <Phone className="w-4 h-4 fill-white text-white" />
+                <span>Call 09393591444</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
