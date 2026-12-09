@@ -13,6 +13,7 @@ const HourlyRentalsPage = lazy(() => import('./pages/HourlyRentalsPage').then((m
 const TourPackagesPage = lazy(() => import('./pages/TourPackagesPage').then((m) => ({ default: m.TourPackagesPage })));
 const FleetPage = lazy(() => import('./pages/FleetPage').then((m) => ({ default: m.FleetPage })));
 const TariffPage = lazy(() => import('./pages/TariffPage').then((m) => ({ default: m.TariffPage })));
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage').then((m) => ({ default: m.AboutUsPage })));
 const WhyUsPage = lazy(() => import('./pages/WhyUsPage').then((m) => ({ default: m.WhyUsPage })));
 const ReviewsPage = lazy(() => import('./pages/ReviewsPage').then((m) => ({ default: m.ReviewsPage })));
 const FaqPage = lazy(() => import('./pages/FaqPage').then((m) => ({ default: m.FaqPage })));
@@ -56,8 +57,8 @@ export function App() {
                 <Route path="/fleet" element={<FleetPage />} />
                 <Route path="/tariff" element={<TariffPage />} />
                 <Route path="/why-us" element={<WhyUsPage />} />
-                <Route path="/about" element={<WhyUsPage />} />
-                <Route path="/about-us" element={<WhyUsPage />} />
+                <Route path="/about" element={<AboutUsPage />} />
+                <Route path="/about-us" element={<AboutUsPage />} />
                 <Route path="/reviews" element={<ReviewsPage />} />
                 <Route path="/faq" element={<FaqPage />} />
                 <Route path="/contact" element={<ContactPage />} />

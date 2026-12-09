@@ -16,7 +16,7 @@ export const Navbar: React.FC = () => {
   const { openBooking } = useBookingModal();
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `px-2.5 xl:px-3 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
+    `px-2 xl:px-2.5 py-2 rounded-lg text-xs xl:text-sm font-semibold whitespace-nowrap transition-colors ${
       isActive
         ? 'text-amber-400 bg-white/10'
         : 'text-slate-200 hover:text-amber-300 hover:bg-white/5'
@@ -87,6 +87,9 @@ export const Navbar: React.FC = () => {
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
+            <NavLink to="/about-us" className={navLinkClass}>
+              About Us
+            </NavLink>
             <NavLink to="/airport-cabs" className={navLinkClass}>
               Airport Transfer
             </NavLink>
@@ -147,6 +150,7 @@ export const Navbar: React.FC = () => {
           <div className="lg:hidden bg-[#0c1220] border-t border-white/10 px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto">
             {[
               { to: '/', label: 'Home' },
+              { to: '/about-us', label: 'About Us' },
               { to: '/airport-cabs', label: 'Airport Transfer' },
               { to: '/outstation-cabs', label: 'Outstation Cabs' },
               { to: '/hourly-rentals', label: 'Hourly Rentals' },
