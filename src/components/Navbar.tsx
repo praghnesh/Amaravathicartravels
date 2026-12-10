@@ -86,8 +86,8 @@ export const Navbar: React.FC = () => {
             <NavLink to="/" end className={navLinkClass}>
               Home
             </NavLink>
-            <NavLink to="/about-us" className={navLinkClass}>
-              About Us
+            <NavLink to="/bus-and-mini-bus" className={navLinkClass}>
+              Bus &amp; Mini Bus
             </NavLink>
             <NavLink to="/airport-cabs" className={navLinkClass}>
               Airport Transfer
@@ -149,7 +149,7 @@ export const Navbar: React.FC = () => {
           <div className="lg:hidden bg-[#0c1220] border-t border-white/10 px-4 py-4 space-y-1.5 max-h-[80vh] overflow-y-auto">
             {[
               { to: '/', label: 'Home' },
-              { to: '/about-us', label: 'About Us' },
+              { to: '/bus-and-mini-bus', label: 'Bus & Mini Bus' },
               { to: '/airport-cabs', label: 'Airport Transfer' },
               { to: '/outstation-cabs', label: 'Outstation Cabs' },
               { to: '/hourly-rentals', label: 'Hourly Rentals' },
