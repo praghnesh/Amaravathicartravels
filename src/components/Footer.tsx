@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 
 export const Footer: React.FC = () => {
@@ -37,7 +37,7 @@ export const Footer: React.FC = () => {
               aria-label="WhatsApp Support"
               className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#25D366] text-white inline-flex items-center justify-center transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
             </a>
           </div>
 

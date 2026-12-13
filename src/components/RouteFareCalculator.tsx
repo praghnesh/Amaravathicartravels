@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Phone, MessageCircle, Calculator, IndianRupee, CheckCircle2 } from 'lucide-react';
+import { Phone, Calculator, IndianRupee, CheckCircle2 } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { FLEET } from '../data/fleet';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -350,7 +351,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
               type="submit"
               className="w-full py-3.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>Book This Fare on WhatsApp</span>
             </button>
             <a

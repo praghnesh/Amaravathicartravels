@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Phone,
-  MessageCircle,
   Mail,
   MapPin,
   Send,
   CheckCircle2,
   ExternalLink,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { LocationInput } from '../components/LocationInput';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -104,7 +104,7 @@ export const ContactPage: React.FC = () => {
                 className="flex items-center gap-4 group"
               >
                 <span className="w-11 h-11 rounded-full bg-orange-50 border border-orange-100 text-[#F06418] flex items-center justify-center shrink-0">
-                  <MessageCircle className="w-5 h-5" />
+                  <WhatsAppIcon className="w-5 h-5" />
                 </span>
                 <div>
                   <div className="text-xs font-bold text-[#0E223D]">WhatsApp</div>

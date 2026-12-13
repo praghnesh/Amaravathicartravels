@@ -1,5 +1,6 @@
 import React from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 
 export const FloatingActions: React.FC = () => {
@@ -14,7 +15,7 @@ export const FloatingActions: React.FC = () => {
           aria-label="Chat on WhatsApp"
           className="w-13 h-13 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform"
         >
-          <MessageCircle className="w-7 h-7 fill-white" />
+          <WhatsAppIcon className="w-7 h-7" />
         </a>
       </div>
 

@@ -1,5 +1,6 @@
 import React from 'react';
-import { Phone, MessageCircle } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 
 interface PageBannerProps {
@@ -34,7 +35,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({ badge, title, subtitle, 
           rel="noreferrer"
           className="px-5 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
         >
-          <MessageCircle className="w-4 h-4" />
+          <WhatsAppIcon className="w-4 h-4" />
           <span>WhatsApp</span>
         </a>
       </div>

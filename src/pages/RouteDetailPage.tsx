@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Phone, MessageCircle, Briefcase, Users } from 'lucide-react';
+import { Phone, Briefcase, Users } from 'lucide-react';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
 import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -100,7 +101,7 @@ export const RouteDetailPage: React.FC = () => {
                 rel="noreferrer"
                 className="px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
               >
-                <MessageCircle className="w-4 h-4" />
+                <WhatsAppIcon className="w-4 h-4" />
                 <span>WhatsApp</span>
               </a>
               <a

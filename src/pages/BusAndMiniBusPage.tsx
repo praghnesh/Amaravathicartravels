@@ -4,7 +4,6 @@ import {
   Users,
   CheckCircle2,
   Phone,
-  MessageCircle,
   Snowflake,
   ShieldCheck,
   Music,
@@ -12,6 +11,7 @@ import {
   X,
   ZoomIn,
 } from 'lucide-react';
+import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { FLEET } from '../data/fleet';
 import { MEDIA } from '../assets/media';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -106,7 +106,7 @@ export const BusAndMiniBusPage: React.FC = () => {
               rel="noreferrer"
               className="px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4" />
               <span>WhatsApp Quote</span>
             </a>
           </div>

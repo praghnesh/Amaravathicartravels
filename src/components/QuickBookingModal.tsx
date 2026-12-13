@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { X, MessageCircle, Phone } from 'lucide-react';
+import { X, Phone } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { useBookingModal } from '../context/BookingModalContext';
 import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
@@ -132,7 +133,7 @@ export const QuickBookingModal: React.FC = () => {
           type="submit"
           className="w-full py-3 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
         >
-          <MessageCircle className="w-4 h-4" /> Confirm via WhatsApp ({BRAND.phoneDisplay})
+          <WhatsAppIcon className="w-4 h-4" /> Confirm via WhatsApp ({BRAND.phoneDisplay})
         </button>
 
         <a

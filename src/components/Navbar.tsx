@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Phone, MapPin, Clock, Briefcase, ChevronDown, Menu, X, MessageCircle } from 'lucide-react';
+import { Phone, MapPin, Clock, Briefcase, ChevronDown, Menu, X } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { useBookingModal } from '../context/BookingModalContext';
 
@@ -160,7 +161,7 @@ export const Navbar: React.FC = () => {
               rel="noreferrer"
               className="px-3.5 py-2 rounded-full border border-slate-300 hover:border-emerald-500 text-xs font-bold text-[#0E223D] inline-flex items-center gap-1.5 transition-colors"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
+              <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
               <span>WhatsApp</span>
             </a>
 

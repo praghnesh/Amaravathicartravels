@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Phone, MessageCircle, ArrowRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Phone, ArrowRight } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { MEDIA } from '../assets/media';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 
@@ -89,7 +90,7 @@ export const PromoCarousel: React.FC = () => {
                 rel="noreferrer"
                 className="px-4 py-2 rounded-full bg-[#25D366] text-white font-bold text-xs inline-flex items-center gap-1.5"
               >
-                <MessageCircle className="w-3.5 h-3.5" /> WhatsApp
+                <WhatsAppIcon className="w-3.5 h-3.5" /> WhatsApp
               </a>
               <Link
                 to={current.link}
