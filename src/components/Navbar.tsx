@@ -72,7 +72,7 @@ export const Navbar: React.FC = () => {
             <img
               src={BRAND.logo}
               alt={BRAND.name}
-              className="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-orange-200 shadow-xs"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl object-contain bg-white border border-slate-200/80 shadow-xs p-0.5"
             />
             <div className="leading-tight">
               <div className="font-display text-sm sm:text-base font-extrabold tracking-tight text-[#0E223D] uppercase">

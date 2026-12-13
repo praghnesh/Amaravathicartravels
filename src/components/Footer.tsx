@@ -15,7 +15,7 @@ export const Footer: React.FC = () => {
                 <img
                   src={BRAND.logo}
                   alt={BRAND.name}
-                  className="w-11 h-11 rounded-lg object-cover"
+                  className="w-12 h-12 rounded-lg object-contain"
                 />
               </div>
               <div>
