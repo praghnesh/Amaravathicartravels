@@ -24,7 +24,7 @@ interface RouteOption {
 const ROUTE_OPTIONS: RouteOption[] = [
   {
     id: 'vja-hyd-oneway',
-    label: 'Vijayawada to Hyderabad - One Way',
+    label: 'Vijayawada to Hyderabad Cabs - One Way (275 km)',
     pickup: 'Vijayawada',
     destination: 'Hyderabad',
     mode: 'outstation',
@@ -34,7 +34,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-hyd-round',
-    label: 'Vijayawada to Hyderabad - Round Trip',
+    label: 'Vijayawada to Hyderabad Cabs - Round Trip (550 km)',
     pickup: 'Vijayawada',
     destination: 'Hyderabad',
     mode: 'outstation',
@@ -43,7 +43,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'gnt-hyd-oneway',
-    label: 'Guntur to Hyderabad - One Way',
+    label: 'Guntur to Hyderabad Cabs - One Way (295 km)',
     pickup: 'Guntur',
     destination: 'Hyderabad',
     mode: 'outstation',
@@ -53,7 +53,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'gnt-hyd-round',
-    label: 'Guntur to Hyderabad - Round Trip',
+    label: 'Guntur to Hyderabad Cabs - Round Trip (590 km)',
     pickup: 'Guntur',
     destination: 'Hyderabad',
     mode: 'outstation',
@@ -62,7 +62,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'hyd-gnt-oneway',
-    label: 'Hyderabad to Guntur - One Way',
+    label: 'Hyderabad to Guntur Cabs - One Way (295 km)',
     pickup: 'Hyderabad',
     destination: 'Guntur',
     mode: 'outstation',
@@ -72,7 +72,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'hyd-gnt-round',
-    label: 'Hyderabad to Guntur - Round Trip',
+    label: 'Hyderabad to Guntur Cabs - Round Trip (590 km)',
     pickup: 'Hyderabad',
     destination: 'Guntur',
     mode: 'outstation',
@@ -81,7 +81,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'hyd-vja-oneway',
-    label: 'Hyderabad to Vijayawada - One Way',
+    label: 'Hyderabad to Vijayawada Cabs - One Way (275 km)',
     pickup: 'Hyderabad',
     destination: 'Vijayawada',
     mode: 'outstation',
@@ -91,7 +91,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'hyd-vja-round',
-    label: 'Hyderabad to Vijayawada - Round Trip',
+    label: 'Hyderabad to Vijayawada Cabs - Round Trip (550 km)',
     pickup: 'Hyderabad',
     destination: 'Vijayawada',
     mode: 'outstation',
@@ -100,7 +100,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'local-4h',
-    label: '4 Hours (40 Km) Rental - Local',
+    label: '4 Hours (40 Km) Local Cabs Rental',
     pickup: 'Vijayawada / Guntur City',
     destination: '4 Hours / 40 Km Local Package',
     mode: 'local',
@@ -109,7 +109,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'local-6h',
-    label: '6 Hours (60 Km) Rental - Local',
+    label: '6 Hours (60 Km) Local Cabs Rental',
     pickup: 'Vijayawada / Guntur City',
     destination: '6 Hours / 60 Km Local Package',
     mode: 'local',
@@ -118,7 +118,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'local-8h',
-    label: '8 Hours (80 Km) Rental - Local',
+    label: '8 Hours (80 Km) Local Cabs Rental',
     pickup: 'Vijayawada / Guntur City',
     destination: '8 Hours / 80 Km Local Package',
     mode: 'local',
@@ -127,7 +127,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'local-10h',
-    label: '10 Hours (100 Km) Rental - Local',
+    label: '10 Hours (100 Km) Local Cabs Rental',
     pickup: 'Vijayawada / Guntur City',
     destination: '10 Hours / 100 Km Local Package',
     mode: 'local',
@@ -136,7 +136,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'local-12h',
-    label: '12 Hours (120 Km) Rental - Local',
+    label: '12 Hours (120 Km) Local Cabs Rental',
     pickup: 'Vijayawada / Guntur City',
     destination: '12 Hours / 120 Km Local Package',
     mode: 'local',
@@ -145,7 +145,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'airport-vga',
-    label: 'Airport Transfer (Gannavaram) - Local',
+    label: 'Airport Transfer Cabs (Gannavaram 25 km) - Local',
     pickup: 'Vijayawada City',
     destination: 'Gannavaram Airport (VGA)',
     mode: 'airport',
@@ -153,7 +153,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'airport-rgia',
-    label: 'Hyderabad Airport (Shamshabad) - Transfer',
+    label: 'Hyderabad Airport (Shamshabad 290 km) Cabs',
     pickup: 'Vijayawada / Guntur',
     destination: 'Shamshabad Airport (RGIA)',
     mode: 'airport',
@@ -162,7 +162,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-tpt-oneway',
-    label: 'Vijayawada to Tirupati - One Way',
+    label: 'Vijayawada to Tirupati Cabs - One Way (410 km)',
     pickup: 'Vijayawada',
     destination: 'Tirupati',
     mode: 'outstation',
@@ -171,7 +171,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-tpt-round',
-    label: 'Vijayawada to Tirupati - Round Trip',
+    label: 'Vijayawada to Tirupati Cabs - Round Trip (820 km)',
     pickup: 'Vijayawada',
     destination: 'Tirupati',
     mode: 'outstation',
@@ -180,7 +180,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-vzg-oneway',
-    label: 'Vijayawada to Vizag - One Way',
+    label: 'Vijayawada to Vizag Cabs - One Way (350 km)',
     pickup: 'Vijayawada',
     destination: 'Visakhapatnam (Vizag)',
     mode: 'outstation',
@@ -189,7 +189,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-vzg-round',
-    label: 'Vijayawada to Vizag - Round Trip',
+    label: 'Vijayawada to Vizag Cabs - Round Trip (700 km)',
     pickup: 'Vijayawada',
     destination: 'Visakhapatnam (Vizag)',
     mode: 'outstation',
@@ -198,7 +198,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-chn-oneway',
-    label: 'Vijayawada to Chennai - One Way',
+    label: 'Vijayawada to Chennai Cabs - One Way (455 km)',
     pickup: 'Vijayawada',
     destination: 'Chennai',
     mode: 'outstation',
@@ -207,7 +207,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-chn-round',
-    label: 'Vijayawada to Chennai - Round Trip',
+    label: 'Vijayawada to Chennai Cabs - Round Trip (910 km)',
     pickup: 'Vijayawada',
     destination: 'Chennai',
     mode: 'outstation',
@@ -216,7 +216,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-rjy-oneway',
-    label: 'Vijayawada - Rajahmundry - One Way',
+    label: 'Vijayawada - Rajahmundry Cabs - One Way (165 km)',
     pickup: 'Vijayawada',
     destination: 'Rajahmundry',
     mode: 'outstation',
@@ -225,7 +225,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-rjy-round',
-    label: 'Vijayawada - Rajahmundry - Round Trip',
+    label: 'Vijayawada - Rajahmundry Cabs - Round Trip (330 km)',
     pickup: 'Vijayawada',
     destination: 'Rajahmundry',
     mode: 'outstation',
@@ -234,7 +234,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-bvm-oneway',
-    label: 'Vijayawada - Bhimavaram - One Way',
+    label: 'Vijayawada - Bhimavaram Cabs - One Way (115 km)',
     pickup: 'Vijayawada',
     destination: 'Bhimavaram',
     mode: 'outstation',
@@ -243,7 +243,7 @@ const ROUTE_OPTIONS: RouteOption[] = [
   },
   {
     id: 'vja-bvm-round',
-    label: 'Vijayawada - Bhimavaram - Round Trip',
+    label: 'Vijayawada - Bhimavaram Cabs - Round Trip (230 km)',
     pickup: 'Vijayawada',
     destination: 'Bhimavaram',
     mode: 'outstation',

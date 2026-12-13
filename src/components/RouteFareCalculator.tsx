@@ -191,7 +191,11 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
             >
               {POPULAR_ROUTE_SPECS.map((r) => (
                 <option key={r.slug} value={r.slug}>
-                  {r.title} ({r.from} → {r.to})
+                  {r.slug === 'hourly-local-packages'
+                    ? 'Hourly Local Cabs (4 / 6 / 8 / 10 / 12 hrs) — 40 to 120 km'
+                    : r.slug === 'airport-transfer-cabs'
+                      ? 'Airport Transfer Cabs (VGA 25 km / RGIA 290 km)'
+                      : `${r.title} — ${r.distanceKm} km`}
                 </option>
               ))}
             </select>
