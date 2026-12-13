@@ -1,1 +1,37 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --brand-primary: #0F2137;
+    --brand-primary-deep: #0E1E36;
+    --brand-accent: #F06418;
+    --brand-accent-hover: #DC530A;
+    --brand-hero-card: #2D3846;
+    --brand-call: #008a00;
+    --brand-whatsapp: #25D366;
+    --brand-surface: #FFFFFF;
+    --brand-ink: #0E223D;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: var(--brand-ink);
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 10;
+}
