@@ -8,8 +8,9 @@ import { MEDIA } from '../assets/media';
 import { BookingWidget } from '../components/BookingWidget';
 import { RouteFareCalculator } from '../components/RouteFareCalculator';
 import { PromoCarousel } from '../components/PromoCarousel';
-import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { SocialShareBar } from '../components/SocialShareBar';
+import { LatestPagesStrip } from '../components/LatestPagesStrip';
+import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useBookingModal } from '../context/BookingModalContext';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -499,94 +500,8 @@ export const HomePage: React.FC = () => {
           </div>
         </div>
 
-        {/* 8. LATEST PAGES PHOTO CARDS — Matches Screenshots 13-16 */}
-        <div className="pt-4 space-y-5">
-          <div className="flex items-center gap-4">
-            <h2 className="font-condensed text-2xl font-extrabold uppercase tracking-tight text-neutral-950 shrink-0">
-              Latest Pages
-            </h2>
-            <div className="h-px bg-slate-200 flex-1" />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              {
-                title: '19 / 26 SEATER MINI BUS',
-                image: MEDIA.fleetMinibus,
-                to: '/bus-and-mini-bus?coach=mini-bus',
-              },
-              {
-                title: '16 SEATER FORCE URBANIA',
-                image: MEDIA.urbaniaFront,
-                to: '/bus-and-mini-bus?coach=force-urbania',
-              },
-              {
-                title: '40 SEATER LUXURY BUS',
-                image: MEDIA.bus40Exterior,
-                to: '/bus-and-mini-bus?coach=luxury-bus-40',
-              },
-              {
-                title: 'TOYOTA INNOVA CRYSTA (7+1)',
-                image: MEDIA.fleetCrysta,
-                to: '/car-rental?car=innova-crysta',
-              },
-              {
-                title: 'SWIFT DZIRE & ETIOS (4+1)',
-                image: MEDIA.fleetSedan,
-                to: '/car-rental?car=swift-dzire',
-              },
-              {
-                title: 'MARUTI ERTIGA & INNOVA SUV',
-                image: MEDIA.fleetMpv,
-                to: '/car-rental?car=maruti-ertiga',
-              },
-              {
-                title: 'HYDERABAD TO VIJAYAWADA CABS',
-                image: MEDIA.heroBg,
-                to: '/routes/hyderabad-to-vijayawada',
-              },
-              {
-                title: 'GUNTUR TO HYDERABAD CABS',
-                image: MEDIA.fleetSedan,
-                to: '/routes/guntur-to-hyderabad',
-              },
-              {
-                title: 'TIRUPATI & TIRUMALA',
-                image: MEDIA.destTirupati,
-                to: '/routes/vijayawada-to-tirupati',
-              },
-              {
-                title: 'VIZAG',
-                image: MEDIA.destVizag,
-                to: '/routes/vijayawada-to-vizag',
-              },
-              {
-                title: 'SRISAILAM',
-                image: MEDIA.destSrisailam,
-                to: '/routes/vijayawada-to-srisailam',
-              },
-            ].map((card) => (
-              <Link
-                key={card.title}
-                to={card.to}
-                className="group bg-white border border-slate-200 hover:border-[#001B8E] shadow-xs overflow-hidden flex flex-col justify-between transition-all"
-              >
-                <div className="w-full sm:h-48 bg-slate-50 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={card.image}
-                    alt={card.title}
-                    className="w-full h-auto max-h-[380px] sm:h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
-                  />
-                </div>
-                <div className="p-3 sm:p-4 bg-white text-center">
-                  <h3 className="font-condensed text-lg font-extrabold uppercase tracking-tight text-[#C61D1D] group-hover:text-[#001B8E]">
-                    {card.title}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
+        {/* 8. LATEST PAGES PHOTO CARDS */}
+        <LatestPagesStrip embedded />
       </section>
 
       {/* 9. SEO KEYWORD COVERAGE DIRECTORY */}

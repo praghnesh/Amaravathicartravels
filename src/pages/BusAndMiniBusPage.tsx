@@ -12,6 +12,7 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { LatestPagesStrip } from '../components/LatestPagesStrip';
 import { FLEET } from '../data/fleet';
 import { MEDIA } from '../assets/media';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -554,6 +555,9 @@ export const BusAndMiniBusPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* 6. LATEST PAGES — Shows all other Coaches, Cars & Popular Routes except current page */}
+      <LatestPagesStrip />
 
       {/* Photo Lightbox Modal */}
       {selectedPhoto && (

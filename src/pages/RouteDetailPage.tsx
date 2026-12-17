@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Phone, Briefcase, Users, CheckCircle2 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { SocialShareBar } from '../components/SocialShareBar';
+import { LatestPagesStrip } from '../components/LatestPagesStrip';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
 import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -239,6 +240,8 @@ export const RouteDetailPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <LatestPagesStrip />
     </div>
   );
 };
