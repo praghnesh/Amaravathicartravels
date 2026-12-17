@@ -278,29 +278,45 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {visibleFleet.map((car) => (
-            <div
-              key={car.id}
-              className="bg-white border border-slate-200 shadow-xs flex flex-col justify-between overflow-hidden"
-            >
-              <div>
-                <div className="relative h-52 bg-slate-950 flex items-center justify-center p-2">
-                  <img src={car.image} alt={car.name} className="w-full h-full object-contain" />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-white text-[#001B8E] text-[10px] font-extrabold uppercase">
-                    {car.categoryLabel}
-                  </span>
-                  <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold">
-                    ₹{car.outstationRatePerKm}/km
-                  </span>
-                </div>
-
-                <div className="p-4 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-bold text-base text-neutral-950">{car.name}</h3>
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-600 shrink-0">
-                      <Users className="w-3.5 h-3.5 text-[#001B8E]" /> {car.seating}
+          {visibleFleet.map((car) => {
+            const detailTo =
+              car.category === 'traveller'
+                ? `/bus-and-mini-bus?coach=${car.id}`
+                : `/car-rental?car=${car.id}`;
+            return (
+              <div
+                key={car.id}
+                className="bg-white border border-slate-200 shadow-xs flex flex-col justify-between overflow-hidden"
+              >
+                <div>
+                  <Link
+                    to={detailTo}
+                    className="relative h-52 bg-slate-950 flex items-center justify-center p-2 group overflow-hidden"
+                  >
+                    <img
+                      src={car.image}
+                      alt={car.name}
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                    <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 bg-white text-[#001B8E] text-[10px] font-extrabold uppercase">
+                      {car.categoryLabel}
                     </span>
-                  </div>
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold">
+                      ₹{car.outstationRatePerKm}/km
+                    </span>
+                  </Link>
+
+                  <div className="p-4 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link to={detailTo} className="hover:text-[#001B8E] transition-colors">
+                        <h3 className="font-bold text-base text-neutral-950 hover:text-[#001B8E]">
+                          {car.name}
+                        </h3>
+                      </Link>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-600 shrink-0">
+                        <Users className="w-3.5 h-3.5 text-[#001B8E]" /> {car.seating}
+                      </span>
+                    </div>
 
                   <div className="grid grid-cols-2 gap-2 bg-slate-50 border border-slate-200 p-2.5 text-xs">
                     <div>
@@ -352,7 +368,8 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -509,8 +526,23 @@ export const HomePage: React.FC = () => {
                 to: '/bus-and-mini-bus?coach=luxury-bus-40',
               },
               {
-                title: 'HYDERABAD TO VIJAYAWADA CABS',
+                title: 'TOYOTA INNOVA CRYSTA (7+1)',
                 image: MEDIA.fleetCrysta,
+                to: '/car-rental?car=innova-crysta',
+              },
+              {
+                title: 'SWIFT DZIRE & ETIOS (4+1)',
+                image: MEDIA.fleetSedan,
+                to: '/car-rental?car=swift-dzire',
+              },
+              {
+                title: 'MARUTI ERTIGA & INNOVA SUV',
+                image: MEDIA.fleetMpv,
+                to: '/car-rental?car=maruti-ertiga',
+              },
+              {
+                title: 'HYDERABAD TO VIJAYAWADA CABS',
+                image: MEDIA.heroBg,
                 to: '/routes/hyderabad-to-vijayawada',
               },
               {

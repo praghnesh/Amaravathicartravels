@@ -19,6 +19,26 @@ const LATEST_PAGES = [
     to: '/bus-and-mini-bus?coach=luxury-bus-40',
   },
   {
+    title: 'Toyota Innova Crysta (7+1)',
+    img: MEDIA.fleetCrysta,
+    to: '/car-rental?car=innova-crysta',
+  },
+  {
+    title: 'Swift Dzire & Etios (4+1)',
+    img: MEDIA.fleetSedan,
+    to: '/car-rental?car=swift-dzire',
+  },
+  {
+    title: 'Maruti Ertiga SUV (6+1)',
+    img: MEDIA.fleetMpv,
+    to: '/car-rental?car=maruti-ertiga',
+  },
+  {
+    title: '12 & 17 Seater Tempo',
+    img: MEDIA.fleetTraveller,
+    to: '/bus-and-mini-bus?coach=tempo-traveller',
+  },
+  {
     title: 'Hyderabad ⇄ Vijayawada',
     img: MEDIA.heroBg,
     to: '/routes/hyderabad-to-vijayawada',

@@ -27,6 +27,15 @@ export const BusAndMiniBusPage: React.FC = () => {
   const coaches = useMemo(() => FLEET.filter((v) => v.category === 'traveller'), []);
 
   const heroMeta = useMemo(() => {
+    if (activeCoachParam === 'force-urbania-12') {
+      return {
+        headline: '12 SEATER FORCE URBANIA RENTAL IN VIJAYAWADA',
+        subtitleName: '12 Seater Force Urbania VIP Coach',
+        image: MEDIA.urbaniaFront,
+        coachId: 'force-urbania',
+        groupDesc: '12 passengers in executive recliner seats with individual AC vents',
+      };
+    }
     if (activeCoachParam === 'force-urbania') {
       return {
         headline: '16 SEATER FORCE URBANIA RENTAL IN VIJAYAWADA',
@@ -45,10 +54,19 @@ export const BusAndMiniBusPage: React.FC = () => {
         groupDesc: 'up to 40 passengers with 2x2 pushback seating or luxury sleeper beds',
       };
     }
+    if (activeCoachParam === 'tempo-12') {
+      return {
+        headline: '12 SEATER TEMPO TRAVELLER RENTAL IN VIJAYAWADA',
+        subtitleName: '12 Seater AC Tempo Traveller',
+        image: MEDIA.fleetTraveller,
+        coachId: 'tempo-traveller',
+        groupDesc: '12 passengers for local events, pilgrimages and family outstation tours',
+      };
+    }
     if (activeCoachParam === 'tempo-traveller') {
       return {
-        headline: '12 & 17 SEATER TEMPO TRAVELLER RENTAL VIJAYAWADA',
-        subtitleName: '12 & 17 Seater AC Tempo Traveller',
+        headline: '17 SEATER TEMPO TRAVELLER RENTAL IN VIJAYAWADA',
+        subtitleName: '17 Seater AC Tempo Traveller',
         image: MEDIA.fleetTraveller,
         coachId: 'tempo-traveller',
         groupDesc: '12 to 17 passengers for pilgrimages, weddings and group highway excursions',
@@ -138,8 +156,10 @@ export const BusAndMiniBusPage: React.FC = () => {
         <div className="flex flex-wrap gap-2">
           {[
             { id: 'mini-bus', label: '19 / 26 Seater Mini Bus' },
+            { id: 'force-urbania-12', label: '12 Seater Force Urbania' },
             { id: 'force-urbania', label: '16 Seater Force Urbania' },
-            { id: 'tempo-traveller', label: 'Tempo Traveller' },
+            { id: 'tempo-12', label: '12 Seater Tempo' },
+            { id: 'tempo-traveller', label: '17 Seater Tempo' },
             { id: 'luxury-bus-40', label: '40 Seater Luxury Bus' },
           ].map((tab) => (
             <button
@@ -155,6 +175,12 @@ export const BusAndMiniBusPage: React.FC = () => {
               {tab.label}
             </button>
           ))}
+          <Link
+            to="/car-rental"
+            className="px-3.5 py-1.5 text-xs font-bold border border-emerald-600 text-emerald-700 bg-emerald-50 hover:bg-emerald-100"
+          >
+            4 &amp; 7 Seater Cabs →
+          </Link>
         </div>
 
         <h1 className="font-condensed text-[28px] sm:text-4xl font-extrabold uppercase tracking-tight text-neutral-950 leading-tight">

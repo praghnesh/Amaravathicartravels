@@ -103,31 +103,43 @@ export const FleetPage: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {section.items.map((car) => (
-                    <div
-                      key={car.id}
-                      className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="relative h-56 bg-slate-950 flex items-center justify-center p-2">
-                          <img
-                            src={car.image}
-                            alt={car.name}
-                            className="w-full h-full object-contain"
-                          />
-                          <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-white text-[#001B8E] text-[10px] font-extrabold uppercase">
-                            {car.categoryLabel}
-                          </span>
-                          <span className="absolute top-3 right-3 px-3 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold shadow">
-                            ₹{car.outstationRatePerKm}/km
-                          </span>
-                        </div>
+                  {section.items.map((car) => {
+                    const detailTo =
+                      car.category === 'traveller'
+                        ? `/bus-and-mini-bus?coach=${car.id}`
+                        : `/car-rental?car=${car.id}`;
+                    return (
+                      <div
+                        key={car.id}
+                        className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between"
+                      >
+                        <div>
+                          <Link
+                            to={detailTo}
+                            className="relative h-56 bg-slate-950 flex items-center justify-center p-2 group overflow-hidden"
+                          >
+                            <img
+                              src={car.image}
+                              alt={car.name}
+                              className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                            />
+                            <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-white text-[#001B8E] text-[10px] font-extrabold uppercase">
+                              {car.categoryLabel}
+                            </span>
+                            <span className="absolute top-3 right-3 px-3 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold shadow">
+                              ₹{car.outstationRatePerKm}/km
+                            </span>
+                          </Link>
 
-                        <div className="p-5 space-y-3">
-                          <div>
-                            <h4 className="font-display text-lg font-extrabold text-neutral-950">{car.name}</h4>
-                            <p className="text-xs text-slate-600 mt-0.5">{car.idealFor}</p>
-                          </div>
+                          <div className="p-5 space-y-3">
+                            <div>
+                              <Link to={detailTo} className="hover:text-[#001B8E] transition-colors">
+                                <h4 className="font-display text-lg font-extrabold text-neutral-950 hover:text-[#001B8E]">
+                                  {car.name}
+                                </h4>
+                              </Link>
+                              <p className="text-xs text-slate-600 mt-0.5">{car.idealFor}</p>
+                            </div>
 
                           <div className="grid grid-cols-3 gap-2 bg-slate-50 border border-slate-200 rounded-xs p-2.5 text-[11px] font-bold text-slate-700">
                             <span className="inline-flex items-center gap-1">
@@ -189,7 +201,8 @@ export const FleetPage: React.FC = () => {
                         </button>
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             ))}

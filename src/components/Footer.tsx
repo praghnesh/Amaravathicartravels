@@ -4,12 +4,12 @@ import { BRAND } from '../config/brand';
 
 export const Footer: React.FC = () => {
   const fleetLinks = [
-    { label: 'SWIFT DZIRE & ETIOS (4+1 SEATER)', to: '/fleet', highlight: false },
-    { label: 'MARUTI ERTIGA & INNOVA (6+1 / 7+1)', to: '/fleet', highlight: false },
-    { label: 'TOYOTA INNOVA CRYSTA (7+1 LUXURY)', to: '/fleet', highlight: false },
-    { label: '12 SEATER FORCE URBANIA', to: '/bus-and-mini-bus?coach=force-urbania', highlight: false },
+    { label: 'SWIFT DZIRE & ETIOS (4+1 SEATER)', to: '/car-rental?car=swift-dzire', highlight: false },
+    { label: 'MARUTI ERTIGA & INNOVA (6+1 / 7+1)', to: '/car-rental?car=maruti-ertiga', highlight: false },
+    { label: 'TOYOTA INNOVA CRYSTA (7+1 LUXURY)', to: '/car-rental?car=innova-crysta', highlight: false },
+    { label: '12 SEATER FORCE URBANIA', to: '/bus-and-mini-bus?coach=force-urbania-12', highlight: false },
     { label: '16 SEATER FORCE URBANIA', to: '/bus-and-mini-bus?coach=force-urbania', highlight: false },
-    { label: '12 SEATER TEMPO TRAVELLER', to: '/bus-and-mini-bus?coach=tempo-traveller', highlight: false },
+    { label: '12 SEATER TEMPO TRAVELLER', to: '/bus-and-mini-bus?coach=tempo-12', highlight: false },
     { label: '17 SEATER TEMPO TRAVELLER', to: '/bus-and-mini-bus?coach=tempo-traveller', highlight: false },
     { label: '26 SEATER MINI BUS', to: '/bus-and-mini-bus?coach=mini-bus', highlight: true },
     { label: '40 SEATER LUXURY & SLEEPER BUS', to: '/bus-and-mini-bus?coach=luxury-bus-40', highlight: false },

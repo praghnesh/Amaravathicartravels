@@ -22,6 +22,9 @@ const CorporateTravelPage = lazy(() =>
 const FleetPage = lazy(() =>
   import('./pages/FleetPage').then((m) => ({ default: m.FleetPage }))
 );
+const CarDetailPage = lazy(() =>
+  import('./pages/CarDetailPage').then((m) => ({ default: m.CarDetailPage }))
+);
 const TariffPage = lazy(() =>
   import('./pages/TariffPage').then((m) => ({ default: m.TariffPage }))
 );
@@ -48,7 +51,7 @@ const RouteDetailPage = lazy(() =>
 );
 
 const ScrollToTop: React.FC = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash } = useLocation();
   useEffect(() => {
     if (hash) {
       const targetId = hash.slice(1);
@@ -61,7 +64,7 @@ const ScrollToTop: React.FC = () => {
       return () => clearTimeout(timer);
     }
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname, search, hash]);
   return null;
 };
 
@@ -93,6 +96,7 @@ export function App(): React.ReactElement {
                 <Route path="/airport-cabs" element={<AirportCabsPage />} />
                 <Route path="/corporate-travel" element={<CorporateTravelPage />} />
                 <Route path="/fleet" element={<FleetPage />} />
+                <Route path="/car-rental" element={<CarDetailPage />} />
                 <Route path="/tariff" element={<TariffPage />} />
                 <Route path="/bus-and-mini-bus" element={<BusAndMiniBusPage />} />
                 <Route path="/bus-mini-bus" element={<BusAndMiniBusPage />} />
