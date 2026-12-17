@@ -16,7 +16,7 @@ export const BRAND = {
   phoneRaw: '+919393591444',
   phoneDigitsZero: '09393591444',
   whatsappNumber: '919393591444',
-  email: 'bookings@amaravathicartravels.in',
+  email: 'fastcartravels4@gmail.com',
   website: 'https://amaravathicartravels.in',
   logo: MEDIA.logo,
   heroBg: MEDIA.heroBg,
