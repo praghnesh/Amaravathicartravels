@@ -9,7 +9,7 @@ const SEARCH_INDEX = [
   ...POPULAR_ROUTE_SPECS.map((r) => ({ label: r.title, to: `/routes/${r.slug}` })),
   { label: 'Our Full Fleet (Cars, Tempo, Urbania & Buses)', to: '/fleet' },
   { label: 'Tariff & Fixed Hyderabad Corridor Rates', to: '/tariff' },
-  { label: 'Bus, Mini Bus & Force Urbania Gallery', to: '/bus-and-mini-bus#gallery' },
+  { label: 'Bus, Mini Bus & Force Urbania Gallery', to: '/gallery' },
   { label: 'Local Car Rentals (4 / 6 / 8 / 10 / 12 Hrs)', to: '/local-rentals' },
   { label: 'Outstation Cabs & Fare Calculator', to: '/outstation-cabs' },
   { label: 'Gannavaram (VGA) & Shamshabad Airport Taxis', to: '/airport-cabs' },
@@ -353,7 +353,7 @@ export const Navbar: React.FC = () => {
             </Link>
 
             <Link
-              to="/bus-and-mini-bus#gallery"
+              to="/gallery"
               onClick={closeMenu}
               className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
             >

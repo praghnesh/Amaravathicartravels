@@ -84,9 +84,8 @@ export const HomePage: React.FC = () => {
                 type="button"
                 aria-label={`View slide ${idx + 1}`}
                 onClick={() => setHeroIdx(idx)}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  heroIdx === idx ? 'w-5 bg-[#001B8E]' : 'w-2 bg-slate-400/70'
-                }`}
+                className={`h-2 rounded-full transition-all cursor-pointer ${heroIdx === idx ? 'w-5 bg-[#001B8E]' : 'w-2 bg-slate-400/70'
+                  }`}
               />
             ))}
           </div>
@@ -268,11 +267,10 @@ export const HomePage: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => setFleetFilter(tab.id)}
-              className={`px-4 py-1.5 rounded-xs text-xs font-bold cursor-pointer border transition-colors ${
-                fleetFilter === tab.id
-                  ? 'bg-[#001B8E] text-white border-[#001B8E]'
-                  : 'bg-white text-neutral-800 border-slate-300 hover:border-[#001B8E]'
-              }`}
+              className={`px-4 py-1.5 rounded-xs text-xs font-bold cursor-pointer border transition-colors ${fleetFilter === tab.id
+                ? 'bg-[#001B8E] text-white border-[#001B8E]'
+                : 'bg-white text-neutral-800 border-slate-300 hover:border-[#001B8E]'
+                }`}
             >
               {tab.label}
             </button>

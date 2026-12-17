@@ -28,6 +28,9 @@ const TariffPage = lazy(() =>
 const BusAndMiniBusPage = lazy(() =>
   import('./pages/BusAndMiniBusPage').then((m) => ({ default: m.BusAndMiniBusPage }))
 );
+const GalleryPage = lazy(() =>
+  import('./pages/GalleryPage').then((m) => ({ default: m.GalleryPage }))
+);
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
@@ -93,6 +96,7 @@ export function App(): React.ReactElement {
                 <Route path="/tariff" element={<TariffPage />} />
                 <Route path="/bus-and-mini-bus" element={<BusAndMiniBusPage />} />
                 <Route path="/bus-mini-bus" element={<BusAndMiniBusPage />} />
+                <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about-us" element={<AboutPage />} />
                 <Route path="/why-us" element={<AboutPage />} />

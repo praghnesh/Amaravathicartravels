@@ -38,8 +38,8 @@ export const SocialShareBar: React.FC<SocialShareBarProps> = ({
           𝕏
         </a>
         <Link
-          to="/bus-and-mini-bus#gallery"
-          aria-label="Explore Bus & Mini Bus Gallery"
+          to="/gallery"
+          aria-label="Explore Our Vehicles Image Gallery"
           className="w-16 h-11 bg-[#CA212A] hover:opacity-90 text-white font-serif italic font-bold text-base flex items-center justify-center transition-opacity"
         >
           P

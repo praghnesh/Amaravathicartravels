@@ -4,6 +4,7 @@ import { Phone, ArrowRight } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { MEDIA } from '../assets/media';
 import { SocialShareBar } from '../components/SocialShareBar';
+import { LatestPagesStrip } from '../components/LatestPagesStrip';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { usePageSeo } from '../hooks/usePageSeo';
 
@@ -55,6 +56,26 @@ const FAQ_ITEMS = [
   {
     q: '10. Is assistance available during the journey?',
     a: `Yes. Our Benz Circle operations desk is reachable 24/7 on ${BRAND.phoneDisplay} for route coordination, flight timing adjustments, or any in-trip support.`,
+  },
+  {
+    q: '11. Do you offer Vijayawada Airport pickup and drop services?',
+    a: 'Yes. We provide 24/7 cab, Innova Crysta, Force Urbania, and Mini Bus airport transfers to and from Gannavaram (Vijayawada Airport) as well as Shamshabad Airport (RGIA Hyderabad). Share your flight timing, pickup address, and luggage count when booking.',
+  },
+  {
+    q: '12. How do you maintain vehicle cleanliness and safety?',
+    a: 'Every car and bus undergoes routine mechanical inspection, cabin sanitization, clean seat-cover upkeep, and verification of tyre/AC health before dispatch.',
+  },
+  {
+    q: '13. Can I rent a Tempo Traveller or car for a one-day local trip in Vijayawada?',
+    a: 'Yes. Cars, Tempo Travellers, Force Urbanias, and Mini Buses can be hired for one-day local packages (4h, 6h, 8h, 10h & 12h slabs), temple sightseeing, business meetings, and family functions across Vijayawada, Guntur & Amaravati.',
+  },
+  {
+    q: '14. Do you provide transportation for school and college tours?',
+    a: 'Yes. We arrange group transportation using Tempo Travellers, 26-Seater AC Mini Buses, and 40-Seater Luxury Coaches for educational visits, industrial excursions, and college tours.',
+  },
+  {
+    q: `15. Why should I choose ${BRAND.name}?`,
+    a: `${BRAND.name} offers direct owner-operated Benz Circle dispatch on ${BRAND.phoneDisplay}, modern cars and group buses, fixed Hyderabad corridor pricing, verified chauffeurs, and clear written tariff quotes before departure.`,
   },
 ];
 
@@ -139,6 +160,8 @@ export const FaqsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <LatestPagesStrip />
     </div>
   );
 };

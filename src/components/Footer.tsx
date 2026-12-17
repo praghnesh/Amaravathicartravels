@@ -135,7 +135,7 @@ export const Footer: React.FC = () => {
             <Link to="/faqs" className="hover:text-blue-300">FAQs</Link>
             <Link to="/tariff" className="hover:text-blue-300">Tariff</Link>
             <Link to="/fleet" className="hover:text-blue-300">Fleet</Link>
-            <Link to="/bus-and-mini-bus#gallery" className="hover:text-blue-300">Gallery</Link>
+            <Link to="/gallery" className="hover:text-blue-300">Gallery</Link>
             <Link to="/privacy-policy" className="hover:text-blue-300">Privacy Policy</Link>
           </div>
           <p className="text-xs text-neutral-400">

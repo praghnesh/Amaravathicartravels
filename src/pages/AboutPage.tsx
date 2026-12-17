@@ -13,6 +13,7 @@ import {
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { MEDIA } from '../assets/media';
 import { SocialShareBar } from '../components/SocialShareBar';
+import { LatestPagesStrip } from '../components/LatestPagesStrip';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useBookingModal } from '../context/BookingModalContext';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -116,29 +117,6 @@ export const AboutPage: React.FC = () => {
       title: '24/7 Benz Circle Dispatch',
       desc: `Speak directly with our Vijayawada headquarters on ${BRAND.phoneDisplay} any hour of day or night.`,
       icon: Clock,
-    },
-  ];
-
-  const latestPages = [
-    {
-      title: '19–26 Seater AC Mini Bus',
-      img: MEDIA.fleetMinibus,
-      to: '/bus-and-mini-bus?coach=mini-bus',
-    },
-    {
-      title: 'Force Urbania 16-Seater',
-      img: MEDIA.urbaniaFront,
-      to: '/bus-and-mini-bus?coach=force-urbania',
-    },
-    {
-      title: '40-Seater Luxury Coach',
-      img: MEDIA.bus40Exterior,
-      to: '/bus-and-mini-bus?coach=luxury-bus-40',
-    },
-    {
-      title: 'Hyderabad ⇄ Vijayawada',
-      img: MEDIA.heroBg,
-      to: '/routes/hyderabad-to-vijayawada',
     },
   ];
 
@@ -334,7 +312,7 @@ export const AboutPage: React.FC = () => {
               to="/faqs"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-[#001B8E] hover:underline pt-1"
             >
-              <span>Read All 10 FAQs</span>
+              <span>Read All 15 FAQs</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
@@ -379,30 +357,7 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* 5. LATEST PAGES Strip */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pb-12 space-y-5">
-        <div className="flex items-center gap-3">
-          <h2 className="font-condensed text-2xl sm:text-3xl font-extrabold text-neutral-950 uppercase tracking-wide shrink-0">
-            LATEST PAGES
-          </h2>
-          <div className="flex-1 h-0.5 bg-slate-200" />
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {latestPages.map((card) => (
-            <Link key={card.title} to={card.to} className="group block space-y-2">
-              <div className="h-44 overflow-hidden bg-slate-100 border border-slate-200">
-                <img
-                  src={card.img}
-                  alt={card.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="text-center font-condensed text-lg font-extrabold text-[#C61D1D] uppercase group-hover:underline">
-                {card.title}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <LatestPagesStrip />
     </div>
   );
 };
