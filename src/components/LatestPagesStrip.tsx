@@ -26,7 +26,7 @@ const LATEST_PAGES = [
 ];
 
 export const LatestPagesStrip: React.FC = () => (
-  <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pb-12 pt-4 space-y-5">
+  <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-12 pt-4 space-y-5">
     <div className="flex items-center gap-3">
       <h2 className="font-condensed text-2xl sm:text-3xl font-extrabold text-neutral-950 uppercase tracking-wide shrink-0">
         LATEST PAGES

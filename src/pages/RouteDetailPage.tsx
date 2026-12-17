@@ -40,7 +40,7 @@ export const RouteDetailPage: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900">
       {/* 1. Editorial Condensed H1 + Destination / Route Photo + 4-Tile Social Bar — Matches Screenshots 2-5 */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pt-8 pb-6 space-y-5">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-6 space-y-5">
         <div className="space-y-2">
           <div className="text-xs text-slate-500 flex flex-wrap gap-1.5 font-medium">
             <Link to="/" className="hover:text-[#001B8E]">Home</Link>
@@ -74,7 +74,7 @@ export const RouteDetailPage: React.FC = () => {
 
       {/* 2. Route Intro + Plan Your Booking + Quick Links */}
       <section className="pb-12 bg-white">
-        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-5">
             <div className="space-y-2.5">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-950">
@@ -158,7 +158,7 @@ export const RouteDetailPage: React.FC = () => {
 
       {/* 3. Live Fare Calculator pre-set to this Route */}
       <section className="py-12 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
           <div className="text-center max-w-2xl mx-auto">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
               Calculate Exact Rate for {route.title}
@@ -173,7 +173,7 @@ export const RouteDetailPage: React.FC = () => {
 
       {/* 4. Fleet Options for this Route */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#001B8E]">
               <span className="w-5 h-0.5 bg-[#001B8E]" />

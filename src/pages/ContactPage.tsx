@@ -52,7 +52,7 @@ export const ContactPage: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900">
       {/* 1. Editorial Contact Layout Matching Screenshots 9-12 */}
-      <section className="max-w-4xl mx-auto px-4 pr-14 sm:px-6 pt-8 pb-8 space-y-6">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-8 space-y-6">
         <h1 className="font-condensed text-4xl sm:text-5xl font-extrabold text-neutral-950 uppercase tracking-tight">
           CONTACT US
         </h1>

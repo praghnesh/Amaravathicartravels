@@ -45,7 +45,7 @@ export const FleetPage: React.FC = () => {
     <div>
       {/* Top Royal Blue Header */}
       <section className="bg-[#001B8E] text-white py-12 sm:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 space-y-2.5">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-2.5">
           <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-blue-200">
             <span className="w-5 h-0.5 bg-white" />
             <span>Fleet</span>
@@ -63,7 +63,7 @@ export const FleetPage: React.FC = () => {
 
       {/* Browse by ride type */}
       <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 space-y-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="text-center sm:text-left mx-auto sm:mx-0 space-y-2">
               <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#001B8E]">

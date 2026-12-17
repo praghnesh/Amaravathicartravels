@@ -51,13 +51,6 @@ export const Navbar: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<'vehicles' | 'tours' | null>(null);
   const [query, setQuery] = useState('');
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 90);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -98,7 +91,7 @@ export const Navbar: React.FC = () => {
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#001B8E] text-white shadow-md">
-        <div className="max-w-6xl mx-auto px-4 pt-3 pb-3 sm:py-3.5 space-y-2">
+        <div className="max-w-6xl mx-auto px-4 py-2.5 sm:py-3 space-y-1.5">
           {/* Centered Crisp White Logo Card */}
           <div className="flex justify-center">
             <Link
@@ -122,11 +115,9 @@ export const Navbar: React.FC = () => {
             </Link>
           </div>
 
-          {!scrolled && (
-            <div className="text-center text-xs sm:text-sm font-medium text-white/95">
-              Contact Us:
-            </div>
-          )}
+          <div className="text-center text-xs sm:text-sm font-medium text-white/95">
+            Contact Us:
+          </div>
 
           {/* Always-Visible Hamburger Left | Phone Numbers Center | Search Right */}
           <div className="flex items-center justify-between gap-2 py-0.5">
@@ -167,22 +158,20 @@ export const Navbar: React.FC = () => {
             </button>
           </div>
 
-          {/* Crisp White "WhatsApp Us" CTA Button */}
-          {!scrolled && (
-            <div className="flex justify-center pt-1 pb-1.5">
-              <a
-                href={buildWhatsAppUrl(
-                  `Hello ${BRAND.name}, I would like to book a cab / mini bus in Vijayawada.`
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-white hover:bg-slate-100 text-neutral-900 font-semibold text-xs sm:text-sm px-6 py-2.5 rounded-xs shadow-sm inline-flex items-center gap-2 transition-colors"
-              >
-                <WhatsAppIcon className="w-4 h-4 text-neutral-900" />
-                <span>WhatsApp Us</span>
-              </a>
-            </div>
-          )}
+          {/* Crisp White "WhatsApp Us" CTA Button — Always Visible in Sticky Header */}
+          <div className="flex justify-center pt-0.5 pb-1">
+            <a
+              href={buildWhatsAppUrl(
+                `Hello ${BRAND.name}, I would like to book a cab / mini bus in Vijayawada.`
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="bg-white hover:bg-slate-100 text-neutral-900 font-semibold text-xs sm:text-sm px-6 py-2 rounded-xs shadow-sm inline-flex items-center gap-2 transition-colors"
+            >
+              <WhatsAppIcon className="w-4 h-4 text-neutral-900" />
+              <span>WhatsApp Us</span>
+            </a>
+          </div>
 
           {/* Desktop Horizontal Quick Bar */}
           <nav className="hidden lg:flex items-center justify-center gap-1 pt-2 border-t border-white/15">

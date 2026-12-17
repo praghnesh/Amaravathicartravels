@@ -134,7 +134,7 @@ export const BusAndMiniBusPage: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900">
       {/* 1. MOBILE & DESKTOP ARTICLE HERO HEADER — Matches Screenshots 19-20 */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pt-6 pb-8 space-y-5">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-8 space-y-5">
         <div className="flex flex-wrap gap-2">
           {[
             { id: 'mini-bus', label: '19 / 26 Seater Mini Bus' },
@@ -211,7 +211,7 @@ export const BusAndMiniBusPage: React.FC = () => {
       </section>
 
       {/* 2. EDITORIAL COACH ARTICLE FLOW — Matches Screenshots 20-30 */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pb-8 space-y-8">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8 space-y-8">
         <div className="space-y-3">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             {heroMeta.subtitleName} in Vijayawada &ndash; {BRAND.name}
@@ -319,7 +319,7 @@ export const BusAndMiniBusPage: React.FC = () => {
 
       {/* 3. COACH PRICING CARDS */}
       <section className="py-12 bg-slate-50 border-t border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-2">
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
               Select Your Group Coach &amp; Package
@@ -430,8 +430,8 @@ export const BusAndMiniBusPage: React.FC = () => {
       </section>
 
       {/* 4. REAL COACH INTERIOR & EXTERIOR GALLERY */}
-      <section id="gallery" className="py-12 bg-white border-t border-slate-200 scroll-mt-24">
-        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
+      <section id="gallery" className="py-12 bg-white border-t border-slate-200 scroll-mt-44">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
@@ -478,7 +478,7 @@ export const BusAndMiniBusPage: React.FC = () => {
 
       {/* 5. SPECIAL BUS, MINI BUS & TEMPO TOUR POSTERS */}
       <section className="py-12 bg-[#001B8E] text-white">
-        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="text-xs font-extrabold uppercase tracking-wider text-blue-200">

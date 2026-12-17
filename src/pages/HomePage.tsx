@@ -44,7 +44,7 @@ export const HomePage: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900">
       {/* 1. MOBILE OPENING HERO SECTION — Matches Screenshot 1 & 2 */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pt-5 pb-6 space-y-5">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-6 space-y-5">
         <h1 className="font-condensed text-[28px] sm:text-4xl font-extrabold uppercase tracking-tight text-neutral-950 leading-[1.12]">
           Car, Mini Bus &amp; Coach Rental for Vijayawada Local &amp; Highway Travel
         </h1>
@@ -98,7 +98,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 2. EDITORIAL INTRO + QUICK FARE WIDGET */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pb-8 space-y-6">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pb-8 space-y-6">
         <div className="space-y-4">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900 leading-snug">
             Local Car &amp; Bus Rentals in Vijayawada – {BRAND.name}
@@ -122,7 +122,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 3. WHY CHOOSE RENTALS + FEATURES + SUITABLE TRAVEL NEEDS (Screenshots 3-8 Style) */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 py-6 space-y-8 border-t border-slate-100">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-8 border-t border-slate-100">
         <div className="space-y-5">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900 leading-snug">
             Why Choose Cab &amp; Bus Rentals for Travel in Vijayawada?
@@ -228,7 +228,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 4. VEHICLE OPTIONS & OUR FULL FLEET WITH IMAGES, PER-KM & PHONE NUMBER */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 py-8 space-y-6 border-t border-slate-200">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6 border-t border-slate-200">
         <div className="space-y-2">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Vehicle Options for Local &amp; Outstation Travel
@@ -357,7 +357,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 5. LOCAL RENTAL & FIXED HIGHWAY PACKAGES + RATE CALCULATOR (Screenshot 10) */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 py-8 space-y-6 border-t border-slate-200">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6 border-t border-slate-200">
         <div className="space-y-3">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Local Rental &amp; Outstation Packages in Vijayawada
@@ -414,7 +414,7 @@ export const HomePage: React.FC = () => {
       <PromoCarousel />
 
       {/* 7. WHY CHOOSE AMARAVATHI CAR TRAVELS & CLOSING BOOKING BLOCK (Screenshots 11-12) */}
-      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 py-8 space-y-8">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-8">
         <div className="space-y-4">
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Why Choose {BRAND.name}?
@@ -539,14 +539,14 @@ export const HomePage: React.FC = () => {
                 to={card.to}
                 className="group bg-white border border-slate-200 hover:border-[#001B8E] shadow-xs overflow-hidden flex flex-col justify-between transition-all"
               >
-                <div className="h-48 sm:h-44 bg-slate-950 flex items-center justify-center overflow-hidden">
+                <div className="h-44 bg-slate-100 overflow-hidden">
                   <img
                     src={card.image}
                     alt={card.title}
-                    className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
-                <div className="p-4 bg-white">
+                <div className="p-3 sm:p-4 bg-white text-center">
                   <h3 className="font-condensed text-lg font-extrabold uppercase tracking-tight text-[#C61D1D] group-hover:text-[#001B8E]">
                     {card.title}
                   </h3>

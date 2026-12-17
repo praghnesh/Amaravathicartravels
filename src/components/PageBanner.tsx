@@ -12,7 +12,7 @@ interface PageBannerProps {
 
 export const PageBanner: React.FC<PageBannerProps> = ({ badge, title, subtitle, icon }) => (
   <section className="bg-[#001B8E] text-white py-10 sm:py-14 border-b border-white/10">
-    <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
       <div className="max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/15 border border-white/25 text-white text-xs font-bold uppercase tracking-wider">
           {icon}

@@ -123,7 +123,7 @@ export const AboutPage: React.FC = () => {
   return (
     <div className="bg-white text-neutral-900">
       {/* 1. Editorial Mobile-First About Header + Fleet Photo + 4-Tile Social Bar — Matches Screenshots 10-12 */}
-      <section className="max-w-3xl mx-auto px-4 pr-14 sm:px-6 pt-8 pb-8 space-y-5">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-8 pb-8 space-y-5">
         <h1 className="font-condensed text-4xl sm:text-5xl font-extrabold text-neutral-950 uppercase tracking-tight">
           ABOUT US
         </h1>
@@ -232,7 +232,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 2. Black Stats Strip */}
       <section className="bg-[#0B0B0B] text-white py-10">
-        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
           {[
             { value: BRAND.verifiedVehicles, label: 'Cars & Buses' },
             { value: BRAND.happyTravelers, label: 'Happy Passengers' },
@@ -251,7 +251,7 @@ export const AboutPage: React.FC = () => {
 
       {/* 3. Four Core Pillars */}
       <section className="py-12 bg-[#F8FAFC] border-y border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
             Why Choose {BRAND.name}?
           </h2>
@@ -278,8 +278,8 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* 4. Benz Circle Dispatch + FAQs Anchor */}
-      <section id="faqs" className="py-12 bg-white">
-        <div className="max-w-6xl mx-auto px-4 pr-14 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section id="faqs" className="py-12 bg-white scroll-mt-44">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-7 space-y-4">
             <h2 className="font-condensed text-2xl sm:text-3xl font-extrabold uppercase text-neutral-950">
               Frequently Asked Questions Preview

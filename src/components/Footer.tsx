@@ -33,7 +33,7 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="bg-[#0B0B0B] text-white pt-10 pb-10 border-t border-neutral-800">
-      <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-10">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {/* Column 1: Fleet & Coaches */}
           <div className="space-y-4">

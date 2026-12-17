@@ -51,7 +51,7 @@ export const GalleryPage: React.FC = () => {
 
   return (
     <div className="bg-white text-neutral-900">
-      <section className="max-w-4xl mx-auto px-4 pr-14 sm:px-6 pt-8 pb-8 space-y-5">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 pb-8 space-y-5">
         <h1 className="font-condensed text-3xl sm:text-5xl font-extrabold text-neutral-950 uppercase tracking-tight">
           OUR VEHICLES IMAGE GALLERY
         </h1>

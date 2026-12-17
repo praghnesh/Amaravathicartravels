@@ -29,7 +29,7 @@ export const OutstationCabsPage: React.FC = () => {
         icon={<MapPin className="w-3.5 h-3.5" />}
       />
 
-      <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 py-12 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
         <RouteFareCalculator />
 
         <div className="space-y-6">

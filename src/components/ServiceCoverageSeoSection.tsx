@@ -50,7 +50,7 @@ export const ServiceCoverageSeoSection: React.FC = () => {
 
   return (
     <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
-      <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
             Service Hubs, Airport Cabs &amp; Intercity Taxi Network
