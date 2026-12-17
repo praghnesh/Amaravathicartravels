@@ -1,3 +1,5 @@
+import { MEDIA } from '../assets/media';
+
 export interface PopularRouteSpec {
   slug: string;
   title: string;
@@ -7,6 +9,7 @@ export interface PopularRouteSpec {
   distanceKm: number;
   duration: string;
   highway: string;
+  image: string;
   defaultTripType: 'oneway' | 'roundtrip' | 'local';
   fixedRates?: {
     sedan: number;
@@ -29,6 +32,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 275,
     duration: '5 hrs 15 mins',
     highway: 'NH-65 Express Highway',
+    image: MEDIA.heroBg,
     defaultTripType: 'oneway',
     fixedRates: { sedan: 5000, suv: 6000, innova: 8000, crysta: 8500 },
     promoNote: 'Promotional one-way sedan drops start from ₹4,999/- depending on pickup slot.',
@@ -45,6 +49,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 275,
     duration: '5 hrs 15 mins',
     highway: 'NH-65 Express Highway',
+    image: MEDIA.fleetCrysta,
     defaultTripType: 'oneway',
     fixedRates: { sedan: 5000, suv: 6000, innova: 8000, crysta: 8500 },
     promoNote: 'Promotional one-way sedan drops start from ₹4,999/- with doorstep pickup across Vijayawada.',
@@ -61,6 +66,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 295,
     duration: '5 hrs 45 mins',
     highway: 'NH-65 / Piduguralla Corridor',
+    image: MEDIA.fleetMpv,
     defaultTripType: 'oneway',
     fixedRates: { sedan: 5000, suv: 6000, innova: 8000, crysta: 8500 },
     promoNote: 'Special fixed drop package available directly from Shamshabad Airport & Hyderabad City.',
@@ -77,6 +83,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 295,
     duration: '5 hrs 45 mins',
     highway: 'Via Piduguralla / NH-65',
+    image: MEDIA.fleetInnova,
     defaultTripType: 'oneway',
     fixedRates: { sedan: 5000, suv: 6000, innova: 8000, crysta: 8500 },
     promoNote: 'Doorstep pickup across Guntur & Tenali with promotional one-way drops from ₹4,999/-.',
@@ -93,6 +100,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 410,
     duration: '7 hrs 30 mins',
     highway: 'NH-16 / Naidupeta Express',
+    image: MEDIA.destTirupati,
     defaultTripType: 'roundtrip',
     cardSummary: 'One-way & round-trip cab service up to 410 km with ghat-experienced chauffeurs.',
     description:
@@ -107,6 +115,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 350,
     duration: '6 hrs 45 mins',
     highway: 'NH-16 Coastal Express',
+    image: MEDIA.destVizag,
     defaultTripType: 'roundtrip',
     cardSummary: 'One-way & coastal highway round-trip cab service up to 350 km via NH-16.',
     description:
@@ -121,6 +130,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 455,
     duration: '8 hrs 00 mins',
     highway: 'NH-16 Grand Trunk',
+    image: MEDIA.fleetSedan,
     defaultTripType: 'roundtrip',
     cardSummary: 'Direct outstation cab service up to 455 km for medical visits & Chennai Airport drops.',
     description:
@@ -135,6 +145,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 245,
     duration: '5 hrs 20 mins',
     highway: 'Nallamala Forest Ghat',
+    image: MEDIA.destSrisailam,
     defaultTripType: 'roundtrip',
     cardSummary: 'Scenic Nallamala Ghat round-trip darshan package (245 km) with experienced drivers.',
     description:
@@ -149,6 +160,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 80,
     duration: '4 to 12 Hours',
     highway: 'City Limits (Benz Circle / Guntur / Amaravati)',
+    image: MEDIA.destAmaravati,
     defaultTripType: 'local',
     cardSummary: 'Flexible local packages for 4h/40km, 6h/60km, 8h/80km, 10h/100km & 12h/120km.',
     description:
@@ -163,6 +175,7 @@ export const POPULAR_ROUTE_SPECS: PopularRouteSpec[] = [
     distanceKm: 25,
     duration: '30 mins – 5 hrs',
     highway: 'NH-16 / NH-65 Airport Corridors',
+    image: MEDIA.fleetEtios,
     defaultTripType: 'oneway',
     cardSummary: 'Punctual 24/7 pickups & drops for Vijayawada (VGA) and Hyderabad (RGIA) Airports.',
     description:

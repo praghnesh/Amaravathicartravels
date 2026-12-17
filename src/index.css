@@ -3,16 +3,15 @@
 
 @layer base {
   :root {
-    --brand-primary: #0F2137;
-    --brand-primary-deep: #0E1E36;
-    --brand-accent: #F06418;
-    --brand-accent-hover: #DC530A;
-    --brand-hero-card: #2D3846;
-    --brand-call: #008a00;
+    --brand-primary: #001B8E;
+    --brand-primary-deep: #001266;
+    --brand-accent: #001B8E;
+    --brand-call: #001B8E;
     --brand-whatsapp: #25D366;
+    --brand-green-tile: #22A84A;
     --brand-surface: #FFFFFF;
-    --brand-ink: #0E223D;
-    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --brand-ink: #111827;
+    --font-display: 'Barlow Condensed', 'Plus Jakarta Sans', 'Inter', sans-serif;
     --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
@@ -26,8 +25,12 @@
     max-width: 100%;
   }
 
-  h1, h2, h3, h4, .font-display {
-    font-family: var(--font-display);
+  h1, .font-condensed {
+    font-family: 'Barlow Condensed', 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h2, h3, h4, .font-display {
+    font-family: var(--font-sans);
   }
 }
 

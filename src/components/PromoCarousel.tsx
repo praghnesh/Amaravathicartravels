@@ -22,10 +22,10 @@ export const PromoCarousel: React.FC = () => {
     <section className="py-12 bg-slate-100 border-y border-slate-200">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-orange-100 text-[#F06418] text-xs font-extrabold uppercase tracking-wider">
+          <span className="inline-block px-3.5 py-1 rounded-xs bg-blue-50 border border-blue-200 text-[#001B8E] text-xs font-extrabold uppercase tracking-wider">
             Special Offers &amp; Highway Corridors
           </span>
-          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0E223D]">
+          <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-neutral-950">
             Exclusive Route Offers &amp; Luxury Coaches
           </h2>
         </div>
@@ -35,7 +35,7 @@ export const PromoCarousel: React.FC = () => {
           onMouseLeave={() => setPaused(false)}
           className="relative"
         >
-          <div className="relative h-[230px] sm:h-[420px] rounded-3xl overflow-hidden bg-[#0F2137] border border-slate-200 shadow-2xl flex items-center justify-center">
+          <div className="relative h-[230px] sm:h-[420px] rounded-3xl overflow-hidden bg-slate-950 border border-slate-200 shadow-2xl flex items-center justify-center">
             <img
               key={current.id}
               src={current.image}
@@ -46,7 +46,7 @@ export const PromoCarousel: React.FC = () => {
               }}
               className="w-full h-full object-contain bg-slate-950"
             />
-            <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#F06418] text-white text-xs font-extrabold uppercase shadow">
+            <span className="absolute top-3 left-3 px-3 py-1 rounded-xs bg-[#001B8E] text-white text-xs font-extrabold uppercase shadow">
               {current.badge}
             </span>
             <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-slate-950/90 text-white text-xs font-bold">
@@ -56,7 +56,7 @@ export const PromoCarousel: React.FC = () => {
               type="button"
               onClick={() => setIdx((p) => (p - 1 + banners.length) % banners.length)}
               aria-label="Previous slide"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F2137]/85 hover:bg-[#F06418] text-white flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#001B8E]/85 hover:bg-[#001366] text-white flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -64,7 +64,7 @@ export const PromoCarousel: React.FC = () => {
               type="button"
               onClick={() => setIdx((p) => (p + 1) % banners.length)}
               aria-label="Next slide"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#0F2137]/85 hover:bg-[#F06418] text-white flex items-center justify-center cursor-pointer transition-colors"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#001B8E]/85 hover:bg-[#001366] text-white flex items-center justify-center cursor-pointer transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -80,7 +80,7 @@ export const PromoCarousel: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               <a
                 href={`tel:${BRAND.phoneRaw}`}
-                className="px-4 py-2 rounded-full bg-[#008a00] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xs bg-[#001B8E] text-white font-bold text-xs inline-flex items-center gap-1.5"
               >
                 <Phone className="w-3.5 h-3.5" /> {BRAND.phoneDisplay}
               </a>
@@ -88,13 +88,13 @@ export const PromoCarousel: React.FC = () => {
                 href={buildWhatsAppUrl(`Hi ${BRAND.name}, interested in: ${current.title}`)}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-full bg-[#25D366] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xs bg-[#22A84A] text-white font-bold text-xs inline-flex items-center gap-1.5"
               >
                 <WhatsAppIcon className="w-3.5 h-3.5" /> WhatsApp
               </a>
               <Link
                 to={current.link}
-                className="px-4 py-2 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-xs inline-flex items-center gap-1"
+                className="px-4 py-2 rounded-xs border border-[#001B8E] text-[#001B8E] font-bold text-xs inline-flex items-center gap-1"
               >
                 Book <ArrowRight className="w-3.5 h-3.5" />
               </Link>

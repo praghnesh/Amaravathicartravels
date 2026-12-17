@@ -46,30 +46,30 @@ export const QuickBookingModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#0F2137]/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-[#001B8E]/75 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={closeBooking}
     >
       <form
         onSubmit={handleSubmit}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white rounded-3xl p-6 shadow-2xl border border-slate-100 space-y-4"
+        className="w-full max-w-md bg-white rounded-sm p-6 shadow-2xl border border-slate-200 space-y-4"
       >
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="font-display text-xl font-extrabold text-[#0E223D]">Quick Cab Booking</h3>
+            <h3 className="font-display text-xl font-extrabold text-[#001B8E]">Quick Cab Booking</h3>
             <p className="text-xs text-slate-500">Zero advance • Driver assigned in minutes</p>
           </div>
           <button
             type="button"
             onClick={closeBooking}
-            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer text-[#0E223D]"
+            className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center cursor-pointer text-neutral-900"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {prefill.notes && (
-          <div className="rounded-xl bg-orange-50 border border-orange-200 px-3 py-2 text-xs font-bold text-[#F06418]">
+          <div className="rounded-xs bg-blue-50 border border-blue-200 px-3 py-2 text-xs font-bold text-[#001B8E]">
             {prefill.notes}
           </div>
         )}
@@ -83,7 +83,7 @@ export const QuickBookingModal: React.FC = () => {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Enter 10-digit mobile number"
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F06418] focus:outline-none text-sm font-semibold"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#001B8E] focus:outline-none text-sm font-semibold"
             />
           </div>
           <div>
@@ -91,7 +91,7 @@ export const QuickBookingModal: React.FC = () => {
             <LocationInput
               value={pickup}
               onChange={setPickup}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F06418] focus:outline-none text-sm font-semibold"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#001B8E] focus:outline-none text-sm font-semibold"
             />
           </div>
           <div>
@@ -99,7 +99,7 @@ export const QuickBookingModal: React.FC = () => {
             <LocationInput
               value={destination}
               onChange={setDestination}
-              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#F06418] focus:outline-none text-sm font-semibold"
+              className="w-full px-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#001B8E] focus:outline-none text-sm font-semibold"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -108,7 +108,7 @@ export const QuickBookingModal: React.FC = () => {
               <select
                 value={vehicleId}
                 onChange={(e) => setVehicleId(e.target.value)}
-                className="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#F06418] focus:outline-none text-xs font-semibold bg-white"
+                className="w-full px-2.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#001B8E] focus:outline-none text-xs font-semibold bg-white"
               >
                 {FLEET.map((f) => (
                   <option key={f.id} value={f.id}>
@@ -123,7 +123,7 @@ export const QuickBookingModal: React.FC = () => {
                 type="date"
                 value={date}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full px-2.5 py-2 rounded-xl border border-slate-300 focus:border-[#F06418] focus:outline-none text-xs font-semibold"
+                className="w-full px-2.5 py-2 rounded-xl border border-slate-300 focus:border-[#001B8E] focus:outline-none text-xs font-semibold"
               />
             </div>
           </div>
@@ -131,14 +131,14 @@ export const QuickBookingModal: React.FC = () => {
 
         <button
           type="submit"
-          className="w-full py-3 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-md"
+          className="w-full py-3 rounded-xs bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-sm flex items-center justify-center gap-2 cursor-pointer shadow-sm"
         >
           <WhatsAppIcon className="w-4 h-4" /> Confirm via WhatsApp ({BRAND.phoneDisplay})
         </button>
 
         <a
           href={`tel:${BRAND.phoneRaw}`}
-          className="w-full py-2.5 rounded-full bg-[#008a00] hover:bg-[#007500] text-white font-bold text-xs flex items-center justify-center gap-1.5"
+          className="w-full py-2.5 rounded-xs bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-xs flex items-center justify-center gap-1.5"
         >
           <Phone className="w-3.5 h-3.5 fill-white" /> Or Call {BRAND.phoneDisplay}
         </a>

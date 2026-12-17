@@ -45,35 +45,35 @@ export const ContactPage: React.FC = () => {
 
   return (
     <div>
-      {/* Top Dark Navy Page Banner */}
-      <section className="bg-[#0F2137] text-white py-12 sm:py-14 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-            <span className="w-5 h-0.5 bg-[#F06418]" />
+      {/* Top Royal Blue Page Banner */}
+      <section className="bg-[#001B8E] text-white py-12 sm:py-14 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-blue-200">
+            <span className="w-5 h-0.5 bg-white" />
             <span>Get in Touch</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold">
+          <h1 className="font-condensed text-3xl sm:text-5xl font-extrabold uppercase">
             Contact {BRAND.name}
           </h1>
-          <div className="text-xs text-slate-300 flex gap-2">
-            <Link to="/" className="hover:text-[#F06418]">Home</Link>
+          <div className="text-xs text-white/80 flex gap-2">
+            <Link to="/" className="hover:text-white">Home</Link>
             <span>/</span>
             <span className="text-white font-semibold">Contact</span>
           </div>
         </div>
       </section>
 
-      {/* Main Split Section — Matches Screenshot 14 */}
+      {/* Main Split Section */}
       <section className="py-14 sm:py-18 bg-[#F8FAFC]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-                <span className="w-5 h-0.5 bg-[#F06418]" />
+              <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#001B8E]">
+                <span className="w-5 h-0.5 bg-[#001B8E]" />
                 <span>Get in Touch</span>
               </div>
-              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-[#0E223D]">
+              <h2 className="font-display text-2xl sm:text-4xl font-extrabold text-neutral-950">
                 Book a cab in Vijayawada
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed max-w-lg">
@@ -86,12 +86,12 @@ export const ContactPage: React.FC = () => {
                 href={`tel:${BRAND.phoneRaw}`}
                 className="flex items-center gap-4 group"
               >
-                <span className="w-11 h-11 rounded-full bg-orange-50 border border-orange-100 text-[#F06418] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-[#001B8E] flex items-center justify-center shrink-0">
                   <Phone className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-[#0E223D]">Call us</div>
-                  <div className="text-sm font-extrabold text-[#F06418] group-hover:underline">
+                  <div className="text-xs font-bold text-neutral-900">Call us</div>
+                  <div className="text-sm font-extrabold text-[#001B8E] group-hover:underline">
                     {BRAND.phoneDisplay}
                   </div>
                 </div>
@@ -103,12 +103,12 @@ export const ContactPage: React.FC = () => {
                 rel="noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <span className="w-11 h-11 rounded-full bg-orange-50 border border-orange-100 text-[#F06418] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-full bg-emerald-50 border border-emerald-100 text-[#22A84A] flex items-center justify-center shrink-0">
                   <WhatsAppIcon className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-[#0E223D]">WhatsApp</div>
-                  <div className="text-sm font-extrabold text-[#25D366] group-hover:underline">
+                  <div className="text-xs font-bold text-neutral-900">WhatsApp</div>
+                  <div className="text-sm font-extrabold text-[#22A84A] group-hover:underline">
                     Chat with us ({BRAND.phoneDisplay})
                   </div>
                 </div>
@@ -118,12 +118,12 @@ export const ContactPage: React.FC = () => {
                 href={`mailto:${BRAND.email}`}
                 className="flex items-center gap-4 group"
               >
-                <span className="w-11 h-11 rounded-full bg-orange-50 border border-orange-100 text-[#F06418] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-[#001B8E] flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-[#0E223D]">Email</div>
-                  <div className="text-sm font-semibold text-slate-600 group-hover:text-[#F06418]">
+                  <div className="text-xs font-bold text-neutral-900">Email</div>
+                  <div className="text-sm font-semibold text-slate-600 group-hover:text-[#001B8E]">
                     {BRAND.email}
                   </div>
                 </div>
@@ -135,11 +135,11 @@ export const ContactPage: React.FC = () => {
                 rel="noreferrer"
                 className="flex items-start gap-4 group"
               >
-                <span className="w-11 h-11 rounded-full bg-orange-50 border border-orange-100 text-[#F06418] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-full bg-blue-50 border border-blue-100 text-[#001B8E] flex items-center justify-center shrink-0">
                   <MapPin className="w-5 h-5" />
                 </span>
                 <div>
-                  <div className="text-xs font-bold text-[#0E223D] inline-flex items-center gap-1">
+                  <div className="text-xs font-bold text-neutral-900 inline-flex items-center gap-1">
                     <span>Address</span>
                     <ExternalLink className="w-3 h-3 text-slate-400" />
                   </div>
@@ -150,9 +150,9 @@ export const ContactPage: React.FC = () => {
           </div>
 
           {/* Right Column — Elevated Send an Enquiry Card (Mobile Number + Route + Message only) */}
-          <div className="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-100 space-y-5">
+          <div className="lg:col-span-6 bg-white rounded-sm p-6 sm:p-8 shadow-md border border-slate-200 space-y-5">
             <div>
-              <h3 className="font-display text-xl font-extrabold text-[#0E223D]">Send an enquiry</h3>
+              <h3 className="font-display text-xl font-extrabold text-[#001B8E]">Send an enquiry</h3>
               <p className="text-xs text-slate-500 mt-1">We&rsquo;ll get back to you within minutes.</p>
             </div>
 
@@ -170,7 +170,7 @@ export const ContactPage: React.FC = () => {
                     setPhone(e.target.value);
                   }}
                   placeholder="Enter 10-digit mobile number"
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F06418] focus:outline-none px-4 py-3 text-sm font-semibold text-[#0E223D]"
+                  className="w-full rounded-xs border border-slate-300 bg-white focus:border-[#001B8E] focus:outline-none px-4 py-3 text-sm font-semibold text-neutral-900"
                 />
               </div>
 
@@ -185,7 +185,7 @@ export const ContactPage: React.FC = () => {
                     setRouteService(val);
                   }}
                   placeholder="Vijayawada to Hyderabad, Guntur to Hyd, 8h Local..."
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F06418] focus:outline-none px-4 py-3 text-sm font-semibold text-[#0E223D]"
+                  className="w-full rounded-xs border border-slate-300 bg-white focus:border-[#001B8E] focus:outline-none px-4 py-3 text-sm font-semibold text-neutral-900"
                 />
               </div>
 
@@ -198,12 +198,12 @@ export const ContactPage: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell us about your trip (pickup date, car or bus preference)..."
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F06418] focus:outline-none px-4 py-3 text-sm font-medium text-[#0E223D]"
+                  className="w-full rounded-xs border border-slate-300 bg-white focus:border-[#001B8E] focus:outline-none px-4 py-3 text-sm font-medium text-neutral-900"
                 />
               </div>
 
               {sent && (
-                <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+                <div className="rounded-xs bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs font-semibold text-emerald-800 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>
                     WhatsApp enquiry opened! Our Benz Circle desk ({BRAND.phoneDisplay}) will reply within minutes.
@@ -213,7 +213,7 @@ export const ContactPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
+                className="w-full py-3.5 bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-colors"
               >
                 <Send className="w-4 h-4" />
                 <span>Send enquiry</span>

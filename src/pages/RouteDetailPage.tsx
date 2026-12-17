@@ -1,7 +1,8 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Phone, Briefcase, Users } from 'lucide-react';
+import { Phone, Briefcase, Users, CheckCircle2 } from 'lucide-react';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { SocialShareBar } from '../components/SocialShareBar';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
 import { FLEET } from '../data/fleet';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
@@ -22,66 +23,89 @@ export const RouteDetailPage: React.FC = () => {
   });
 
   const quickLinks = [
-    { label: 'View fleet vehicles', to: '/fleet' },
-    { label: 'Check transparent tariff', to: '/tariff' },
-    { label: `Contact ${BRAND.name}`, to: '/contact' },
-    { label: 'Outstation Cabs', to: '/outstation-cabs' },
-    { label: 'Airport Taxi', to: '/airport-cabs' },
-    { label: 'Local Car Rental', to: '/local-rentals' },
+    { label: 'View full car & bus fleet', to: '/fleet' },
+    { label: 'Check transparent tariff table', to: '/tariff' },
+    { label: 'Mini Bus, Tempo & Force Urbania', to: '/bus-and-mini-bus' },
+    { label: 'Frequently Asked Questions', to: '/faqs' },
+    { label: 'Airport Taxi (VGA / RGIA)', to: '/airport-cabs' },
+    { label: 'Local Car Rental (4h – 12h)', to: '/local-rentals' },
   ];
 
-  const whatWeOffer = [
-    {
-      title: 'Local and airport rides',
-      desc: 'Book a cab for Benz Circle, Kanuru, Patamata, Governorpet, Vijayawada Railway Station and Gannavaram Airport pickups or drops.',
-    },
-    {
-      title: 'Outstation travel',
-      desc: 'Plan comfortable outstation cabs from Vijayawada & Guntur to major cities with professional drivers and clear trip details.',
-    },
-    {
-      title: 'Vehicle options',
-      desc: 'Choose from our active fleet shown on the website, including Sedans, Ertiga SUV, Innova Crysta, Force Urbania, Tempo Traveller & Buses.',
-    },
+  const bookingChecklist = [
+    'Estimated pickup time, exact pickup landmark in Vijayawada / Hyderabad / Guntur & passenger count',
+    'Upfront clarity on per-km outstation tariff, fixed highway rates, driver batta & toll exclusions',
+    'Verified driver contact details, live GPS tracking & clean AC vehicle photo shared before departure',
   ];
 
   return (
-    <div>
-      {/* 1. Top Dark Navy Banner */}
-      <section className="bg-[#0F2137] text-white py-12 sm:py-14 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-2.5">
-          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-            <span className="w-5 h-0.5 bg-[#F06418]" />
-            <span>{route.eyebrow}</span>
+    <div className="bg-white text-neutral-900">
+      {/* 1. Editorial Condensed H1 + Destination / Route Photo + 4-Tile Social Bar — Matches Screenshots 2-5 */}
+      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pt-8 pb-6 space-y-5">
+        <div className="space-y-2">
+          <div className="text-xs text-slate-500 flex flex-wrap gap-1.5 font-medium">
+            <Link to="/" className="hover:text-[#001B8E]">Home</Link>
+            <span>/</span>
+            <Link to="/outstation-cabs" className="hover:text-[#001B8E]">Popular Routes</Link>
+            <span>/</span>
+            <span className="text-[#001B8E] font-semibold">{route.title}</span>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl font-extrabold">{route.title}</h1>
-          <div className="text-xs text-slate-300 flex flex-wrap gap-2">
-            <Link to="/" className="hover:text-[#F06418]">Home</Link>
-            <span>/</span>
-            <Link to="/outstation-cabs" className="hover:text-[#F06418]">Popular Routes</Link>
-            <span>/</span>
-            <span className="text-white font-semibold">{route.title}</span>
+          <h1 className="font-condensed text-3xl sm:text-5xl font-extrabold text-neutral-950 uppercase tracking-tight">
+            {route.title}
+          </h1>
+          <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#001B8E]">
+            <span className="w-5 h-0.5 bg-[#001B8E]" />
+            <span>{route.eyebrow} • {route.distanceKm} km ({route.duration})</span>
           </div>
         </div>
+
+        <div className="border border-slate-200 overflow-hidden bg-slate-950 max-w-3xl">
+          <img
+            src={route.image}
+            alt={`${route.title} — ${BRAND.name}`}
+            className="w-full max-h-[380px] object-cover"
+          />
+        </div>
+
+        <SocialShareBar
+          align="left"
+          whatsappMessage={`Hello ${BRAND.name}, please share fare details for ${route.title}.`}
+        />
       </section>
 
-      {/* 2. Route Intro + Quick Links Card */}
-      <section className="py-12 sm:py-14 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-              <span className="w-5 h-0.5 bg-[#F06418]" />
-              <span>Service</span>
+      {/* 2. Route Intro + Plan Your Booking + Quick Links */}
+      <section className="pb-12 bg-white">
+        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-7 space-y-5">
+            <div className="space-y-2.5">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-950">
+                Reliable Travel Support from {route.from} to {route.to}
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">{route.description}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#001B8E] bg-blue-50 border border-blue-200 px-4 py-3">
+                {route.cardSummary}
+              </p>
+              {route.promoNote && (
+                <p className="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3.5 py-2">
+                  {route.promoNote}
+                </p>
+              )}
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
-              Reliable travel support from {route.from} to {route.to}
-            </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">{route.description}</p>
-            <p className="text-xs sm:text-sm font-bold text-[#0E223D] bg-orange-50 border border-orange-200 rounded-xl px-4 py-3">
-              {route.cardSummary}
-            </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
+            <div className="space-y-2.5 pt-1">
+              <h3 className="font-display text-lg sm:text-xl font-bold text-neutral-950">
+                Plan Your Booking With Clarity
+              </h3>
+              <ul className="space-y-2">
+                {bookingChecklist.map((item) => (
+                  <li key={item} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-[#22A84A] shrink-0 mt-0.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
                 onClick={() =>
@@ -91,7 +115,7 @@ export const RouteDetailPage: React.FC = () => {
                     notes: route.title,
                   })
                 }
-                className="px-6 py-2.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
+                className="px-6 py-2.5 bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-xs sm:text-sm cursor-pointer shadow-sm"
               >
                 Book Now
               </button>
@@ -99,14 +123,14 @@ export const RouteDetailPage: React.FC = () => {
                 href={buildWhatsAppUrl(`Hello ${BRAND.name}, please share final quote for ${route.title}.`)}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                className="px-6 py-2.5 bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`tel:${BRAND.phoneRaw}`}
-                className="px-6 py-2.5 rounded-full border border-[#0E223D] text-[#0E223D] hover:bg-slate-50 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+                className="px-6 py-2.5 border border-[#001B8E] text-[#001B8E] hover:bg-blue-50 font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
               >
                 <Phone className="w-4 h-4" />
                 <span>Call {BRAND.phoneDisplay}</span>
@@ -114,26 +138,29 @@ export const RouteDetailPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-3">
-            <h3 className="font-display text-base font-extrabold text-[#0E223D]">Quick links</h3>
+          <div className="lg:col-span-5 bg-slate-50 border border-slate-200 p-6 space-y-3">
+            <h3 className="font-display text-base font-extrabold text-neutral-950">Quick Links</h3>
             <ul className="space-y-2 text-xs sm:text-sm font-semibold text-slate-600">
               {quickLinks.map((q) => (
                 <li key={q.label}>
-                  <Link to={q.to} className="hover:text-[#F06418] transition-colors">
+                  <Link to={q.to} className="hover:text-[#001B8E] transition-colors">
                     {q.label}
                   </Link>
                 </li>
               ))}
             </ul>
+            <div className="pt-2 border-t border-slate-200 text-xs text-slate-500">
+              Route Corridor: <strong className="text-neutral-900">{route.highway}</strong>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 3. Live Fare Calculator pre-set to this Route */}
-      <section className="py-12 bg-[#F1F5F9]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <section className="py-12 bg-slate-50 border-y border-slate-200">
+        <div className="max-w-6xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
               Calculate Exact Rate for {route.title}
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
@@ -144,45 +171,15 @@ export const RouteDetailPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 4. What We Offer */}
-      <section className="py-12 sm:py-16 bg-white border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* 4. Fleet Options for this Route */}
+      <section className="py-12 sm:py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-              <span className="w-5 h-0.5 bg-[#F06418]" />
-              <span>What We Offer</span>
-            </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
-              Travel options for real customer needs
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600">
-              Choose the service type that matches your pickup, route, luggage and passenger count.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {whatWeOffer.map((item) => (
-              <div
-                key={item.title}
-                className="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200/70 space-y-2"
-              >
-                <h3 className="font-display text-base font-extrabold text-[#0E223D]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Fleet Options for this Route */}
-      <section className="py-12 sm:py-16 bg-[#F1F5F9]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#F06418]">
-              <span className="w-5 h-0.5 bg-[#F06418]" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#001B8E]">
+              <span className="w-5 h-0.5 bg-[#001B8E]" />
               <span>Fleet</span>
             </div>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
               Vehicle options for {route.title}
             </h2>
           </div>
@@ -191,20 +188,20 @@ export const RouteDetailPage: React.FC = () => {
             {FLEET.map((car) => (
               <div
                 key={car.id}
-                className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-xs flex flex-col justify-between"
+                className="bg-white border border-slate-200 shadow-xs flex flex-col justify-between overflow-hidden"
               >
                 <div>
-                  <div className="relative h-48 bg-[#0F2137] flex items-center justify-center p-2">
+                  <div className="relative h-48 bg-slate-950 flex items-center justify-center p-2">
                     <img src={car.image} alt={car.name} className="w-full h-full object-contain" />
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#F06418] text-white text-xs font-extrabold">
+                    <span className="absolute top-3 right-3 px-3 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold">
                       ₹{car.outstationRatePerKm}/km
                     </span>
                   </div>
                   <div className="p-4 space-y-2">
                     <div className="flex items-center justify-between">
-                      <h3 className="font-display text-base font-extrabold text-[#0E223D]">{car.name}</h3>
+                      <h3 className="font-display text-base font-extrabold text-neutral-950">{car.name}</h3>
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-600">
-                        <Users className="w-3.5 h-3.5 text-[#F06418]" /> {car.seating}
+                        <Users className="w-3.5 h-3.5 text-[#001B8E]" /> {car.seating}
                       </span>
                     </div>
                     <div className="text-xs text-slate-600">
@@ -215,7 +212,7 @@ export const RouteDetailPage: React.FC = () => {
                 <div className="px-4 pb-4 flex gap-2">
                   <a
                     href={`tel:${BRAND.phoneRaw}`}
-                    className="flex-1 py-2 rounded-full bg-[#008a00] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2 bg-[#001B8E] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5"
                   >
                     <Phone className="w-3.5 h-3.5 fill-white" />
                     <span>{BRAND.phoneDigitsZero}</span>
@@ -230,7 +227,7 @@ export const RouteDetailPage: React.FC = () => {
                         notes: route.title,
                       })
                     }
-                    className="flex-1 py-2 rounded-full bg-[#F06418] text-white font-bold text-xs cursor-pointer inline-flex items-center justify-center gap-1"
+                    className="flex-1 py-2 bg-[#22A84A] text-white font-bold text-xs cursor-pointer inline-flex items-center justify-center gap-1"
                   >
                     <Briefcase className="w-3.5 h-3.5" />
                     <span>Book</span>

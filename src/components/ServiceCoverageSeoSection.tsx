@@ -28,7 +28,7 @@ export const ServiceCoverageSeoSection: React.FC = () => {
   const groups = [
     {
       title: 'City Car Travels & Corporate Cab Booking',
-      icon: <MapPin className="w-5 h-5 text-[#F06418]" />,
+      icon: <MapPin className="w-5 h-5 text-[#001B8E]" />,
       items: CITY_TAXI_KEYWORDS,
     },
     {
@@ -50,9 +50,9 @@ export const ServiceCoverageSeoSection: React.FC = () => {
 
   return (
     <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
         <div className="text-center max-w-2xl mx-auto space-y-2">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
             Service Hubs, Airport Cabs &amp; Intercity Taxi Network
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
@@ -75,7 +75,7 @@ export const ServiceCoverageSeoSection: React.FC = () => {
                     key={item.label}
                     type="button"
                     onClick={() => handleClick(item)}
-                    className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-400 text-xs font-semibold text-slate-700 hover:text-amber-900 cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 px-3 py-1 rounded-xs bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-[#001B8E] text-xs font-semibold text-neutral-800 hover:text-[#001B8E] cursor-pointer transition-colors"
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight className="w-3 h-3 text-slate-400" />

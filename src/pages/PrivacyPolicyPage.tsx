@@ -52,27 +52,27 @@ export const PrivacyPolicyPage: React.FC = () => {
 
             {sections.map((sec) => (
               <div key={sec.title} className="space-y-1.5 border-b border-slate-100 pb-5 last:border-b-0 last:pb-0">
-                <h2 className="font-display text-lg font-extrabold text-[#0E223D]">{sec.title}</h2>
+                <h2 className="font-display text-lg font-extrabold text-neutral-950">{sec.title}</h2>
                 <p className="text-sm text-slate-600 leading-relaxed">{sec.body}</p>
               </div>
             ))}
 
-            <div className="bg-[#0F2137] text-white rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="bg-[#001B8E] text-white rounded-xs p-5 flex flex-wrap items-center justify-between gap-4">
               <div>
-                <div className="text-xs font-bold text-[#F06418] uppercase">Privacy &amp; Support Desk</div>
-                <div className="text-sm font-semibold text-slate-200 mt-0.5">{BRAND.headOffice.address}</div>
+                <div className="text-xs font-bold text-blue-200 uppercase">Privacy &amp; Support Desk</div>
+                <div className="text-sm font-semibold text-white/90 mt-0.5">{BRAND.headOffice.address}</div>
               </div>
               <div className="flex flex-wrap gap-3 text-xs font-bold">
                 <a
                   href={`tel:${BRAND.phoneRaw}`}
-                  className="px-4 py-2 rounded-full bg-[#008a00] text-white inline-flex items-center gap-1.5"
+                  className="px-4 py-2 bg-[#22A84A] text-white inline-flex items-center gap-1.5"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>{BRAND.phoneDisplay}</span>
                 </a>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="px-4 py-2 rounded-full bg-white/10 text-white inline-flex items-center gap-1.5"
+                  className="px-4 py-2 bg-white text-[#001B8E] inline-flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   <span>{BRAND.email}</span>

@@ -1,151 +1,146 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { WhatsAppIcon } from './WhatsAppIcon';
-import { BRAND, buildWhatsAppUrl } from '../config/brand';
+import { BRAND } from '../config/brand';
 
 export const Footer: React.FC = () => {
+  const fleetLinks = [
+    { label: 'SWIFT DZIRE & ETIOS (4+1 SEATER)', to: '/fleet', highlight: false },
+    { label: 'MARUTI ERTIGA & INNOVA (6+1 / 7+1)', to: '/fleet', highlight: false },
+    { label: 'TOYOTA INNOVA CRYSTA (7+1 LUXURY)', to: '/fleet', highlight: false },
+    { label: '12 SEATER FORCE URBANIA', to: '/bus-and-mini-bus?coach=force-urbania', highlight: false },
+    { label: '16 SEATER FORCE URBANIA', to: '/bus-and-mini-bus?coach=force-urbania', highlight: false },
+    { label: '12 SEATER TEMPO TRAVELLER', to: '/bus-and-mini-bus?coach=tempo-traveller', highlight: false },
+    { label: '17 SEATER TEMPO TRAVELLER', to: '/bus-and-mini-bus?coach=tempo-traveller', highlight: false },
+    { label: '26 SEATER MINI BUS', to: '/bus-and-mini-bus?coach=mini-bus', highlight: true },
+    { label: '40 SEATER LUXURY & SLEEPER BUS', to: '/bus-and-mini-bus?coach=luxury-bus-40', highlight: false },
+  ];
+
+  const popularServices = [
+    { label: 'HYDERABAD', to: '/routes/vijayawada-to-hyderabad' },
+    { label: 'HYDERABAD TO VIJAYAWADA', to: '/routes/hyderabad-to-vijayawada' },
+    { label: 'GUNTUR', to: '/routes/guntur-to-hyderabad' },
+    { label: 'HYDERABAD TO GUNTUR', to: '/routes/hyderabad-to-guntur' },
+    { label: 'TIRUPATI', to: '/routes/vijayawada-to-tirupati' },
+    { label: 'VIZAG', to: '/routes/vijayawada-to-vizag' },
+    { label: 'SRISAILAM', to: '/routes/vijayawada-to-srisailam' },
+    { label: 'CHENNAI', to: '/routes/vijayawada-to-chennai' },
+    { label: 'RAJAHMUNDRY', to: '/outstation-cabs' },
+    { label: 'BHIMAVARAM', to: '/outstation-cabs' },
+    { label: 'TENALI & ELURU', to: '/outstation-cabs' },
+    { label: 'GANNAVARAM & SHAMSHABAD AIRPORT', to: '/airport-cabs' },
+    { label: 'VIJAYAWADA SIGHTSEEING (4–12 HRS)', to: '/local-rentals' },
+  ];
+
   return (
-    <footer className="bg-[#0B192C] text-slate-300 border-t border-white/10 pt-14 pb-24 sm:pb-10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/10 text-xs sm:text-[13px]">
-          {/* Column 1: Brand Summary (4 cols) */}
-          <div className="lg:col-span-4 space-y-4">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="bg-white rounded-xl p-1 shadow-xs">
-                <img
-                  src={BRAND.logo}
-                  alt={BRAND.name}
-                  className="w-12 h-12 rounded-lg object-contain"
-                />
-              </div>
-              <div>
-                <div className="font-display font-extrabold text-sm sm:text-base text-white uppercase tracking-tight">
-                  {BRAND.name}
+    <footer className="bg-[#0B0B0B] text-white pt-10 pb-10 border-t border-neutral-800">
+      <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {/* Column 1: Fleet & Coaches */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <h3 className="font-condensed text-xl font-extrabold uppercase tracking-wide text-white shrink-0">
+                Our Fleet
+              </h3>
+              <div className="h-px bg-neutral-700 flex-1" />
+            </div>
+            <ul className="space-y-2.5 text-sm font-semibold tracking-wide">
+              {fleetLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
+                    className={`hover:underline transition-colors ${
+                      item.highlight ? 'text-[#D62828]' : 'text-white/95 hover:text-blue-300'
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 2: Popular Services From Vijayawada (HYD, Guntur, Tirupati, Vizag, Srisailam, Chennai...) */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <h3 className="font-condensed text-xl font-extrabold uppercase tracking-wide text-white">
+                Popular Services From Vijayawada
+              </h3>
+              <div className="h-px bg-neutral-700 flex-1" />
+            </div>
+            <ul className="space-y-2.5 text-sm font-semibold tracking-wide">
+              {popularServices.map((srv) => (
+                <li key={srv.label}>
+                  <Link
+                    to={srv.to}
+                    className="text-white/95 hover:text-blue-300 hover:underline transition-colors"
+                  >
+                    {srv.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Column 3: Contact Us + White/Crimson Framed Logo Card — Screenshot 18 */}
+          <div className="space-y-5">
+            <div className="flex items-center gap-3">
+              <h3 className="font-condensed text-xl font-extrabold uppercase tracking-wide text-white shrink-0">
+                Contact Us
+              </h3>
+              <div className="h-px bg-neutral-700 flex-1" />
+            </div>
+
+            <Link
+              to="/"
+              className="bg-white border-4 border-[#C61D1D] px-3 py-2 inline-flex items-center gap-3 shadow-md"
+            >
+              <img
+                src={BRAND.logo}
+                alt={BRAND.name}
+                className="w-11 h-11 object-contain"
+              />
+              <div className="text-left leading-tight">
+                <div className="font-display text-base font-extrabold text-[#001B8E] tracking-tight">
+                  Amaravathi
                 </div>
-                <div className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F06418]">
-                  {BRAND.tagline}
+                <div className="text-[10px] font-extrabold tracking-[0.15em] text-[#C61D1D] uppercase">
+                  CAR &amp; BUS SERVICE
                 </div>
               </div>
             </Link>
-            <p className="text-slate-400 leading-relaxed max-w-xs">
-              {BRAND.heroSubtitle}
-            </p>
-            <a
-              href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to book a cab.`)}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="WhatsApp Support"
-              className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#25D366] text-white inline-flex items-center justify-center transition-colors"
-            >
-              <WhatsAppIcon className="w-4 h-4" />
-            </a>
-          </div>
 
-          {/* Column 2: Services (2 cols) */}
-          <div className="lg:col-span-2">
-            <h3 className="font-display font-extrabold text-white text-xs uppercase tracking-wider mb-4">
-              Services
-            </h3>
-            <ul className="space-y-2.5 text-slate-400">
-              {[
-                { to: '/local-rentals', label: 'Car Travels in Vijayawada' },
-                { to: '/local-rentals', label: 'Local Car Rental' },
-                { to: '/outstation-cabs', label: 'Outstation Cabs' },
-                { to: '/airport-cabs', label: 'Airport Taxi' },
-                { to: '/corporate-travel', label: 'Corporate Travel' },
-                { to: '/bus-and-mini-bus', label: 'Bus & Mini Bus' },
-              ].map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} className="hover:text-[#F06418] transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3: Popular Routes (2 cols) */}
-          <div className="lg:col-span-2">
-            <h3 className="font-display font-extrabold text-white text-xs uppercase tracking-wider mb-4">
-              Popular Routes
-            </h3>
-            <ul className="space-y-2.5 text-slate-400">
-              {[
-                { to: '/outstation-cabs', label: 'Hyderabad to Vijayawada cabs' },
-                { to: '/outstation-cabs', label: 'Vijayawada to Hyderabad cabs' },
-                { to: '/outstation-cabs', label: 'Hyderabad to Guntur cabs' },
-                { to: '/outstation-cabs', label: 'Guntur to Hyderabad cabs' },
-                { to: '/outstation-cabs', label: 'Vijayawada to Tirupati cabs' },
-                { to: '/outstation-cabs', label: 'Vijayawada to Vizag cabs' },
-                { to: '/local-rentals', label: 'Hourly (4–12 hrs) cabs' },
-                { to: '/airport-cabs', label: 'Airport Transfer cabs' },
-              ].map((l) => (
-                <li key={l.label}>
-                  <Link to={l.to} className="hover:text-[#F06418] transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4: Quick Links (2 cols) */}
-          <div className="lg:col-span-2">
-            <h3 className="font-display font-extrabold text-white text-xs uppercase tracking-wider mb-4">
-              Quick Links
-            </h3>
-            <ul className="space-y-2.5 text-slate-400">
-              {[
-                { to: '/', label: 'Home' },
-                { to: '/fleet', label: 'Fleet' },
-                { to: '/tariff', label: 'Tariff' },
-                { to: '/bus-and-mini-bus', label: 'Bus & Mini Bus' },
-                { to: '/about', label: 'About' },
-                { to: '/contact', label: 'Contact' },
-                { to: '/privacy-policy', label: 'Privacy Policy' },
-              ].map((l) => (
-                <li key={l.to}>
-                  <Link to={l.to} className="hover:text-[#F06418] transition-colors">
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 5: Reach Us (2 cols) */}
-          <div className="lg:col-span-2 space-y-2.5 text-slate-400">
-            <h3 className="font-display font-extrabold text-white text-xs uppercase tracking-wider mb-4">
-              Reach Us
-            </h3>
-            <p className="leading-relaxed">{BRAND.headOffice.address}</p>
-            <p>
-              <a href={`tel:${BRAND.phoneRaw}`} className="text-white font-bold hover:text-[#F06418]">
-                {BRAND.phoneDisplay}
-              </a>
-            </p>
-            <p>
-              <a
-                href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to book a cab.`)}
-                target="_blank"
-                rel="noreferrer"
-                className="hover:text-[#25D366]"
-              >
-                WhatsApp {BRAND.phoneDisplay}
-              </a>
-            </p>
-            <p>
-              <a href={`mailto:${BRAND.email}`} className="hover:text-[#F06418] break-all">
-                {BRAND.email}
-              </a>
-            </p>
+            <div className="space-y-1.5 text-xs sm:text-sm text-neutral-300">
+              <p className="font-semibold text-white">{BRAND.headOffice.address}</p>
+              <p>
+                Phone / WhatsApp:{' '}
+                <a href={`tel:${BRAND.phoneRaw}`} className="text-white font-bold hover:underline">
+                  {BRAND.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                Email:{' '}
+                <a href={`mailto:${BRAND.email}`} className="hover:underline break-all">
+                  {BRAND.email}
+                </a>
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</p>
-          <p>Vijayawada • Guntur • Amaravati • Hyderabad</p>
-          <p>{BRAND.tagline}</p>
+        {/* Bottom Utility Links & Copyright — Screenshot 18 */}
+        <div className="pt-6 border-t border-neutral-800 space-y-4">
+          <div className="flex flex-wrap gap-5 text-xs font-bold uppercase tracking-wider text-neutral-200">
+            <Link to="/contact" className="hover:text-blue-300">Contact</Link>
+            <Link to="/about" className="hover:text-blue-300">About</Link>
+            <Link to="/faqs" className="hover:text-blue-300">FAQs</Link>
+            <Link to="/tariff" className="hover:text-blue-300">Tariff</Link>
+            <Link to="/fleet" className="hover:text-blue-300">Fleet</Link>
+            <Link to="/bus-and-mini-bus#gallery" className="hover:text-blue-300">Gallery</Link>
+            <Link to="/privacy-policy" className="hover:text-blue-300">Privacy Policy</Link>
+          </div>
+          <p className="text-xs text-neutral-400">
+            © {new Date().getFullYear()} {BRAND.name}. All rights reserved. (Vijayawada • Guntur • Amaravati • Hyderabad)
+          </p>
         </div>
       </div>
     </footer>

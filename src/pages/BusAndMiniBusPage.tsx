@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
-  Bus,
   Users,
   CheckCircle2,
   Phone,
@@ -20,17 +20,56 @@ import { usePageSeo } from '../hooks/usePageSeo';
 
 export const BusAndMiniBusPage: React.FC = () => {
   const { openBooking } = useBookingModal();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeCoachParam = searchParams.get('coach') || 'mini-bus';
   const [selectedPhoto, setSelectedPhoto] = useState<{ src: string; title: string; tag: string } | null>(null);
 
+  const coaches = useMemo(() => FLEET.filter((v) => v.category === 'traveller'), []);
+
+  const heroMeta = useMemo(() => {
+    if (activeCoachParam === 'force-urbania') {
+      return {
+        headline: '16 SEATER FORCE URBANIA RENTAL IN VIJAYAWADA',
+        subtitleName: '16 Seater Force Urbania VIP Coach',
+        image: MEDIA.urbaniaFront,
+        coachId: 'force-urbania',
+        groupDesc: '12 to 16 passengers in executive recliner seats with individual jet-style AC vents',
+      };
+    }
+    if (activeCoachParam === 'luxury-bus-40') {
+      return {
+        headline: '40 SEATER LUXURY & SLEEPER BUS RENTAL VIJAYAWADA',
+        subtitleName: '40 Seater AC Luxury & Sleeper Bus',
+        image: MEDIA.bus40Exterior,
+        coachId: 'luxury-bus-40',
+        groupDesc: 'up to 40 passengers with 2x2 pushback seating or luxury sleeper beds',
+      };
+    }
+    if (activeCoachParam === 'tempo-traveller') {
+      return {
+        headline: '12 & 17 SEATER TEMPO TRAVELLER RENTAL VIJAYAWADA',
+        subtitleName: '12 & 17 Seater AC Tempo Traveller',
+        image: MEDIA.fleetTraveller,
+        coachId: 'tempo-traveller',
+        groupDesc: '12 to 17 passengers for pilgrimages, weddings and group highway excursions',
+      };
+    }
+    return {
+      headline: '19 / 26 SEATER MINI BUS RENTAL IN VIJAYAWADA',
+      subtitleName: '19 / 26 Seater SML AC Mini Bus',
+      image: MEDIA.fleetMinibus,
+      coachId: 'mini-bus',
+      groupDesc: 'up to 26 passengers for weddings, college excursions, corporate offsites and temple trips',
+    };
+  }, [activeCoachParam]);
+
   usePageSeo({
-    title: 'Bus, Mini Bus, Force Urbania & Tempo Traveller Rentals Vijayawada | Amaravathi Car Travels',
-    description:
-      'Rent 12 & 16-Seater Force Urbania VIP coaches, 17-Seater Tempo Travellers, 26-Seater SML AC Mini Buses & 40-Seater Luxury Seater/Sleeper Buses in Vijayawada, Guntur & Amaravati. Call +91 93935 91444.',
+    title: `${heroMeta.subtitleName} | ${BRAND.name}`,
+    description: `Rent Force Urbania (12 & 16s), Tempo Traveller (17s), 19/26-Seater SML AC Mini Buses & 40-Seater Luxury Seater/Sleeper Buses in Vijayawada, Guntur & Amaravati. Call ${BRAND.phoneDisplay}.`,
     keywords:
       'Tempo traveller Vijayawada, Mini bus Vijayawada, Force Urbania 16 seater rental, 40 seater luxury bus Vijayawada, Marriage bus rental Guntur, Group tour coach Amaravati',
   });
 
-  const coaches = FLEET.filter((v) => v.category === 'traveller');
   const busBanners = [
     ...MEDIA.busPosters.map((p) => ({
       id: p.id,
@@ -68,56 +107,221 @@ export const BusAndMiniBusPage: React.FC = () => {
   ];
 
   const occasions = [
-    { title: 'Marriage Barat & Reception Guests', desc: 'Uniformed chauffeurs & punctual venue-to-hotel shuttle loops for wedding families.' },
-    { title: 'Temple & Pilgrimage Group Yatras', desc: 'Tirupati, Srisailam, Arunachalam, Shirdi & Pancharama Kshetra multi-day tours.' },
-    { title: 'College Excursions & Industrial Visits', desc: 'GPS-monitored 26-seater Mini Buses & 40-seater coaches with experienced highway crew.' },
-    { title: 'Corporate Offsites & VIP Delegations', desc: 'Force Urbania 16-seaters with overhead jet-style AC vents, reading lamps & USB charging.' },
+    { title: 'Family Holidays and Group Outings', desc: 'Travel together for holidays, reunions and weekend breaks with flexible meal & sightseeing stops.' },
+    { title: 'Weddings and Receptions', desc: 'Arrange punctual guest shuttles between homes, railway stations, hotels and function halls.' },
+    { title: 'Corporate Travel and Team Outings', desc: 'Book organised group transport for meetings, conferences and company team offsites.' },
+    { title: 'School and College Visits', desc: 'Safe GPS-monitored institutional excursions and study tours with experienced highway crew.' },
+    { title: 'Pilgrimages and Temple Tours', desc: 'Plan devotional yatras to Srisailam, Tirupati, Annavaram, Dwaraka Tirumala and Shirdi.' },
+    { title: 'Private Functions and Community Events', desc: 'Group movement for birthdays, anniversaries, cultural festivals and association gatherings.' },
   ];
 
-  return (
-    <div>
-      {/* Dedicated Bus & Mini Bus Hero */}
-      <section className="bg-[#0F2137] text-white py-12 sm:py-16 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F06418]/15 border border-[#F06418]/40 text-orange-300 text-xs font-bold uppercase tracking-wider">
-              <Bus className="w-3.5 h-3.5" />
-              <span>Group Coaches, Urbania, Mini Buses &amp; 40-Seater Luxury Buses</span>
-            </div>
-            <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
-              Luxury Bus, Mini Bus &amp; Force Urbania Rentals
-            </h1>
-            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Travel together in comfort across Andhra Pradesh, Telangana &amp; South India with {BRAND.name}. Owner-operated 12 &amp; 16-seater Force Urbania coaches, 17-seater Tempo Travellers, 26-seater SML Mini Buses, and 40-seater AC Luxury &amp; Sleeper Coaches.
-            </p>
-          </div>
+  const outstationOptions = [
+    { route: 'Vijayawada to Srisailam', note: 'For family pilgrimages and devotional group tours.' },
+    { route: 'Vijayawada to Tirupati', note: 'For temple visits and extended multi-day yatras.' },
+    { route: 'Vijayawada to Annavaram & Dwaraka Tirumala', note: 'Customised coastal pilgrimage group outings.' },
+    { route: 'Vijayawada to Rajahmundry', note: 'For sightseeing, functions and family visits.' },
+    { route: 'Vijayawada to Vizag and Araku', note: 'For multi-day group holidays and coastal tours.' },
+    { route: 'Vijayawada to Hyderabad', note: 'For corporate events, weddings and city sightseeing.' },
+    { route: 'Vijayawada to Bengaluru or Chennai', note: 'For business conferences, institutional and group travel.' },
+    { route: 'Vijayawada to Srikakulam or Vizianagaram', note: 'For family gatherings, events and local visits.' },
+    { route: 'Vijayawada to Shirdi & Goa', note: 'For longer pilgrimage & holiday tours with overnight halts.' },
+  ];
 
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <a
-              href={`tel:${BRAND.phoneRaw}`}
-              className="px-5 py-3 rounded-full bg-[#008a00] hover:bg-[#007500] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shadow"
+  const shareText = encodeURIComponent(
+    `${heroMeta.subtitleName} in Vijayawada — ${BRAND.name}. Call ${BRAND.phoneDisplay}`
+  );
+
+  return (
+    <div className="bg-white text-neutral-900">
+      {/* 1. MOBILE & DESKTOP ARTICLE HERO HEADER — Matches Screenshots 19-20 */}
+      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pt-6 pb-8 space-y-5">
+        <div className="flex flex-wrap gap-2">
+          {[
+            { id: 'mini-bus', label: '19 / 26 Seater Mini Bus' },
+            { id: 'force-urbania', label: '16 Seater Force Urbania' },
+            { id: 'tempo-traveller', label: 'Tempo Traveller' },
+            { id: 'luxury-bus-40', label: '40 Seater Luxury Bus' },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSearchParams({ coach: tab.id })}
+              className={`px-3.5 py-1.5 text-xs font-bold border cursor-pointer transition-colors ${
+                activeCoachParam === tab.id
+                  ? 'bg-[#001B8E] text-white border-[#001B8E]'
+                  : 'bg-slate-50 text-neutral-800 border-slate-300 hover:border-[#001B8E]'
+              }`}
             >
-              <Phone className="w-4 h-4 fill-white" />
-              <span>{BRAND.phoneDigitsZero}</span>
-            </a>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <h1 className="font-condensed text-[28px] sm:text-4xl font-extrabold uppercase tracking-tight text-neutral-950 leading-tight">
+          {heroMeta.headline}
+        </h1>
+
+        <div className="bg-slate-100 border border-slate-200 h-[250px] sm:h-[400px] flex items-center justify-center overflow-hidden">
+          <img
+            src={heroMeta.image}
+            alt={heroMeta.headline}
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* 4-Tile Centered Social Share Bar — Matches Screenshot 20 */}
+        <div className="flex justify-center">
+          <div className="inline-grid grid-cols-4 overflow-hidden shadow-xs">
             <a
-              href={buildWhatsAppUrl(`Hello ${BRAND.name}, I need a quotation for a Bus / Mini Bus / Force Urbania.`)}
+              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(BRAND.website)}`}
               target="_blank"
               rel="noreferrer"
-              className="px-5 py-3 rounded-full bg-[#25D366] hover:bg-[#1EB956] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-1.5"
+              aria-label="Share on Facebook"
+              className="w-16 h-11 bg-[#4E71A8] text-white font-bold flex items-center justify-center"
             >
-              <WhatsAppIcon className="w-4 h-4" />
-              <span>WhatsApp Quote</span>
+              f
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?text=${shareText}`}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Share on X"
+              className="w-16 h-11 bg-black text-white font-bold flex items-center justify-center"
+            >
+              𝕏
+            </a>
+            <Link
+              to="/tariff"
+              aria-label="View Coach Tariffs"
+              className="w-16 h-11 bg-[#CA212A] text-white font-serif italic font-bold flex items-center justify-center"
+            >
+              P
+            </Link>
+            <a
+              href={buildWhatsAppUrl(`Hello ${BRAND.name}, please share availability for ${heroMeta.subtitleName}.`)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="WhatsApp Enquiry"
+              className="w-16 h-11 bg-[#59C156] text-white flex items-center justify-center"
+            >
+              <WhatsAppIcon className="w-5 h-5" />
             </a>
           </div>
         </div>
       </section>
 
-      {/* Coach Fleet Pricing Cards */}
-      <section className="py-12 sm:py-16 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <h2 className="font-display text-2xl sm:text-4xl font-black text-slate-900">
+      {/* 2. EDITORIAL COACH ARTICLE FLOW — Matches Screenshots 20-30 */}
+      <section className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 pb-8 space-y-8">
+        <div className="space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
+            {heroMeta.subtitleName} in Vijayawada &ndash; {BRAND.name}
+          </h2>
+          <p className="text-[15px] leading-relaxed text-neutral-800">
+            Organise convenient group transportation with{' '}
+            <strong>{BRAND.name}&rsquo;s {heroMeta.subtitleName} in Vijayawada</strong>. Whether you are planning a family holiday, wedding transfer, corporate outing, educational visit or pilgrimage, a dedicated coach keeps everyone together and simplifies travel arrangements.
+          </p>
+          <p className="text-[15px] leading-relaxed text-neutral-800">
+            With seating for {heroMeta.groupDesc}, our coaches serve local functions across Vijayawada, Guntur &amp; Amaravati as well as multi-day outstation tours across South India with an experienced chauffeur handling driving and navigation.
+          </p>
+        </div>
+
+        {/* Why Choose Section */}
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
+            Why Choose {heroMeta.subtitleName} in Vijayawada?
+          </h2>
+          {[
+            {
+              title: 'Suitable for Group Travel',
+              body: `Designed for extended families, wedding guests, corporate teams and tour groups (${heroMeta.groupDesc}). Confirm exact seating configuration when booking.`,
+            },
+            {
+              title: 'Easier Travel Coordination',
+              body: 'One shared coach makes it simpler to organise departures, meal breaks and arrivals so your entire group follows a unified itinerary without splitting across smaller vehicles.',
+            },
+            {
+              title: 'Comfortable Local & Outstation Travel',
+              body: 'Air-conditioned interiors and reclining seats keep passengers comfortable on both local venue loops and full-day highway journeys.',
+            },
+            {
+              title: 'Flexible Rental Arrangements',
+              body: 'Book transportation for a short 8h/80km local transfer, 12h/120km wedding schedule, or multi-day interstate tour.',
+            },
+            {
+              title: 'Chauffeur-Driven Convenience',
+              body: 'Verified highway chauffeurs manage traffic, parking and ghat routes while your group relaxes together.',
+            },
+          ].map((b) => (
+            <div key={b.title} className="space-y-1">
+              <h3 className="font-display text-xl font-normal text-neutral-900">{b.title}</h3>
+              <p className="text-[15px] leading-relaxed text-neutral-800">{b.body}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Features List */}
+        <div className="space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
+            Features of Our {heroMeta.subtitleName}
+          </h2>
+          <p className="text-[15px] text-neutral-800">
+            Depending on the selected coach, available features include:
+          </p>
+          <ul className="list-disc pl-6 space-y-1.5 text-[15px] text-neutral-800">
+            <li>Air-conditioned passenger cabin</li>
+            <li>Comfortable reclining or pushback seats</li>
+            <li>Convenient legroom and aisle access</li>
+            <li>Clean interiors and sanitised upholstery</li>
+            <li>Large panoramic windows for sightseeing</li>
+            <li>Window curtains for highway shade and privacy</li>
+            <li>Storage bays and overhead racks for luggage</li>
+            <li>Music &amp; microphone system for onboard groups</li>
+            <li>Cabin lighting and mobile charging facilities</li>
+          </ul>
+          <p className="text-[15px] leading-relaxed text-neutral-800">
+            <strong>Confirm amenities and luggage capacity before booking.</strong> Share large equipment, gift boxes or special seating details while requesting a quote on {BRAND.phoneDisplay}.
+          </p>
+        </div>
+
+        {/* Suitable Occasions */}
+        <div className="space-y-4">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
+            Suitable for Different Travel Occasions
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {occasions.map((occ) => (
+              <div key={occ.title} className="bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+                <ShieldCheck className="w-5 h-5 text-[#001B8E]" />
+                <h3 className="font-bold text-sm text-neutral-950">{occ.title}</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{occ.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Outstation Travel Options from Vijayawada (Screenshot 29-30) */}
+        <div className="space-y-3">
+          <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
+            Outstation Travel Options from Vijayawada
+          </h2>
+          <p className="text-[15px] text-neutral-800">
+            Our <strong>Mini Buses, Force Urbanias, Tempo Travellers &amp; 40-Seater Coaches</strong> can be arranged for:
+          </p>
+          <ul className="list-disc pl-6 space-y-1.5 text-[15px] text-neutral-800">
+            {outstationOptions.map((opt) => (
+              <li key={opt.route}>
+                <strong>{opt.route}:</strong> {opt.note}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. COACH PRICING CARDS */}
+      <section className="py-12 bg-slate-50 border-t border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
+          <div className="space-y-2">
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
               Select Your Group Coach &amp; Package
             </h2>
             <p className="text-xs sm:text-sm text-slate-600">
@@ -129,68 +333,70 @@ export const BusAndMiniBusPage: React.FC = () => {
             {coaches.map((coach) => (
               <div
                 key={coach.id}
-                className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-xs hover:shadow-xl transition-all flex flex-col justify-between"
+                className={`bg-white border shadow-xs flex flex-col justify-between overflow-hidden ${
+                  coach.id === heroMeta.coachId ? 'border-2 border-[#001B8E] shadow-md' : 'border-slate-200'
+                }`}
               >
                 <div>
-                  <div className="relative h-64 bg-[#0F2137] flex items-center justify-center p-3">
+                  <div className="relative h-60 bg-slate-950 flex items-center justify-center p-2">
                     <img
                       src={coach.image}
                       alt={coach.name}
                       className="w-full h-full object-contain"
                     />
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white text-[#0E223D] text-[11px] font-extrabold uppercase">
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-white text-[#001B8E] text-[10px] font-extrabold uppercase">
                       {coach.seating}
                     </span>
-                    <span className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#F06418] text-white text-xs font-extrabold">
-                      ₹{coach.outstationRatePerKm}/km Outstation
+                    <span className="absolute top-3 right-3 px-3 py-0.5 bg-[#001B8E] text-white text-xs font-extrabold">
+                      ₹{coach.outstationRatePerKm}/km
                     </span>
                   </div>
 
-                  <div className="p-6 space-y-4">
+                  <div className="p-5 space-y-3">
                     <div>
-                      <h3 className="font-display text-xl font-black text-slate-900">{coach.name}</h3>
+                      <h3 className="font-display text-lg font-extrabold text-neutral-950">{coach.name}</h3>
                       <p className="text-xs text-slate-600 mt-1">{coach.idealFor}</p>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-                      <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                      <div className="bg-slate-50 p-2 border border-slate-200">
                         <div className="text-[10px] font-bold text-slate-400 uppercase">8h / 80km</div>
-                        <div className="font-black text-slate-900">{formatINR(coach.hourly8hr80km)}</div>
+                        <div className="font-extrabold text-neutral-950">{formatINR(coach.hourly8hr80km)}</div>
                       </div>
-                      <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                      <div className="bg-slate-50 p-2 border border-slate-200">
                         <div className="text-[10px] font-bold text-slate-400 uppercase">12h / 120km</div>
-                        <div className="font-black text-slate-900">{formatINR(coach.hourly12hr120km)}</div>
+                        <div className="font-extrabold text-neutral-950">{formatINR(coach.hourly12hr120km)}</div>
                       </div>
-                      <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                      <div className="bg-slate-50 p-2 border border-slate-200">
                         <div className="text-[10px] font-bold text-slate-400 uppercase">Min Km / Day</div>
-                        <div className="font-black text-slate-900">{coach.minKmPerDay} km</div>
+                        <div className="font-extrabold text-neutral-950">{coach.minKmPerDay} km</div>
                       </div>
-                      <div className="bg-slate-50 rounded-xl p-2.5 border border-slate-200">
+                      <div className="bg-slate-50 p-2 border border-slate-200">
                         <div className="text-[10px] font-bold text-slate-400 uppercase">Driver Batta</div>
-                        <div className="font-black text-slate-900">{formatINR(coach.driverBatta)}/day</div>
+                        <div className="font-extrabold text-neutral-950">{formatINR(coach.driverBatta)}/day</div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-bold text-slate-700">
                       <span className="inline-flex items-center gap-1">
-                        <Users className="w-3.5 h-3.5 text-[#F06418]" /> {coach.seating}
+                        <Users className="w-3.5 h-3.5 text-[#001B8E]" /> {coach.seating}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Briefcase className="w-3.5 h-3.5 text-[#F06418]" /> {coach.luggage}
+                        <Briefcase className="w-3.5 h-3.5 text-[#001B8E]" /> {coach.luggage}
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Snowflake className="w-3.5 h-3.5 text-[#F06418]" /> {coach.acType}
+                        <Snowflake className="w-3.5 h-3.5 text-[#001B8E]" /> AC Cabin
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <Music className="w-3.5 h-3.5 text-[#F06418]" /> Audio &amp; Mic
+                        <Music className="w-3.5 h-3.5 text-[#001B8E]" /> Audio &amp; Mic
                       </span>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-1">
                       {coach.features.map((feat) => (
                         <span
                           key={feat}
-                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md"
+                          className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5"
                         >
                           <CheckCircle2 className="w-3 h-3" /> {feat}
                         </span>
@@ -199,19 +405,19 @@ export const BusAndMiniBusPage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="px-6 pb-6 flex gap-2.5">
+                <div className="px-5 pb-5 flex gap-2">
                   <button
                     type="button"
                     onClick={() =>
                       openBooking({ vehicleId: coach.id, mode: 'outstation', tripType: 'roundtrip' })
                     }
-                    className="flex-1 py-2.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-xs cursor-pointer"
+                    className="flex-1 py-2.5 bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-xs cursor-pointer"
                   >
                     Book {coach.shortName}
                   </button>
                   <a
                     href={`tel:${BRAND.phoneRaw}`}
-                    className="px-4 py-2.5 rounded-full bg-[#008a00] hover:bg-[#007500] text-white font-bold text-xs inline-flex items-center gap-1.5"
+                    className="px-4 py-2.5 bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-xs inline-flex items-center gap-1.5"
                   >
                     <Phone className="w-3.5 h-3.5 fill-white" />
                     <span>{BRAND.phoneDigitsZero}</span>
@@ -223,37 +429,19 @@ export const BusAndMiniBusPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Group Tour & Wedding Occasions */}
-      <section className="py-12 bg-white border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-          <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900">
-            Built for Group Journeys Without Compromise
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {occasions.map((occ) => (
-              <div key={occ.title} className="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-2">
-                <ShieldCheck className="w-6 h-6 text-[#F06418]" />
-                <h3 className="font-display text-sm font-extrabold text-[#0E223D]">{occ.title}</h3>
-                <p className="text-xs text-slate-600 leading-relaxed">{occ.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Real Interior & Exterior Coach Gallery */}
-      <section className="py-12 sm:py-16 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* 4. REAL COACH INTERIOR & EXTERIOR GALLERY */}
+      <section id="gallery" className="py-12 bg-white border-t border-slate-200 scroll-mt-24">
+        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl sm:text-3xl font-black text-slate-900">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
                 Real Coach Interior &amp; Fleet Photos
               </h2>
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
-                Inspect actual legroom, pushback recliners, ambient ceiling lighting &amp; wide luggage bays before you book.
+                Inspect actual legroom, pushback recliners, ambient lighting &amp; luggage bays before booking.
               </p>
             </div>
-            <span className="text-xs font-bold text-[#F06418] bg-orange-50 border border-orange-200 px-3 py-1.5 rounded-full">
+            <span className="text-xs font-bold text-[#001B8E] bg-blue-50 border border-blue-200 px-3 py-1">
               Click any photo to zoom
             </span>
           </div>
@@ -264,23 +452,23 @@ export const BusAndMiniBusPage: React.FC = () => {
                 key={item.title}
                 type="button"
                 onClick={() => setSelectedPhoto(item)}
-                className="group bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-lg transition-all text-left cursor-pointer"
+                className="group bg-white border border-slate-200 hover:shadow-md transition-all text-left cursor-pointer"
               >
-                <div className="relative h-52 bg-[#0F2137] flex items-center justify-center p-2">
+                <div className="relative h-48 bg-slate-950 flex items-center justify-center p-2">
                   <img
                     src={item.src}
                     alt={item.title}
                     className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                   />
-                  <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#F06418] text-white text-[10px] font-extrabold uppercase">
+                  <span className="absolute top-2 left-2 px-2 py-0.5 bg-[#001B8E] text-white text-[10px] font-bold uppercase">
                     {item.tag}
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/90 text-slate-900 flex items-center justify-center opacity-80 group-hover:opacity-100">
+                  <span className="absolute bottom-2 right-2 w-7 h-7 rounded-full bg-white/90 text-neutral-900 flex items-center justify-center">
                     <ZoomIn className="w-3.5 h-3.5" />
                   </span>
                 </div>
-                <div className="p-3.5">
-                  <div className="font-bold text-xs text-slate-900 leading-snug">{item.title}</div>
+                <div className="p-3">
+                  <div className="font-bold text-xs text-neutral-900 leading-snug">{item.title}</div>
                 </div>
               </button>
             ))}
@@ -288,12 +476,12 @@ export const BusAndMiniBusPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Featured Coach & Tour Posters */}
-      <section className="py-12 sm:py-16 bg-[#0F2137] text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+      {/* 5. SPECIAL BUS, MINI BUS & TEMPO TOUR POSTERS */}
+      <section className="py-12 bg-[#001B8E] text-white">
+        <div className="max-w-5xl mx-auto px-4 pr-14 sm:px-6 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <span className="text-xs font-extrabold uppercase tracking-wider text-[#F06418]">
+              <span className="text-xs font-extrabold uppercase tracking-wider text-blue-200">
                 Vijayawada • Guntur • Amaravati • All Over India
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold mt-1">
@@ -302,7 +490,7 @@ export const BusAndMiniBusPage: React.FC = () => {
             </div>
             <a
               href={`tel:${BRAND.phoneRaw}`}
-              className="px-5 py-2.5 rounded-full bg-[#008a00] hover:bg-[#007500] text-white font-bold text-xs inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-xs inline-flex items-center gap-2"
             >
               <Phone className="w-4 h-4 fill-white" />
               <span>Book Dispatch: {BRAND.phoneDisplay}</span>
@@ -313,9 +501,9 @@ export const BusAndMiniBusPage: React.FC = () => {
             {busBanners.map((banner) => (
               <div
                 key={banner.id}
-                className="bg-[#0B192C] rounded-2xl overflow-hidden border border-white/10 flex flex-col justify-between"
+                className="bg-slate-950 border border-white/15 flex flex-col justify-between"
               >
-                <div className="relative h-64 bg-[#0B192C] flex items-center justify-center p-2">
+                <div className="relative h-60 bg-slate-950 flex items-center justify-center p-2">
                   <img
                     src={banner.image}
                     alt={banner.title}
@@ -327,11 +515,11 @@ export const BusAndMiniBusPage: React.FC = () => {
                     }}
                     className="w-full h-full object-contain"
                   />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-[#F06418] text-white text-[10px] font-extrabold uppercase">
+                  <span className="absolute top-3 left-3 px-2.5 py-0.5 bg-[#22A84A] text-white text-[10px] font-extrabold uppercase">
                     {banner.tag}
                   </span>
                 </div>
-                <div className="p-4 space-y-1 bg-[#0F2137] border-t border-white/10">
+                <div className="p-4 space-y-1 bg-[#0B0B0B] border-t border-white/10">
                   <h3 className="font-display text-sm font-extrabold text-white">{banner.title}</h3>
                   <p className="text-xs text-slate-400">{banner.subtitle}</p>
                 </div>
@@ -344,19 +532,19 @@ export const BusAndMiniBusPage: React.FC = () => {
       {/* Photo Lightbox Modal */}
       {selectedPhoto && (
         <div
-          className="fixed inset-0 z-50 bg-[#0F2137]/90 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={() => setSelectedPhoto(null)}
         >
           <div
-            className="bg-[#0F2137] border border-white/15 rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl"
+            className="bg-neutral-950 border border-white/15 max-w-4xl w-full overflow-hidden shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="px-5 py-3.5 border-b border-white/10 flex items-center justify-between text-white">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#F06418]">
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-300">
                   {selectedPhoto.tag}
                 </span>
-                <h3 className="font-display text-base font-black">{selectedPhoto.title}</h3>
+                <h3 className="font-display text-base font-extrabold">{selectedPhoto.title}</h3>
               </div>
               <button
                 type="button"
@@ -367,11 +555,11 @@ export const BusAndMiniBusPage: React.FC = () => {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="bg-slate-950 p-3 flex items-center justify-center max-h-[75vh]">
+            <div className="bg-black p-3 flex items-center justify-center max-h-[75vh]">
               <img
                 src={selectedPhoto.src}
                 alt={selectedPhoto.title}
-                className="max-h-[70vh] w-auto object-contain rounded-xl"
+                className="max-h-[70vh] w-auto object-contain"
               />
             </div>
           </div>

@@ -31,6 +31,9 @@ const BusAndMiniBusPage = lazy(() =>
 const AboutPage = lazy(() =>
   import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
 );
+const FaqsPage = lazy(() =>
+  import('./pages/FaqsPage').then((m) => ({ default: m.FaqsPage }))
+);
 const ContactPage = lazy(() =>
   import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
 );
@@ -42,16 +45,26 @@ const RouteDetailPage = lazy(() =>
 );
 
 const ScrollToTop: React.FC = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    if (hash) {
+      const targetId = hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+  }, [pathname, hash]);
   return null;
 };
 
 const PageLoader: React.FC = () => (
   <div className="min-h-[60vh] flex items-center justify-center bg-slate-50">
-    <div className="w-8 h-8 rounded-full border-4 border-[#F06418] border-t-transparent animate-spin" />
+    <div className="w-8 h-8 rounded-full border-4 border-[#001B8E] border-t-transparent animate-spin" />
   </div>
 );
 
@@ -83,6 +96,7 @@ export function App(): React.ReactElement {
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="/about-us" element={<AboutPage />} />
                 <Route path="/why-us" element={<AboutPage />} />
+                <Route path="/faqs" element={<FaqsPage />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
                 <Route path="/routes/:slug" element={<RouteDetailPage />} />

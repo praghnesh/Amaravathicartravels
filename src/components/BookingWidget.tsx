@@ -321,12 +321,12 @@ export const BookingWidget: React.FC = () => {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-slate-100 p-5 sm:p-6">
+    <div className="bg-white rounded-sm shadow-sm border border-slate-200 p-4 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 className="font-display text-sm sm:text-base font-extrabold text-[#0E223D]">
+        <h2 className="font-display text-sm sm:text-base font-extrabold text-[#001B8E]">
           Get a fare for your trip
         </h2>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/70 text-[#F06418] text-xs font-extrabold">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xs bg-blue-50 border border-blue-200 text-[#001B8E] text-xs font-extrabold">
           <IndianRupee className="w-3.5 h-3.5" />
           <span>{estimateLabel}</span>
         </div>
@@ -349,7 +349,7 @@ export const BookingWidget: React.FC = () => {
               id="fare-route"
               value={routeId}
               onChange={(e) => setRouteId(e.target.value)}
-              className="w-full appearance-none rounded-xl border border-slate-200 bg-white hover:border-orange-300 focus:border-[#F06418] focus:outline-none px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-[#0E223D] cursor-pointer"
+              className="w-full appearance-none rounded-xs border border-slate-300 bg-white hover:border-[#001B8E] focus:border-[#001B8E] focus:outline-none px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-neutral-900 cursor-pointer"
             >
               {ROUTE_OPTIONS.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -376,7 +376,7 @@ export const BookingWidget: React.FC = () => {
               value={date}
               min={new Date().toISOString().split('T')[0]}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-white hover:border-orange-300 focus:border-[#F06418] focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#0E223D]"
+              className="w-full rounded-xs border border-slate-300 bg-white hover:border-[#001B8E] focus:border-[#001B8E] focus:outline-none px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900"
             />
             <Calendar className="w-4 h-4 text-slate-400 pointer-events-none hidden" />
           </div>
@@ -395,7 +395,7 @@ export const BookingWidget: React.FC = () => {
               id="fare-car"
               value={vehicleId}
               onChange={(e) => setVehicleId(e.target.value)}
-              className="w-full appearance-none rounded-xl border border-slate-200 bg-white hover:border-orange-300 focus:border-[#F06418] focus:outline-none px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-[#0E223D] cursor-pointer"
+              className="w-full appearance-none rounded-xs border border-slate-300 bg-white hover:border-[#001B8E] focus:border-[#001B8E] focus:outline-none px-3.5 py-2.5 pr-9 text-xs sm:text-sm font-semibold text-neutral-900 cursor-pointer"
             >
               {FLEET.map((car) => (
                 <option key={car.id} value={car.id}>
@@ -411,7 +411,7 @@ export const BookingWidget: React.FC = () => {
         <div className="md:col-span-2">
           <button
             type="submit"
-            className="w-full py-3 px-5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm shadow-md hover:shadow-lg transition-all cursor-pointer"
+            className="w-full py-3 px-5 rounded-xs bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-sm shadow-sm cursor-pointer transition-colors"
           >
             Book Now
           </button>

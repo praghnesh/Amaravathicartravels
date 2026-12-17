@@ -29,11 +29,11 @@ export const OutstationCabsPage: React.FC = () => {
         icon={<MapPin className="w-3.5 h-3.5" />}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-12">
+      <div className="max-w-7xl mx-auto px-4 pr-14 sm:px-6 py-12 space-y-12">
         <RouteFareCalculator />
 
         <div className="space-y-6">
-          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#0E223D]">
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
             All Outstation Highway Corridors
           </h2>
 
@@ -41,20 +41,20 @@ export const OutstationCabsPage: React.FC = () => {
             {routeCards.map((r) => (
               <div
                 key={r.slug}
-                className="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4"
+                className="bg-white rounded-sm p-6 border border-slate-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2">
-                  <div className="text-[11px] font-bold text-[#F06418] uppercase">
+                  <div className="text-[11px] font-bold text-[#001B8E] uppercase">
                     {r.distanceKm} km • {r.duration}
                   </div>
-                  <h3 className="font-display text-lg font-extrabold text-[#0E223D]">{r.title}</h3>
+                  <h3 className="font-display text-lg font-extrabold text-neutral-950">{r.title}</h3>
                   <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{r.cardSummary}</p>
                 </div>
 
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <Link
                     to={`/routes/${r.slug}`}
-                    className="text-xs font-extrabold text-[#F06418] hover:text-[#DC530A] inline-flex items-center gap-1"
+                    className="text-xs font-extrabold text-[#001B8E] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Calculate Rate</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -70,7 +70,7 @@ export const OutstationCabsPage: React.FC = () => {
                         notes: r.title,
                       })
                     }
-                    className="px-4 py-1.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-xs cursor-pointer"
+                    className="px-4 py-1.5 bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-xs cursor-pointer"
                   >
                     Book Now
                   </button>

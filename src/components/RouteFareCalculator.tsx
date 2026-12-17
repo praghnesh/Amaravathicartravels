@@ -150,31 +150,31 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
   };
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+    <div className="bg-white rounded-sm border border-slate-200 shadow-sm overflow-hidden">
       {/* Step Header Bar */}
-      <div className="bg-[#0F2137] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="bg-[#001B8E] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#F06418] flex items-center justify-center">
-            <Calculator className="w-4 h-4 text-white" />
+          <div className="w-8 h-8 rounded-xs bg-white text-[#001B8E] flex items-center justify-center">
+            <Calculator className="w-4 h-4" />
           </div>
           <div>
             <div className="font-display font-extrabold text-sm sm:text-base">
               Interactive Route &amp; Rate Calculator
             </div>
-            <div className="text-[11px] text-slate-300">
+            <div className="text-[11px] text-white/80">
               Select route, trip type, hours &amp; car to see live calculated pricing
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2 text-xs font-bold">
-          <span className="w-6 h-6 rounded-full bg-[#F06418] text-white inline-flex items-center justify-center">1</span>
-          <span className="text-slate-300 hidden sm:inline">Trip Details</span>
-          <span className="text-slate-500">→</span>
-          <span className="w-6 h-6 rounded-full bg-white text-[#0F2137] inline-flex items-center justify-center">2</span>
-          <span className="text-slate-300 hidden sm:inline">Instant Estimate</span>
-          <span className="text-slate-500">→</span>
-          <span className="w-6 h-6 rounded-full bg-[#25D366] text-white inline-flex items-center justify-center">3</span>
-          <span className="text-slate-300 hidden sm:inline">WhatsApp Confirm</span>
+          <span className="w-6 h-6 rounded-full bg-white text-[#001B8E] inline-flex items-center justify-center">1</span>
+          <span className="text-white/90 hidden sm:inline">Trip Details</span>
+          <span className="text-white/50">→</span>
+          <span className="w-6 h-6 rounded-full bg-white/20 text-white inline-flex items-center justify-center">2</span>
+          <span className="text-white/90 hidden sm:inline">Instant Estimate</span>
+          <span className="text-white/50">→</span>
+          <span className="w-6 h-6 rounded-full bg-[#22A84A] text-white inline-flex items-center justify-center">3</span>
+          <span className="text-white/90 hidden sm:inline">WhatsApp Confirm</span>
         </div>
       </div>
 
@@ -188,7 +188,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
             <select
               value={selectedSlug}
               onChange={(e) => handleRouteChange(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#F06418] focus:bg-white focus:outline-none px-4 py-3 text-sm font-bold text-[#0E223D]"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-4 py-3 text-sm font-bold text-neutral-950"
             >
               {POPULAR_ROUTE_SPECS.map((r) => (
                 <option key={r.slug} value={r.slug}>
@@ -219,8 +219,8 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                   onClick={() => setTripType(m.id)}
                   className={`py-2.5 rounded-xl text-xs font-extrabold cursor-pointer transition-all border ${
                     tripType === m.id
-                      ? 'bg-[#F06418] text-white border-[#F06418] shadow-xs'
-                      : 'bg-slate-50 text-[#0E223D] border-slate-200 hover:border-orange-300'
+                      ? 'bg-[#001B8E] text-white border-[#001B8E] shadow-xs'
+                      : 'bg-slate-50 text-neutral-900 border-slate-200 hover:border-[#001B8E]'
                   }`}
                 >
                   {m.label}
@@ -237,7 +237,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
               <select
                 value={vehicleId}
                 onChange={(e) => setVehicleId(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#F06418] focus:bg-white focus:outline-none px-3.5 py-3 text-xs sm:text-sm font-bold text-[#0E223D]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3.5 py-3 text-xs sm:text-sm font-bold text-neutral-950"
               >
                 {FLEET.map((car) => (
                   <option key={car.id} value={car.id}>
@@ -255,7 +255,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                 <select
                   value={localPackage}
                   onChange={(e) => setLocalPackage(e.target.value as LocalPackageKey)}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#F06418] focus:bg-white focus:outline-none px-3.5 py-3 text-xs sm:text-sm font-bold text-[#0E223D]"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3.5 py-3 text-xs sm:text-sm font-bold text-neutral-950"
                 >
                   {Object.entries(LOCAL_SLABS).map(([k, val]) => (
                     <option key={k} value={k}>
@@ -276,7 +276,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                     max={3000}
                     value={distanceKm}
                     onChange={(e) => setDistanceKm(Math.max(20, Number(e.target.value) || 20))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm font-bold text-[#0E223D]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3 py-3 text-sm font-bold text-neutral-950"
                   />
                 </div>
                 <div>
@@ -289,7 +289,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                     max={15}
                     value={days}
                     onChange={(e) => setDays(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-sm font-bold text-[#0E223D]"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3 py-3 text-sm font-bold text-neutral-950"
                   />
                 </div>
               </div>
@@ -307,7 +307,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="10-digit Mobile Number"
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#F06418] focus:bg-white focus:outline-none px-3.5 py-3 text-sm font-bold text-[#0E223D]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3.5 py-3 text-sm font-bold text-neutral-950"
               />
             </div>
             <div>
@@ -319,7 +319,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
                 value={date}
                 min={new Date().toISOString().split('T')[0]}
                 onChange={(e) => setDate(e.target.value)}
-                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#F06418] focus:bg-white focus:outline-none px-3.5 py-3 text-sm font-bold text-[#0E223D]"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 focus:border-[#001B8E] focus:bg-white focus:outline-none px-3.5 py-3 text-sm font-bold text-neutral-950"
               />
             </div>
           </div>
@@ -328,7 +328,7 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
         {/* Right Live Calculated Fare Box (5 cols) */}
         <div className="lg:col-span-5 bg-[#F1F5F9] rounded-2xl p-6 border border-slate-200 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#F06418]">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#001B8E]">
               {calculation.heading}
             </span>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
@@ -336,27 +336,27 @@ export const RouteFareCalculator: React.FC<RouteFareCalculatorProps> = ({ initia
             </span>
           </div>
 
-          <div className="bg-white rounded-2xl p-5 border border-slate-200 space-y-2">
+          <div className="bg-white rounded-sm p-5 border border-slate-200 space-y-2">
             <div className="text-xs font-bold text-slate-400 uppercase">Estimated Total Fare</div>
-            <div className="flex items-baseline gap-1 font-display text-3xl sm:text-4xl font-extrabold text-[#0E223D]">
-              <IndianRupee className="w-6 h-6 text-[#F06418]" />
+            <div className="flex items-baseline gap-1 font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+              <IndianRupee className="w-6 h-6 text-[#001B8E]" />
               <span>{formatINR(calculation.total).replace('₹', '')}</span>
             </div>
-            <div className="text-xs font-bold text-[#0E223D]">{calculation.formula}</div>
+            <div className="text-xs font-bold text-neutral-900">{calculation.formula}</div>
             <p className="text-[11px] text-slate-500 leading-relaxed">{calculation.note}</p>
           </div>
 
           <div className="space-y-2.5">
             <button
               type="submit"
-              className="w-full py-3.5 rounded-full bg-[#F06418] hover:bg-[#DC530A] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-md cursor-pointer transition-colors"
+              className="w-full py-3 rounded-xs bg-[#22A84A] hover:bg-[#1c923f] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer transition-colors"
             >
               <WhatsAppIcon className="w-4 h-4" />
               <span>Book This Fare on WhatsApp</span>
             </button>
             <a
               href={`tel:${BRAND.phoneRaw}`}
-              className="w-full py-3 rounded-full bg-[#008a00] hover:bg-[#007500] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
+              className="w-full py-3 rounded-xs bg-[#001B8E] hover:bg-[#001366] text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-xs transition-colors"
             >
               <Phone className="w-4 h-4 fill-white" />
               <span>Call {BRAND.phoneDigitsZero}</span>
