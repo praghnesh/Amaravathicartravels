@@ -21,6 +21,8 @@ export const FleetPage: React.FC = () => {
     title: 'Choose the Right Ride | Our Fleet — Amaravathi Car Travels',
     description:
       'Browse by vehicle category: Sedans (Swift Dzire, Toyota Etios), 6/7-Seater SUVs (Maruti Ertiga, Innova, Innova Crysta), Force Tempo Traveller, Force Urbania, SML Mini Bus & 40-Seater Luxury Bus.',
+    keywords:
+      'Luxury car rentals Vijayawada, Luxury cars near me, 7 seater luxury vehicles, Luxury vehicles in Vijayawada, Vijayawada luxury vehicles, Innova taxi service, Innova crysta taxi service, Innova taxi rental, Innova crysta rental service, Tempo traveller Vijayawada, Urbania 16 seater rental, 24 seater mini bus, 40 seater luxury bus Vijayawada',
   });
 
   const sections: { title: string; countLabel: string; items: Vehicle[] }[] = [

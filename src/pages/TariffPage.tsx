@@ -18,6 +18,8 @@ export const TariffPage: React.FC = () => {
     title: 'Transparent Cab & Bus Tariff Chart | Vijayawada & Guntur Rates — Amaravathi Car Travels',
     description:
       'Compare One Way, Round Trip, and Local Hourly (4h/6h/8h/10h/12h) cab fares in Vijayawada & Guntur. Fixed Hyderabad ⇄ Vijayawada & Guntur rates: Sedan ₹5,000, SUV ₹6,000, Innova ₹8,000, Crysta ₹8,500.',
+    keywords:
+      'Vijayawada cab tariff, Vijayawada taxi service, Hyderabad to Vijayawada cab rates, Guntur to Hyderabad cab rates, Innova Crysta tariff, Force Urbania rental rate, Mini bus rate per km Vijayawada',
   });
 
   const oneWayRows = [

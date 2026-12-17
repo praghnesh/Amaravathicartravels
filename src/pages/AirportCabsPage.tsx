@@ -2,6 +2,7 @@ import React from 'react';
 import { Plane, CheckCircle2 } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
 import { BookingWidget } from '../components/BookingWidget';
+import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { FLEET } from '../data/fleet';
 import { formatINR } from '../config/brand';
 import { useBookingModal } from '../context/BookingModalContext';
@@ -15,6 +16,8 @@ export const AirportCabsPage: React.FC = () => {
     title: 'Vijayawada Airport (VGA) & Hyderabad Shamshabad Airport (RGIA) Cabs | Amaravathi Car Travels',
     description:
       'On-time 24/7 Vijayawada Gannavaram Airport (VGA) & Hyderabad Shamshabad Airport (RGIA) taxi service with flight tracking and zero surge charges.',
+    keywords:
+      'Vijayawada airport Cabs, Vijayawada airport car travels, Vijayawada Airport taxi service, Hyderabad airport Cabs, Hyderabad airport car travels, Hyderabad Airport taxi service, Hyderabad airport rental cars, Shamshabad Airport Cabs, Shamshabad Airport taxi service, Shamshabad Airport cab booking',
   });
 
   return (
@@ -58,6 +61,8 @@ export const AirportCabsPage: React.FC = () => {
           ))}
         </div>
       </div>
+
+      <ServiceCoverageSeoSection />
     </div>
   );
 };

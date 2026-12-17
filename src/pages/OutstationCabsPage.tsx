@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight } from 'lucide-react';
 import { PageBanner } from '../components/PageBanner';
 import { RouteFareCalculator } from '../components/RouteFareCalculator';
+import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
 import { useBookingModal } from '../context/BookingModalContext';
 import { usePageSeo } from '../hooks/usePageSeo';
@@ -14,6 +15,8 @@ export const OutstationCabsPage: React.FC = () => {
     title: 'Outstation Cabs Vijayawada & Guntur | Fixed Hyderabad Drops & Fare Calculator — Amaravathi Car Travels',
     description:
       'Calculate and book outstation cabs from Vijayawada & Guntur to Hyderabad, Tirupati, Vizag, Chennai & Srisailam. Fixed Hyderabad corridor rates: Sedan ₹5,000, SUV ₹6,000, Innova ₹8,000, Crysta ₹8,500.',
+    keywords:
+      'Hyderabad to vijayawada taxi service, Vijayawada to Hyderabad cab, Vijayawada to Hyderabad Cabs, Guntur to Hyderabad taxi, Hyderabad to Guntur cab, Hyderabad to Bengaluru Cabs, Hyderabad to Tirupati Cabs, Vijayawada to Ongole taxi, Vijayawada to Rajahmundry cab, Vijayawada to Tirupati Cabs, Vijayawada to Chennai cabs, Vijayawada to Bhimavaram Cabs, Vijayawada to Eluru Cabs, Vijayawada to Srisailam cabs',
   });
 
   const routeCards = POPULAR_ROUTE_SPECS.filter(
@@ -80,6 +83,8 @@ export const OutstationCabsPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <ServiceCoverageSeoSection />
     </div>
   );
 };

@@ -20,6 +20,7 @@ export const RouteDetailPage: React.FC = () => {
   usePageSeo({
     title: `${route.title} — Fare Calculator & Rates | ${BRAND.name}`,
     description: `${route.cardSummary} ${route.description} Call ${BRAND.phoneDisplay}.`,
+    keywords: `${route.title}, ${route.from} to ${route.to} cab, ${route.from} to ${route.to} taxi, ${route.highway}, Vijayawada car travels, Best car travels in Vijayawada, Innova crysta taxi service`,
   });
 
   const quickLinks = [

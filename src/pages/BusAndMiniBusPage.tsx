@@ -67,7 +67,7 @@ export const BusAndMiniBusPage: React.FC = () => {
     title: `${heroMeta.subtitleName} | ${BRAND.name}`,
     description: `Rent Force Urbania (12 & 16s), Tempo Traveller (17s), 19/26-Seater SML AC Mini Buses & 40-Seater Luxury Seater/Sleeper Buses in Vijayawada, Guntur & Amaravati. Call ${BRAND.phoneDisplay}.`,
     keywords:
-      'Tempo traveller Vijayawada, Mini bus Vijayawada, Force Urbania 16 seater rental, 40 seater luxury bus Vijayawada, Marriage bus rental Guntur, Group tour coach Amaravati',
+      'Tempo traveller Vijayawada, Vijayawada tempo traveller, Tempo traveller hire Vijayawada, Tempo traveller in Vijayawada, Urbaniya tempo traveller, Urbania tempo traveller, Mini bus Vijayawada, Mini bus service vijayawada, Vijayawada mini bus, Urbania 16 seater rental, Vijayawada urbaniya 16 seater, Bus rental for Vijayawada local travel, 12 seater for sarvaniya, 24 seater mini bus, 40 seater luxury bus Vijayawada',
   });
 
   const busBanners = [

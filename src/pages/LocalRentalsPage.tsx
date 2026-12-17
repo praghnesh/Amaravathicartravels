@@ -3,6 +3,7 @@ import { Clock, MapPin, Phone, Briefcase } from 'lucide-react';
 import { FLEET } from '../data/fleet';
 import { BRAND, formatINR } from '../config/brand';
 import { PageBanner } from '../components/PageBanner';
+import { ServiceCoverageSeoSection } from '../components/ServiceCoverageSeoSection';
 import { useBookingModal } from '../context/BookingModalContext';
 import { usePageSeo } from '../hooks/usePageSeo';
 
@@ -13,6 +14,8 @@ export const LocalRentalsPage: React.FC = () => {
     title: 'Local Car Rental in Vijayawada & Guntur (4, 6, 8, 10 & 12 Hrs) | Amaravathi Car Travels',
     description:
       'Flexible 4h/40km, 6h/60km, 8h/80km, 10h/100km & 12h/120km city cab packages in Vijayawada, Guntur & Amaravati. Sedans, Innova Crysta, Urbania & Mini Bus. Call +91 93935 91444.',
+    keywords:
+      'Best car travels in Vijayawada, Cab service in Vijayawada, Cab booking in Vijayawada, Cabs for Vijayawada, Taxi from Vijayawada, Car travels in Guntur, Car travels in Tenali, Corporate cab booking, Luxury car rentals Vijayawada',
   });
 
   return (
@@ -113,6 +116,8 @@ export const LocalRentalsPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      <ServiceCoverageSeoSection />
     </div>
   );
 };

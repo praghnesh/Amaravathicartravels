@@ -51,12 +51,12 @@ export const ServiceCoverageSeoSection: React.FC = () => {
   return (
     <section className="py-12 sm:py-16 bg-slate-50 border-t border-slate-200">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
-        <div className="text-center max-w-2xl mx-auto space-y-2">
+          <div className="text-center max-w-2xl mx-auto space-y-2">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
             Service Hubs, Airport Cabs &amp; Intercity Taxi Network
           </h2>
           <p className="text-xs sm:text-sm text-slate-600">
-            Instant cab dispatch across Vijayawada, Amaravati, Guntur, Tenali, Eluru, Machilipatnam, Nuzvid &amp; Hyderabad. Tap any city or route below to get started.
+            Best car travels in Vijayawada, Guntur, Tenali, Eluru, Machilipatnam, Nuzvid &amp; Hyderabad. Tap any city, airport, luxury vehicle, or highway route below to book instantly.
           </p>
         </div>
 
@@ -84,6 +84,33 @@ export const ServiceCoverageSeoSection: React.FC = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Comprehensive Semantic On-Page SEO Directory Note */}
+        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2 text-xs text-slate-600 leading-relaxed">
+          <h3 className="font-display text-sm font-extrabold text-neutral-900">
+            24/7 Local Car Travels, Shamshabad &amp; Vijayawada Airport Taxis, Tempo Travellers &amp; Mini Bus Service
+          </h3>
+          <p>
+            Looking for reliable <strong>car travels near me</strong>, <strong>taxi service near me</strong>, or{' '}
+            <strong>best car travels in Vijayawada</strong>? Amaravathi Car Travels operates 24/7 across{' '}
+            <strong>Vijayawada tours and travels</strong>, <strong>Guntur car travels</strong>,{' '}
+            <strong>Car travels in Tenali</strong>, <strong>Eluru</strong>, <strong>Machilipatnam</strong>,{' '}
+            <strong>Nuzvid</strong>, and <strong>Hyderabad car travels</strong> — including{' '}
+            <strong>corporate cab booking</strong>, <strong>Vijayawada airport cabs</strong>,{' '}
+            <strong>Hyderabad airport rental cars</strong>, and <strong>Shamshabad Airport cab booking</strong>.
+          </p>
+          <p>
+            Choose our <strong>Innova taxi service</strong>, <strong>Innova Crysta rental service</strong>,{' '}
+            <strong>7 seater luxury vehicles</strong>, <strong>12 seater / 16 seater Force Urbania (Urbaniya)</strong>,{' '}
+            <strong>Tempo Traveller hire Vijayawada</strong>, <strong>24 seater AC mini bus</strong>, and{' '}
+            <strong>40 seater luxury bus</strong> for direct intercity routes between{' '}
+            <strong>Hyderabad ⇄ Vijayawada</strong>, <strong>Guntur ⇄ Hyderabad</strong>,{' '}
+            <strong>Tirupati</strong>, <strong>Bengaluru</strong>, <strong>Chennai</strong>,{' '}
+            <strong>Ongole</strong>, <strong>Rajahmundry</strong>, <strong>Bhimavaram</strong>,{' '}
+            <strong>Tadepalligudem</strong>, <strong>Tanuku</strong>, <strong>Bapatla</strong>,{' '}
+            <strong>Gudivada</strong>, and <strong>Srisailam</strong>.
+          </p>
         </div>
       </div>
     </section>
