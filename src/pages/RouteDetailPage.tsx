@@ -58,11 +58,11 @@ export const RouteDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="border border-slate-200 overflow-hidden bg-slate-950 max-w-3xl">
+        <div className="border border-slate-200 overflow-hidden bg-slate-50 max-w-3xl">
           <img
             src={route.image}
             alt={`${route.title} — ${BRAND.name}`}
-            className="w-full max-h-[380px] object-cover"
+            className="w-full h-auto max-h-[420px] object-contain mx-auto"
           />
         </div>
 

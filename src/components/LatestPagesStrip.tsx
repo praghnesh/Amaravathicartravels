@@ -36,11 +36,11 @@ export const LatestPagesStrip: React.FC = () => (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {LATEST_PAGES.map((card) => (
         <Link key={card.title} to={card.to} className="group block space-y-2">
-          <div className="h-44 overflow-hidden bg-slate-100 border border-slate-200">
+          <div className="w-full sm:h-48 bg-slate-50 flex items-center justify-center overflow-hidden border border-slate-200">
             <img
               src={card.img}
               alt={card.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              className="w-full h-auto max-h-[380px] sm:h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
             />
           </div>
           <div className="text-center font-condensed text-lg font-extrabold text-[#C61D1D] uppercase group-hover:underline">

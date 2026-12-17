@@ -101,7 +101,7 @@ export const GalleryPage: React.FC = () => {
               <img
                 src={photo.src}
                 alt={photo.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex flex-col justify-end p-2.5">
                 <div className="text-[11px] font-bold text-white leading-tight line-clamp-2 flex items-center justify-between gap-1">

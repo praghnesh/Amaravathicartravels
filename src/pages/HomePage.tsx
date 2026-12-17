@@ -539,11 +539,11 @@ export const HomePage: React.FC = () => {
                 to={card.to}
                 className="group bg-white border border-slate-200 hover:border-[#001B8E] shadow-xs overflow-hidden flex flex-col justify-between transition-all"
               >
-                <div className="h-44 bg-slate-100 overflow-hidden">
+                <div className="w-full sm:h-48 bg-slate-50 flex items-center justify-center overflow-hidden">
                   <img
                     src={card.image}
                     alt={card.title}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    className="w-full h-auto max-h-[380px] sm:h-full object-contain group-hover:scale-[1.02] transition-transform duration-300"
                   />
                 </div>
                 <div className="p-3 sm:p-4 bg-white text-center">
