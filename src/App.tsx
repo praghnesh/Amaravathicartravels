@@ -5,7 +5,11 @@ import { Footer } from './components/Footer';
 import { FloatingActions } from './components/FloatingActions';
 import { QuickBookingModal } from './components/QuickBookingModal';
 import { BookingModalProvider } from './context/BookingModalContext';
-import { HomePage } from './pages/HomePage';
+import { HomeTwoPage } from './pages/HomeTwoPage';
+
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
+);
 
 const LocalRentalsPage = lazy(() =>
   import('./pages/LocalRentalsPage').then((m) => ({ default: m.LocalRentalsPage }))
@@ -74,6 +78,78 @@ const PageLoader: React.FC = () => (
   </div>
 );
 
+const CLASSIC_PATHS = new Set([
+  '/home',
+  '/home-one',
+  '/local-rentals',
+  '/hourly-rentals',
+  '/outstation-cabs',
+  '/tour-packages',
+  '/airport-cabs',
+  '/corporate-travel',
+  '/fleet',
+  '/car-rental',
+  '/tariff',
+  '/bus-and-mini-bus',
+  '/bus-mini-bus',
+  '/gallery',
+  '/about',
+  '/about-us',
+  '/why-us',
+  '/faqs',
+  '/contact',
+  '/privacy-policy',
+]);
+
+const AppShell: React.FC = () => {
+  const { pathname } = useLocation();
+  const normalizedPath =
+    pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const isClassicLayout =
+    CLASSIC_PATHS.has(normalizedPath) || normalizedPath.startsWith('/routes/');
+  const isHomeTwo = !isClassicLayout;
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
+      {!isHomeTwo && <Navbar />}
+      <main className="flex-1">
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
+            <Route path="/" element={<HomeTwoPage />} />
+            <Route path="/home-two" element={<HomeTwoPage />} />
+            <Route path="/home2" element={<HomeTwoPage />} />
+            <Route path="/home" element={<HomePage />} />
+            <Route path="/home-one" element={<HomePage />} />
+            <Route path="/local-rentals" element={<LocalRentalsPage />} />
+            <Route path="/hourly-rentals" element={<LocalRentalsPage />} />
+            <Route path="/outstation-cabs" element={<OutstationCabsPage />} />
+            <Route path="/tour-packages" element={<OutstationCabsPage />} />
+            <Route path="/airport-cabs" element={<AirportCabsPage />} />
+            <Route path="/corporate-travel" element={<CorporateTravelPage />} />
+            <Route path="/fleet" element={<FleetPage />} />
+            <Route path="/car-rental" element={<CarDetailPage />} />
+            <Route path="/tariff" element={<TariffPage />} />
+            <Route path="/bus-and-mini-bus" element={<BusAndMiniBusPage />} />
+            <Route path="/bus-mini-bus" element={<BusAndMiniBusPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/about-us" element={<AboutPage />} />
+            <Route path="/why-us" element={<AboutPage />} />
+            <Route path="/faqs" element={<FaqsPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+            <Route path="/routes/:slug" element={<RouteDetailPage />} />
+            <Route path="*" element={<HomeTwoPage />} />
+          </Routes>
+        </Suspense>
+      </main>
+      {!isHomeTwo && <Footer />}
+      {!isHomeTwo && <FloatingActions />}
+      <QuickBookingModal />
+    </div>
+  );
+};
+
 export function App(): React.ReactElement {
   const baseUrl = import.meta.env.BASE_URL;
   const basename = baseUrl && baseUrl !== '/' ? baseUrl.replace(/\/$/, '') : undefined;
@@ -82,40 +158,7 @@ export function App(): React.ReactElement {
     <BookingModalProvider>
       <BrowserRouter basename={basename}>
         <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
-          <Navbar />
-          <main className="flex-1">
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/home" element={<HomePage />} />
-                <Route path="/local-rentals" element={<LocalRentalsPage />} />
-                <Route path="/hourly-rentals" element={<LocalRentalsPage />} />
-                <Route path="/outstation-cabs" element={<OutstationCabsPage />} />
-                <Route path="/tour-packages" element={<OutstationCabsPage />} />
-                <Route path="/airport-cabs" element={<AirportCabsPage />} />
-                <Route path="/corporate-travel" element={<CorporateTravelPage />} />
-                <Route path="/fleet" element={<FleetPage />} />
-                <Route path="/car-rental" element={<CarDetailPage />} />
-                <Route path="/tariff" element={<TariffPage />} />
-                <Route path="/bus-and-mini-bus" element={<BusAndMiniBusPage />} />
-                <Route path="/bus-mini-bus" element={<BusAndMiniBusPage />} />
-                <Route path="/gallery" element={<GalleryPage />} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="/about-us" element={<AboutPage />} />
-                <Route path="/why-us" element={<AboutPage />} />
-                <Route path="/faqs" element={<FaqsPage />} />
-                <Route path="/contact" element={<ContactPage />} />
-                <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
-                <Route path="/routes/:slug" element={<RouteDetailPage />} />
-                <Route path="*" element={<HomePage />} />
-              </Routes>
-            </Suspense>
-          </main>
-          <Footer />
-          <FloatingActions />
-          <QuickBookingModal />
-        </div>
+        <AppShell />
       </BrowserRouter>
     </BookingModalProvider>
   );

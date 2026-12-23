@@ -130,6 +130,8 @@ export const Footer: React.FC = () => {
         {/* Bottom Utility Links & Copyright — Screenshot 18 */}
         <div className="pt-6 border-t border-neutral-800 space-y-4">
           <div className="flex flex-wrap gap-5 text-xs font-bold uppercase tracking-wider text-neutral-200">
+            <Link to="/" className="hover:text-blue-300">Home</Link>
+            <Link to="/home" className="hover:text-blue-300">Home 1</Link>
             <Link to="/contact" className="hover:text-blue-300">Contact</Link>
             <Link to="/about" className="hover:text-blue-300">About</Link>
             <Link to="/faqs" className="hover:text-blue-300">FAQs</Link>

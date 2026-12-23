@@ -34,6 +34,20 @@
   }
 }
 
+.home-two-theme,
+.home-two-theme h1,
+.home-two-theme h2,
+.home-two-theme h3,
+.home-two-theme h4,
+.home-two-theme .font-display,
+.home-two-theme .font-condensed,
+.home-two-theme input,
+.home-two-theme select,
+.home-two-theme textarea,
+.home-two-theme button {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 .leaflet-container {
   font-family: var(--font-sans);
   z-index: 10;

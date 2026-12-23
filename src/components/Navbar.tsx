@@ -7,6 +7,8 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 
 const SEARCH_INDEX = [
   ...POPULAR_ROUTE_SPECS.map((r) => ({ label: r.title, to: `/routes/${r.slug}` })),
+  { label: 'Home Two — Main Landing Page', to: '/' },
+  { label: 'Home Classic (Original)', to: '/home' },
   { label: 'Our Full Fleet (Cars, Tempo, Urbania & Buses)', to: '/fleet' },
   { label: 'Tariff & Fixed Hyderabad Corridor Rates', to: '/tariff' },
   { label: 'Bus, Mini Bus & Force Urbania Gallery', to: '/gallery' },
@@ -77,6 +79,7 @@ export const Navbar: React.FC = () => {
 
   const navItems = [
     { label: 'Home', to: '/' },
+    { label: 'Home 1', to: '/home' },
     { label: 'Local Rentals', to: '/local-rentals' },
     { label: 'Outstation Cabs', to: '/outstation-cabs' },
     { label: 'Airport Taxis', to: '/airport-cabs' },
@@ -262,6 +265,14 @@ export const Navbar: React.FC = () => {
               className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
             >
               Home
+            </Link>
+
+            <Link
+              to="/home"
+              onClick={closeMenu}
+              className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
+            >
+              Home 1 (Classic)
             </Link>
 
             <Link

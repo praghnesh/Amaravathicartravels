@@ -27,6 +27,8 @@ import promoVjaHyd4999Img from './images/promo-vja-hyd-4999.jpg';
 import promoGntHyd4999Img from './images/promo-gnt-hyd-4999.jpg';
 import promoHydGnt4999Img from './images/promo-hyd-gnt-4999.jpg';
 import promoHydVja4999Img from './images/promo-hyd-vja-4999.jpg';
+import routeHydGntImg from './images/route-hyd-gnt.jpg';
+import routeGntHydImg from './images/route-gnt-hyd.jpg';
 import promoVjaHydOfferImg from './images/promo-vja-hyd-offer.jpg';
 import promoSleeperBusImg from './images/promo-sleeper-bus.jpg';
 import promoUrbania16Img from './images/promo-urbania-16.jpg';
@@ -66,6 +68,10 @@ export const MEDIA = {
   destAmaravati: destAmaravatiImg,
   aboutAllBuses: aboutAllBusesImg,
   aboutTempo16: aboutTempo16Img,
+  promoVjaHyd4999: promoVjaHyd4999Img,
+  promoHydVja4999: promoHydVja4999Img,
+  routeHydGnt: routeHydGntImg,
+  routeGntHyd: routeGntHydImg,
   offers: [
     {
       id: 'promo-vja-hyd-4999',
