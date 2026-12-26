@@ -36,6 +36,7 @@ interface HomeTwoRouteCard {
   startingFare: number;
   image: string;
   isBannerPoster?: boolean;
+  objectFit?: 'cover' | 'contain';
 }
 
 const HOME_TWO_ROUTES: HomeTwoRouteCard[] = [
@@ -47,7 +48,7 @@ const HOME_TWO_ROUTES: HomeTwoRouteCard[] = [
     distanceLabel: '~275 km',
     durationLabel: '5 – 6 hours',
     startingFare: 4999,
-    image: MEDIA.promoVjaHyd4999,
+    image: MEDIA.routeVjaHydOneway,
     isBannerPoster: true,
   },
   {
@@ -84,15 +85,104 @@ const HOME_TWO_ROUTES: HomeTwoRouteCard[] = [
     isBannerPoster: true,
   },
   {
+    slug: 'vijayawada-to-hyderabad-airport',
+    from: 'Vijayawada',
+    to: 'Hyderabad Airport',
+    landmarkNote: 'Direct RGIA Shamshabad Airport Transfer',
+    distanceLabel: '~290 km',
+    durationLabel: '5 – 6 hours',
+    startingFare: 5000,
+    image: MEDIA.routeVjaHydAirport,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'hyderabad-airport-to-vijayawada',
+    from: 'Hyderabad Airport',
+    to: 'Vijayawada',
+    landmarkNote: '24/7 RGIA Arrivals to Vijayawada',
+    distanceLabel: '~290 km',
+    durationLabel: '5 – 6 hours',
+    startingFare: 5000,
+    image: MEDIA.routeHydAirportVja,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'tenali-to-hyderabad',
+    from: 'Tenali',
+    to: 'Hyderabad',
+    landmarkNote: 'Tenali | Guntur & NH-65 Express',
+    distanceLabel: '~310 km',
+    durationLabel: '6 hours',
+    startingFare: 6200,
+    image: MEDIA.routeTenaliHyd,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'hyderabad-to-eluru',
+    from: 'Hyderabad',
+    to: 'Eluru',
+    landmarkNote: 'Charminar | Dwaraka Tirumala & Eluru',
+    distanceLabel: '~340 km',
+    durationLabel: '6 – 7 hours',
+    startingFare: 6800,
+    image: MEDIA.routeHydEluru,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'hyderabad-to-rajahmundry',
+    from: 'Hyderabad',
+    to: 'Rajahmundry',
+    landmarkNote: 'Godavari Bridge | NH-16 Coastal Corridor',
+    distanceLabel: '~415 km',
+    durationLabel: '7 – 8 hours',
+    startingFare: 8300,
+    image: MEDIA.routeHydRajahmundry,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'hyderabad-to-bengaluru',
+    from: 'Hyderabad',
+    to: 'Bengaluru',
+    landmarkNote: 'NH-44 Interstate Highway Express',
+    distanceLabel: '~575 km',
+    durationLabel: '9 – 10 hours',
+    startingFare: 11500,
+    image: MEDIA.routeHydBengaluru,
+    isBannerPoster: true,
+  },
+  {
     slug: 'vijayawada-to-tirupati',
     from: 'Vijayawada',
-    to: 'Tirupati',
+    to: 'Tirupati & Tirumala',
     landmarkNote: 'Tirumala Ghat | Sri Padmavathi Temple',
     distanceLabel: '~410 km',
     durationLabel: '7 – 8 hours',
     startingFare: 8700,
-    image: MEDIA.destTirupati,
-    isBannerPoster: false,
+    image: MEDIA.routeVjaTirupati,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'vijayawada-to-srisailam',
+    from: 'Vijayawada',
+    to: 'Srisailam',
+    landmarkNote: 'Mallikarjuna Temple | Nallamala Ghat',
+    distanceLabel: '~245 km',
+    durationLabel: '5 – 6 hours',
+    startingFare: 5200,
+    image: MEDIA.routeVjaSrisailam,
+    isBannerPoster: true,
+  },
+  {
+    slug: 'hyderabad-to-srisailam',
+    from: 'Hyderabad',
+    to: 'Srisailam',
+    landmarkNote: 'Nallamala Forest & Srisailam Dam Route',
+    distanceLabel: '~215 km',
+    durationLabel: '4 – 5 hours',
+    startingFare: 4500,
+    image: MEDIA.routeHydSrisailam,
+    isBannerPoster: true,
+    objectFit: 'contain',
   },
   {
     slug: 'vijayawada-to-vizag',
@@ -103,6 +193,17 @@ const HOME_TWO_ROUTES: HomeTwoRouteCard[] = [
     durationLabel: '6 – 7 hours',
     startingFare: 7500,
     image: MEDIA.destVizag,
+    isBannerPoster: false,
+  },
+  {
+    slug: 'vijayawada-to-chennai',
+    from: 'Vijayawada',
+    to: 'Chennai',
+    landmarkNote: 'NH-16 Grand Trunk | Airport & Medical',
+    distanceLabel: '~455 km',
+    durationLabel: '8 hours',
+    startingFare: 9600,
+    image: MEDIA.fleetSedan,
     isBannerPoster: false,
   },
 ];
@@ -172,9 +273,9 @@ export const HomeTwoPage: React.FC = () => {
   const { openBooking } = useBookingModal();
 
   usePageSeo({
-    title: 'Amaravathi Car Travels | Car Rentals in Vijayawada, Guntur & Hyderabad — Cabs with Driver',
+    title: 'Vijayawada to Hyderabad Cabs | Amaravathi Car Travels — Car Rentals & Outstation Cabs',
     description:
-      'Comfortable, affordable cars, Force Urbania, Tempo Travellers & buses with experienced drivers from Vijayawada & Guntur. One way, round trip, local & tour packages. Call +91 93935 91444.',
+      'Vijayawada to Hyderabad Cabs — Comfortable, affordable cars, Force Urbania, Tempo Travellers & buses with experienced drivers from Vijayawada & Guntur. One way, round trip, local & tour packages. Call +91 93935 91444.',
   });
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -419,7 +520,7 @@ export const HomeTwoPage: React.FC = () => {
             </div>
 
             <h1 className="text-[35px] sm:text-[46px] lg:text-[52px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
-              Car Rentals in Vijayawada &amp; Guntur – Cabs with Driver
+              Vijayawada to Hyderabad Cabs
             </h1>
 
             <p className="text-[17px] sm:text-[18px] text-slate-300 font-normal leading-[1.6] max-w-xl">
@@ -684,12 +785,16 @@ export const HomeTwoPage: React.FC = () => {
               >
                 <Link
                   to={`/routes/${route.slug}`}
-                  className="relative aspect-[3/2] bg-slate-900 overflow-hidden block"
+                  className={`relative aspect-[3/2] overflow-hidden block ${
+                    route.objectFit === 'contain' ? 'bg-white' : 'bg-slate-900'
+                  }`}
                 >
                   <img
                     src={route.image}
                     alt={`${route.from} to ${route.to} cab`}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    className={`w-full h-full group-hover:scale-[1.03] transition-transform duration-300 ${
+                      route.objectFit === 'contain' ? 'object-contain' : 'object-cover'
+                    }`}
                   />
                   {!route.isBannerPoster && (
                     <>
@@ -1262,7 +1367,7 @@ export const HomeTwoPage: React.FC = () => {
               POPULAR ROUTES
             </h3>
             <ul className="space-y-2.5 text-[14px] text-slate-300">
-              {HOME_TWO_ROUTES.map((r) => (
+              {HOME_TWO_ROUTES.slice(0, 7).map((r) => (
                 <li key={r.slug}>
                   <Link
                     to={`/routes/${r.slug}`}

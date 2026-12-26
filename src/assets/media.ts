@@ -29,6 +29,16 @@ import promoHydGnt4999Img from './images/promo-hyd-gnt-4999.jpg';
 import promoHydVja4999Img from './images/promo-hyd-vja-4999.jpg';
 import routeHydGntImg from './images/route-hyd-gnt.jpg';
 import routeGntHydImg from './images/route-gnt-hyd.jpg';
+import routeVjaHydOnewayImg from './images/route-vja-hyd-oneway.jpg';
+import routeHydSrisailamImg from './images/route-hyd-srisailam.jpg';
+import routeHydEluruImg from './images/route-hyd-eluru.jpg';
+import routeTenaliHydImg from './images/route-tenali-hyd.jpg';
+import routeHydRajahmundryImg from './images/route-hyd-rajahmundry.jpg';
+import routeHydBengaluruImg from './images/route-hyd-bengaluru.jpg';
+import routeHydAirportVjaImg from './images/route-hyd-airport-vja.jpg';
+import routeVjaHydAirportImg from './images/route-vja-hyd-airport.jpg';
+import routeVjaSrisailamImg from './images/route-vja-srisailam.jpg';
+import routeVjaTirupatiImg from './images/route-vja-tirupati.jpg';
 import promoVjaHydOfferImg from './images/promo-vja-hyd-offer.jpg';
 import promoSleeperBusImg from './images/promo-sleeper-bus.jpg';
 import promoUrbania16Img from './images/promo-urbania-16.jpg';
@@ -72,6 +82,16 @@ export const MEDIA = {
   promoHydVja4999: promoHydVja4999Img,
   routeHydGnt: routeHydGntImg,
   routeGntHyd: routeGntHydImg,
+  routeVjaHydOneway: routeVjaHydOnewayImg,
+  routeHydSrisailam: routeHydSrisailamImg,
+  routeHydEluru: routeHydEluruImg,
+  routeTenaliHyd: routeTenaliHydImg,
+  routeHydRajahmundry: routeHydRajahmundryImg,
+  routeHydBengaluru: routeHydBengaluruImg,
+  routeHydAirportVja: routeHydAirportVjaImg,
+  routeVjaHydAirport: routeVjaHydAirportImg,
+  routeVjaSrisailam: routeVjaSrisailamImg,
+  routeVjaTirupati: routeVjaTirupatiImg,
   offers: [
     {
       id: 'promo-vja-hyd-4999',
