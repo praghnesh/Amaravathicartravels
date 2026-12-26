@@ -3,24 +3,26 @@ import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   Briefcase,
-  Calendar,
   CarFront,
   ChevronDown,
   Clock,
   IndianRupee,
   MapPin,
-  Menu,
   Phone,
   Route as RouteIcon,
   Snowflake,
   Star,
   UserCheck,
   Users,
-  X,
 } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl, formatINR } from '../config/brand';
 import { FLEET, VehicleCategory } from '../data/fleet';
 import { MEDIA } from '../assets/media';
+import {
+  HomeTwoFooter,
+  HomeTwoHeader,
+  HomeTwoMobileBar,
+} from '../components/HomeTwoChrome';
 import { LocationInput } from '../components/LocationInput';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
 import { useBookingModal } from '../context/BookingModalContext';
@@ -228,6 +230,10 @@ const HOME_TWO_REVIEWS = [
 
 const HOME_TWO_FAQS = [
   {
+    q: 'How long does Vijayawada to Hyderabad take by car?',
+    a: 'The journey is about 275 km on NH65 via Kodad and Suryapet and usually takes 5 to 6 hours with a short breakfast or tea stop.',
+  },
+  {
     q: 'Where do you pick up from?',
     a: `We offer 24/7 doorstep pickups across Vijayawada (Benz Circle, Kanuru, Patamata, Governorpet), Gannavaram Airport (VGA), Amaravati, Mangalagiri, Guntur, Tenali, and Hyderabad / Shamshabad Airport (RGIA).`,
   },
@@ -278,7 +284,6 @@ export const HomeTwoPage: React.FC = () => {
       'Vijayawada to Hyderabad Cabs — Comfortable, affordable cars, Force Urbania, Tempo Travellers & buses with experienced drivers from Vijayawada & Guntur. One way, round trip, local & tour packages. Call +91 93935 91444.',
   });
 
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [tripType, setTripType] = useState<'oneway' | 'roundtrip' | 'local'>('oneway');
   const [pickup, setPickup] = useState('Vijayawada');
   const [drop, setDrop] = useState('');
@@ -354,151 +359,9 @@ export const HomeTwoPage: React.FC = () => {
     window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
   };
 
-  const drawerLinks = [
-    { label: 'Home (Classic)', to: '/home' },
-    { label: 'Our Fleet', to: '/fleet' },
-    { label: 'Tariff & Fixed Rates', to: '/tariff' },
-    { label: 'Outstation Cabs', to: '/outstation-cabs' },
-    { label: 'Local Hourly Rentals', to: '/local-rentals' },
-    { label: 'Airport Taxis (VGA & RGIA)', to: '/airport-cabs' },
-    { label: 'Bus, Urbania & Mini Bus', to: '/bus-and-mini-bus' },
-    { label: 'Vehicles Gallery', to: '/gallery' },
-    { label: 'About Us', to: '/about' },
-    { label: 'FAQs', to: '/faqs' },
-    { label: 'Contact Us', to: '/contact' },
-  ];
-
   return (
     <div className="home-two-theme min-h-screen bg-white text-[#08172E] pb-16 lg:pb-0">
-      {/* 1. DARK NAVY STICKY HEADER */}
-      <header className="sticky top-0 z-40 bg-[#081529]/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <Link to="/" className="inline-flex items-center gap-3 group">
-            <div className="w-10 h-10 rounded-xl bg-[#112444] border border-white/10 flex items-center justify-center shadow-inner shrink-0">
-              <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none" aria-hidden="true">
-                <path
-                  d="M16 5L6.5 26M16 5L25.5 26"
-                  stroke="#F36F21"
-                  strokeWidth="3.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M16 11.5V14.5M16 18V21M16 24.5V26.5"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-            <div className="leading-none">
-              <div className="text-[19px] font-extrabold tracking-tight text-white">
-                Amaravathi
-              </div>
-              <div className="text-[10px] font-bold tracking-[0.22em] text-[#F36F21] uppercase mt-1">
-                CAR TRAVELS
-              </div>
-            </div>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 text-[14px] font-semibold text-slate-300">
-            <Link to="/home" className="hover:text-white transition-colors">
-              Home 1
-            </Link>
-            <a href="#h2-routes" className="hover:text-white transition-colors">
-              Routes
-            </a>
-            <a href="#h2-vehicles" className="hover:text-white transition-colors">
-              Vehicles
-            </a>
-            <a href="#h2-about" className="hover:text-white transition-colors">
-              About
-            </a>
-            <a href="#h2-reviews" className="hover:text-white transition-colors">
-              Reviews
-            </a>
-            <a href="#h2-faq" className="hover:text-white transition-colors">
-              FAQs
-            </a>
-            <a href="#h2-contact" className="hover:text-white transition-colors">
-              Contact
-            </a>
-          </nav>
-
-          {/* Desktop Quick Actions */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={`tel:${BRAND.phoneRaw}`}
-              className="px-4 py-2 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white text-[13px] font-bold inline-flex items-center gap-2 transition-colors"
-            >
-              <Phone className="w-3.5 h-3.5 text-[#F36F21]" />
-              <span>{BRAND.phoneDisplay}</span>
-            </a>
-            <button
-              type="button"
-              onClick={scrollToBooking}
-              className="px-4 py-2 rounded-xl bg-[#F36F21] hover:bg-[#df6016] text-white text-[13px] font-bold cursor-pointer shadow-sm transition-colors"
-            >
-              Book Now
-            </button>
-          </div>
-
-          {/* Mobile Menu Trigger */}
-          <button
-            type="button"
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden p-2 -mr-1 rounded-xl text-white hover:bg-white/10 cursor-pointer transition-colors"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-[#081529] border-t border-white/10 px-4 py-5 space-y-5 max-h-[82vh] overflow-y-auto">
-            <div className="grid grid-cols-2 gap-2.5 text-sm font-semibold">
-              {[
-                { label: 'Book Ride', href: '#book-ride-form' },
-                { label: 'Popular Routes', href: '#h2-routes' },
-                { label: 'Our Vehicles', href: '#h2-vehicles' },
-                { label: 'About Us', href: '#h2-about' },
-                { label: 'Reviews', href: '#h2-reviews' },
-                { label: 'FAQs', href: '#h2-faq' },
-                { label: 'Contact Us', href: '#h2-contact' },
-              ].map((sec) => (
-                <a
-                  key={sec.href}
-                  href={sec.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3.5 py-2.5 rounded-xl bg-white/[0.06] text-white hover:bg-white/10"
-                >
-                  {sec.label}
-                </a>
-              ))}
-            </div>
-
-            <div className="border-t border-white/10 pt-4 space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#F36F21]">
-                All Website Pages
-              </div>
-              <div className="grid grid-cols-1 gap-1.5">
-                {drawerLinks.map((item) => (
-                  <Link
-                    key={item.to}
-                    to={item.to}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="py-2 px-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-white/10 hover:text-white flex items-center justify-between"
-                  >
-                    <span>{item.label}</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-400" />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </header>
+      <HomeTwoHeader variant="dark" onBookClick={scrollToBooking} />
 
       {/* 2. HERO + FLOATING BOOKING CARD */}
       <section className="relative bg-gradient-to-b from-[#081529] via-[#0B1C38] to-[#081529] text-white overflow-hidden">
@@ -1028,6 +891,64 @@ export const HomeTwoPage: React.FC = () => {
         </div>
       </section>
 
+      {/* 5B. TRIP GUIDE & VEHICLES / FARES EDITORIAL CONTENT */}
+      <section id="h2-trip-guide" className="bg-white py-12 sm:py-16 border-t border-slate-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+          <div className="space-y-4">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.15]">
+              About the Vijayawada to Hyderabad trip
+            </h2>
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+              Book a private cab from Vijayawada to Hyderabad (or Hyderabad to Vijayawada) with
+              doorstep pickup anywhere in Vijayawada – Benz Circle, Kanuru, Patamata, Governorpet,
+              Gannavaram, Mangalagiri and more – and drop at your address in Hyderabad (including
+              Kukatpally, KPHB, Miyapur, Ameerpet, LB Nagar and Shamshabad Airport).
+            </p>
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+              The journey is about 275 km on NH65 via Kodad and Suryapet and usually takes 5 to 6
+              hours with a short breakfast or tea stop. It is a smooth highway drive, so a sedan
+              works well for up to 4 people, while Ertiga or Innova Crysta is better for families
+              with luggage.
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+              One way or round trip
+            </h3>
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+              Choose one way if you only need a drop in Hyderabad or Vijayawada. For a round trip,
+              the car can wait while you finish work, visit Kanaka Durga temple or attend a
+              function, and bring you back safely.
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+              Booking
+            </h3>
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+              Send your pickup point, date and time on WhatsApp. We confirm the car and the final
+              fare before the trip.
+            </p>
+          </div>
+
+          <div className="space-y-3 pt-2 border-t border-slate-100">
+            <h2 className="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.2]">
+              Vehicles &amp; fares: Vijayawada to Hyderabad
+            </h2>
+            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+              Fares for this route are shared on request. Send an enquiry and we&rsquo;ll reply
+              with the best price.
+            </p>
+            <p className="text-[13px] sm:text-[14px] text-slate-500 leading-[1.6]">
+              Fares are indicative and exclude tolls, parking, interstate permit and driver night
+              charges unless stated. Final fare is confirmed before the trip.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* 6. DARK NAVY ABOUT US SECTION */}
       <section id="h2-about" className="bg-[#08172E] text-white py-16 sm:py-24 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -1325,168 +1246,9 @@ export const HomeTwoPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 10. DARK NAVY FOOTER */}
-      <footer className="bg-[#081529] text-white pt-12 pb-10 border-t border-white/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Brand Column */}
-          <div className="space-y-3">
-            <Link to="/" className="inline-flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#112444] border border-white/10 flex items-center justify-center shrink-0">
-                <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none" aria-hidden="true">
-                  <path
-                    d="M16 5L6.5 26M16 5L25.5 26"
-                    stroke="#F36F21"
-                    strokeWidth="3.2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M16 11.5V14.5M16 18V21M16 24.5V26.5"
-                    stroke="#FFFFFF"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </div>
-              <div className="leading-none">
-                <div className="text-[19px] font-extrabold tracking-tight text-white">
-                  Amaravathi
-                </div>
-                <div className="text-[10px] font-bold tracking-[0.22em] text-[#F36F21] uppercase mt-1">
-                  CAR TRAVELS
-                </div>
-              </div>
-            </Link>
-            <p className="text-[14px] text-slate-300 leading-relaxed pt-1">
-              Car Rentals &amp; Outstation Cabs from Vijayawada, Guntur &amp; Hyderabad
-            </p>
-          </div>
+      <HomeTwoFooter />
 
-          {/* Popular Routes Column */}
-          <div className="space-y-3.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
-              POPULAR ROUTES
-            </h3>
-            <ul className="space-y-2.5 text-[14px] text-slate-300">
-              {HOME_TWO_ROUTES.slice(0, 7).map((r) => (
-                <li key={r.slug}>
-                  <Link
-                    to={`/routes/${r.slug}`}
-                    className="hover:text-white transition-colors"
-                  >
-                    {r.from} to {r.to} cab
-                  </Link>
-                </li>
-              ))}
-              <li>
-                <Link
-                  to="/outstation-cabs"
-                  className="font-bold text-[#F36F21] hover:underline inline-flex items-center gap-1"
-                >
-                  <span>All routes</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Quick Links Column */}
-          <div className="space-y-3.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
-              QUICK LINKS
-            </h3>
-            <ul className="space-y-2.5 text-[14px] text-slate-300">
-              {[
-                { label: 'Home (Classic)', to: '/home' },
-                { label: 'Car Rentals in Vijayawada', to: '/local-rentals' },
-                { label: 'Outstation Cabs in Vijayawada', to: '/outstation-cabs' },
-                { label: 'Gallery', to: '/gallery' },
-                { label: 'Airport Taxi Vijayawada (VGA)', to: '/airport-cabs' },
-                { label: 'Car with Driver Vijayawada', to: '/fleet' },
-                { label: 'Innova Crysta for Rent', to: '/car-rental?car=innova-crysta' },
-                { label: 'Force Urbania & Mini Bus', to: '/bus-and-mini-bus' },
-                { label: 'Tariff & Fixed Rates', to: '/tariff' },
-                { label: 'Privacy Policy', to: '/privacy-policy' },
-              ].map((link) => (
-                <li key={link.label}>
-                  <Link to={link.to} className="hover:text-white transition-colors">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact Column */}
-          <div className="space-y-3.5">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
-              CONTACT
-            </h3>
-            <ul className="space-y-3 text-[14px] text-slate-300">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
-                <span>{BRAND.headOffice.address}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
-                <div className="space-y-0.5">
-                  <a href={`tel:${BRAND.phoneRaw}`} className="block hover:text-white">
-                    {BRAND.phoneDisplay}
-                  </a>
-                  <a href={`tel:${BRAND.phoneRaw}`} className="block hover:text-white">
-                    {BRAND.phoneDigitsZero}
-                  </a>
-                </div>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <WhatsAppIcon className="w-4 h-4 text-[#F36F21] shrink-0" />
-                <a
-                  href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to book a cab.`)}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:text-white"
-                >
-                  WhatsApp {BRAND.phoneDisplay}
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 mt-10 pt-6 border-t border-white/10 text-xs text-slate-400 flex flex-wrap items-center justify-between gap-3">
-          <span>© {new Date().getFullYear()} {BRAND.name}. All rights reserved.</span>
-          <span>Vijayawada • Amaravati • Guntur • Hyderabad</span>
-        </div>
-      </footer>
-
-      {/* 11. MOBILE STICKY BOTTOM BAR (CALL | WHATSAPP | BOOK NOW) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] grid grid-cols-3 h-16">
-        <a
-          href={`tel:${BRAND.phoneRaw}`}
-          className="flex flex-col items-center justify-center gap-1 text-[#08172E] hover:bg-slate-50 transition-colors"
-        >
-          <Phone className="w-5 h-5" />
-          <span className="text-[12px] font-bold">Call</span>
-        </a>
-
-        <a
-          href={buildWhatsAppUrl(`Hello ${BRAND.name}, I would like to book a cab.`)}
-          target="_blank"
-          rel="noreferrer"
-          className="flex flex-col items-center justify-center gap-1 text-[#22B14C] hover:bg-emerald-50/50 transition-colors border-l border-slate-100"
-        >
-          <WhatsAppIcon className="w-5 h-5" />
-          <span className="text-[12px] font-bold">WhatsApp</span>
-        </a>
-
-        <button
-          type="button"
-          onClick={scrollToBooking}
-          className="flex flex-col items-center justify-center gap-1 bg-[#F36F21] hover:bg-[#e16015] text-white cursor-pointer transition-colors"
-        >
-          <Calendar className="w-5 h-5" />
-          <span className="text-[12px] font-bold">Book Now</span>
-        </button>
-      </div>
+      <HomeTwoMobileBar onBookClick={scrollToBooking} />
     </div>
   );
 };

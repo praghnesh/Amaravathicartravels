@@ -105,8 +105,7 @@ const AppShell: React.FC = () => {
   const { pathname } = useLocation();
   const normalizedPath =
     pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
-  const isClassicLayout =
-    CLASSIC_PATHS.has(normalizedPath) || normalizedPath.startsWith('/routes/');
+  const isClassicLayout = CLASSIC_PATHS.has(normalizedPath);
   const isHomeTwo = !isClassicLayout;
 
   return (
