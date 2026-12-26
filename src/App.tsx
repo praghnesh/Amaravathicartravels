@@ -136,6 +136,10 @@ const AppShell: React.FC = () => {
               element={<VijayawadaCarTravelsPage />}
             />
             <Route
+              path="/vijayawada-taxi-services"
+              element={<VijayawadaCarServicesTaxiPage />}
+            />
+            <Route
               path="/vijayawada-car-services"
               element={<VijayawadaCarServicesTaxiPage />}
             />

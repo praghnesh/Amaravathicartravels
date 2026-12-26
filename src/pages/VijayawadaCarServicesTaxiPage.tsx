@@ -78,12 +78,11 @@ export const VijayawadaCarServicesTaxiPage: React.FC = () => {
   const [tariffTab, setTariffTab] = useState<TaxiTariffTab>('8h');
 
   usePageSeo({
-    title:
-      'Vijayawada Car Services & Vijayawada Car Taxi | 24/7 Local, Airport & Hourly Cabs — Amaravathi',
+    title: 'Vijayawada Taxi Services | 24/7 Local, Airport & Hourly Cabs — Amaravathi Car Travels',
     description:
-      'Vijayawada Car Services & Vijayawada Car Taxi — 15–25 min cab dispatch across Benz Circle, Kanuru, Patamata, One Town & Auto Nagar. Gannavaram Airport (VGA) taxis from ₹800, 4h–12h hourly car rentals & Railway Station pickups. Call +91 93935 91444.',
+      'Vijayawada Taxi Services — 15–25 min cab dispatch across Benz Circle, Kanuru, Patamata, One Town & Auto Nagar. Gannavaram Airport (VGA) taxis from ₹800, 4h–12h hourly rentals & Railway Station pickups. Call +91 93935 91444.',
     keywords:
-      'Vijayawada Car Services, Vijayawada Car Taxi, Vijayawada cab service, Gannavaram Airport taxi Vijayawada, Vijayawada local hourly cab rental, Railway station BZA taxi',
+      'Vijayawada Taxi Services, Vijayawada cab service, Gannavaram Airport taxi Vijayawada, Vijayawada local hourly cab rental, Railway station BZA taxi, Vijayawada taxi booking',
   });
 
   const openVijayawadaTaxiBooking = () => {
@@ -116,17 +115,17 @@ export const VijayawadaCarServicesTaxiPage: React.FC = () => {
           <div className="space-y-5 max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[14px] font-medium text-white/95">
               <Zap className="w-4 h-4 text-[#F36F21]" />
-              <span>24/7 Vijayawada Car Services &amp; Car Taxi</span>
+              <span>24/7 Vijayawada Taxi Services</span>
             </div>
 
             <h1 className="text-[36px] sm:text-[46px] lg:text-[52px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
-              Vijayawada Car Services &amp; Vijayawada Car Taxi
+              Vijayawada Taxi Services
             </h1>
 
             <p className="text-[18px] sm:text-[19px] text-slate-300 font-normal leading-[1.6] max-w-2xl">
               Fast 15–25 minute cab dispatch across every locality in Vijayawada. Book zero-surge
               local hourly taxis (4h to 12h), Gannavaram Airport (VGA) drops, Vijayawada Railway
-              Station (BZA) pickups, and corporate car services.
+              Station (BZA) pickups, and corporate taxi services.
             </p>
 
             {/* Vijayawada Taxi Instant Rates Strip */}
@@ -190,7 +189,7 @@ export const VijayawadaCarServicesTaxiPage: React.FC = () => {
               ONLY IN VIJAYAWADA
             </div>
             <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
-              Dedicated Vijayawada Car Services &amp; Taxi Categories
+              Dedicated Vijayawada Taxi Service Categories
             </h2>
             <p className="text-[16px] sm:text-[17px] text-slate-500 mt-1.5">
               Purpose-built city taxi services covering every neighborhood, industrial belt,
@@ -412,12 +411,12 @@ export const VijayawadaCarServicesTaxiPage: React.FC = () => {
               WHY VIJAYAWADA RIDERS SWITCH TO US
             </div>
             <h2 className="text-[34px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12] text-white">
-              Reliable Vijayawada Car Services Without Surge or Cancellations
+              Reliable Vijayawada Taxi Services Without Surge or Cancellations
             </h2>
             <p className="text-[18px] text-white/95 leading-[1.65]">
-              When you book <strong>Vijayawada Car Services &amp; Vijayawada Car Taxi</strong> with{' '}
-              {BRAND.name}, your ride is dispatched directly from our Benz Circle control room —
-              with confirmed tariff and chauffeur number sent upfront.
+              When you book <strong>Vijayawada Taxi Services</strong> with {BRAND.name}, your ride
+              is dispatched directly from our Benz Circle control room — with confirmed tariff and
+              chauffeur number sent upfront.
             </p>
             <ul className="space-y-2.5 text-[16px] text-slate-300">
               {[
@@ -464,23 +463,23 @@ export const VijayawadaCarServicesTaxiPage: React.FC = () => {
       {/* 9. VIJAYAWADA CAR SERVICES & TAXI FAQS */}
       <HomeTwoFaqSection
         id="vja-taxi-faq"
-        eyebrow="VIJAYAWADA CAR TAXI FAQ"
-        title="Frequently Asked Questions About Vijayawada Car Services & Taxi"
+        eyebrow="VIJAYAWADA TAXI SERVICES FAQ"
+        title="Frequently Asked Questions About Vijayawada Taxi Services"
         items={VIJAYAWADA_TAXI_FAQS}
       />
 
       {/* 10. BENZ CIRCLE DISPATCH CONTACT */}
       <HomeTwoContactSection
         id="vja-taxi-contact"
-        title="Contact Vijayawada Car Services & Taxi"
+        title="Contact Vijayawada Taxi Services"
         subtitle="Need an urgent cab in Vijayawada? Call or WhatsApp our Benz Circle desk 24/7"
-        whatsappInquiryMessage={`Hello ${BRAND.name}, I would like to book Vijayawada Car Services / Car Taxi.`}
+        whatsappInquiryMessage={`Hello ${BRAND.name}, I would like to book Vijayawada Taxi Services.`}
       />
 
       <HomeTwoFooter />
 
       <HomeTwoMobileBar
-        whatsappMessage={`Hello ${BRAND.name}, I need a Vijayawada Car Taxi pickup.`}
+        whatsappMessage={`Hello ${BRAND.name}, I need a Vijayawada Taxi pickup.`}
       />
     </div>
   );

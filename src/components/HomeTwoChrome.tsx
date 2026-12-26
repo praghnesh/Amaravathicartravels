@@ -60,7 +60,7 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
   const drawerLinks = [
     { label: 'Home (Main)', to: '/' },
     { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
-    { label: 'Vijayawada Car Services & Vijayawada Car Taxi', to: '/vijayawada-car-services' },
+    { label: 'Vijayawada Taxi Services', to: '/vijayawada-taxi-services' },
     { label: 'Home 1 (Classic)', to: '/home' },
     { label: 'Our Fleet', to: '/fleet' },
     { label: 'Tariff & Fixed Rates', to: '/tariff' },
@@ -111,12 +111,14 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
             Vijayawada Car Travels
           </Link>
           <Link
-            to="/vijayawada-car-services"
+            to="/vijayawada-taxi-services"
             className={navCls(
-              pathname === '/vijayawada-car-services' || pathname === '/vijayawada-car-taxi'
+              pathname === '/vijayawada-taxi-services' ||
+                pathname === '/vijayawada-car-services' ||
+                pathname === '/vijayawada-car-taxi'
             )}
           >
-            Vijayawada Car Services &amp; Taxi
+            Vijayawada Taxi Services
           </Link>
           <Link
             to="/outstation-cabs"
@@ -199,15 +201,17 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
               Vijayawada Car Travels
             </Link>
             <Link
-              to="/vijayawada-car-services"
+              to="/vijayawada-taxi-services"
               onClick={() => setMobileMenuOpen(false)}
               className={`col-span-2 px-3.5 py-2.5 rounded-xl border transition-colors ${
-                pathname === '/vijayawada-car-services' || pathname === '/vijayawada-car-taxi'
+                pathname === '/vijayawada-taxi-services' ||
+                pathname === '/vijayawada-car-services' ||
+                pathname === '/vijayawada-car-taxi'
                   ? 'bg-[#F36F21]/20 text-white border-[#F36F21]'
                   : 'bg-white/[0.08] text-white hover:bg-white/15 border-white/10'
               }`}
             >
-              Vijayawada Car Services &amp; Vijayawada Car Taxi
+              Vijayawada Taxi Services
             </Link>
             <Link
               to="/#h2-routes"
@@ -298,7 +302,7 @@ export const HomeTwoFooter: React.FC = () => {
           <ul className="space-y-2.5 text-[15px] text-slate-300">
             {[
               { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
-              { label: 'Vijayawada Car Services & Car Taxi', to: '/vijayawada-car-services' },
+              { label: 'Vijayawada Taxi Services', to: '/vijayawada-taxi-services' },
               { label: 'Home (Classic)', to: '/home' },
               { label: 'Car Rentals in Vijayawada', to: '/local-rentals' },
               { label: 'Outstation Cabs in Vijayawada', to: '/outstation-cabs' },

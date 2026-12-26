@@ -354,7 +354,7 @@ export const VIJAYAWADA_CAR_SERVICE_OFFERINGS: VijayawadaServiceOffering[] = [
     badge: 'Business & IT',
     title: 'Auto Nagar, Kondapalli IDA & Corporate Car Service',
     description:
-      'Dedicated GST-ready monthly car services and daily delegate transfers for Auto Nagar, Kondapalli Industrial Park, Enikepadu & Tadepalli offices.',
+      'Dedicated GST-ready monthly taxi services and daily delegate transfers for Auto Nagar, Kondapalli Industrial Park, Enikepadu & Tadepalli offices.',
     highlights: [
       'Executive Sedans & Innova Crysta Captain-seat cabs',
       'Uniformed English/Telugu-speaking chauffeurs',
@@ -437,7 +437,7 @@ export const VIJAYAWADA_TAXI_REVIEWS: VijayawadaReviewItem[] = [
     name: 'Sirisha Devi',
     area: 'Auto Nagar, Vijayawada',
     quote:
-      '"Used Amaravathi Car Services in Vijayawada for corporate client visits between Auto Nagar, MG Road and Kondapalli IDA. Zero surge fees and exact hourly billing."',
+      '"Used Amaravathi Vijayawada Taxi Services for corporate client visits between Auto Nagar, MG Road and Kondapalli IDA. Zero surge fees and exact hourly billing."',
   },
   {
     initial: 'P',
@@ -493,8 +493,8 @@ export const VIJAYAWADA_TAXI_FAQS: VijayawadaFaqItem[] = [
     a: 'Never. Unlike app aggregators, once our Benz Circle dispatch desk confirms your booking, the tariff stays fixed and a dedicated chauffeur is assigned with phone number 1 hour prior — even at 3 AM or 4 AM.',
   },
   {
-    q: 'Are corporate car services available for Auto Nagar, Kondapalli & Tadepalli offices?',
-    a: 'Yes, we provide daily corporate delegate cabs, hotel transfers (Novotel, Fortune Murali, Lemon Tree), and monthly chauffeur car services across Auto Nagar, Kondapalli IDA, Enikepadu, Tadepalli and Mangalagiri AIIMS.',
+    q: 'Are corporate taxi services available for Auto Nagar, Kondapalli & Tadepalli offices?',
+    a: 'Yes, we provide daily corporate delegate cabs, hotel transfers (Novotel, Fortune Murali, Lemon Tree), and monthly chauffeur taxi services across Auto Nagar, Kondapalli IDA, Enikepadu, Tadepalli and Mangalagiri AIIMS.',
   },
   {
     q: 'How are extra km or extra hours billed on Vijayawada local taxis?',
