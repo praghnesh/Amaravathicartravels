@@ -105,7 +105,7 @@ export const HomePage: React.FC = () => {
             Local Car &amp; Bus Rentals in Vijayawada – {BRAND.name}
           </h2>
 
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Make city travel and outstation trips easier with{' '}
             <strong className="font-bold text-neutral-950">
               {BRAND.name}&rsquo;s Car, Tempo &amp; Mini Bus Rentals in Vijayawada
@@ -113,7 +113,7 @@ export const HomePage: React.FC = () => {
             . Whether you are attending a wedding, organising a corporate event, catching an airport flight, travelling between Vijayawada / Guntur and Hyderabad, or planning a family outing, we arrange clean transport that keeps your journey smooth.
           </p>
 
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Our chauffeur-driven vehicles provide punctual travel between homes, hotels, Benz Circle, Kanuru, Patamata, Governorpet, Gannavaram Airport, offices, function venues, and sightseeing locations. With pickup points and timings agreed in advance, you can rely on one transparent schedule throughout your trip.
           </p>
         </div>
@@ -155,7 +155,7 @@ export const HomePage: React.FC = () => {
               <h3 className="font-display text-xl sm:text-2xl font-normal text-neutral-900">
                 {block.title}
               </h3>
-              <p className="text-[15px] leading-relaxed text-neutral-800">{block.body}</p>
+              <p className="text-[16px] leading-relaxed text-neutral-800">{block.body}</p>
             </div>
           ))}
         </div>
@@ -165,10 +165,10 @@ export const HomePage: React.FC = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Features of Our Rental Vehicles
           </h2>
-          <p className="text-[15px] text-neutral-800">
+          <p className="text-[16px] text-neutral-800">
             Depending on the vehicle selected, available features include:
           </p>
-          <ul className="list-disc pl-6 space-y-2 text-[15px] text-neutral-800">
+          <ul className="list-disc pl-6 space-y-2 text-[16px] text-neutral-800">
             <li>Air-conditioned passenger cabin with working climate vents</li>
             <li>Comfortable reclining or pushback seats</li>
             <li>Sanitized, clean interiors and upholstery</li>
@@ -178,7 +178,7 @@ export const HomePage: React.FC = () => {
             <li>Music &amp; public-address microphone systems in Tempo &amp; Coaches</li>
             <li>Mobile charging facilities and ambient cabin lighting</li>
           </ul>
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Share any additional baggage, boarding or seating requirements before booking so suitable vehicle arrangements can be arranged immediately.
           </p>
         </div>
@@ -209,7 +209,7 @@ export const HomePage: React.FC = () => {
           ].map((need) => (
             <div key={need.title} className="space-y-1.5">
               <h3 className="font-display text-xl font-normal text-neutral-900">{need.title}</h3>
-              <p className="text-[15px] leading-relaxed text-neutral-800">{need.body}</p>
+              <p className="text-[16px] leading-relaxed text-neutral-800">{need.body}</p>
             </div>
           ))}
 
@@ -217,7 +217,7 @@ export const HomePage: React.FC = () => {
             <h3 className="font-display text-xl font-normal text-neutral-900">
               Vijayawada Sightseeing
             </h3>
-            <p className="text-[15px] leading-relaxed text-neutral-800">
+            <p className="text-[16px] leading-relaxed text-neutral-800">
               Plan visits to popular attractions such as{' '}
               <strong className="font-bold">
                 Kanaka Durga Temple, Prakasam Barrage and Undavalli Caves
@@ -234,10 +234,10 @@ export const HomePage: React.FC = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Vehicle Options for Local &amp; Outstation Travel
           </h2>
-          <p className="text-[15px] text-neutral-800">
+          <p className="text-[16px] text-neutral-800">
             {BRAND.name} offers clean AC transport options for every group size:
           </p>
-          <ul className="list-disc pl-6 space-y-1.5 text-[15px] text-neutral-800">
+          <ul className="list-disc pl-6 space-y-1.5 text-[16px] text-neutral-800">
             <li>
               <strong>Sedans &amp; 6/7-Seater SUVs:</strong> Swift Dzire, Toyota Etios, Maruti Ertiga, Toyota Innova &amp; Innova Crysta (from ₹13/km).
             </li>
@@ -380,7 +380,7 @@ export const HomePage: React.FC = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Local Rental &amp; Outstation Packages in Vijayawada
           </h2>
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Choose a package based on duration and distance: our{' '}
             <strong className="font-bold">4 Hrs 40 Kms, 6 Hrs 60 Kms, 8 Hrs 80 Kms, 10 Hrs 100 Kms, and 12 Hours 120 Kms packages</strong>{' '}
             cover full-day local city travel, while fixed outstation corridors connect{' '}
@@ -388,10 +388,10 @@ export const HomePage: React.FC = () => {
             <strong className="font-bold">Sedan ₹5,000, SUV ₹6,000, Innova ₹8,000, and Crysta ₹8,500</strong> (one-way promotional drops starting from ₹4,999/-).
           </p>
 
-          <p className="text-[15px] font-medium text-neutral-900 pt-1">
+          <p className="text-[16px] font-medium text-neutral-900 pt-1">
             Before confirming your booking, we clarify:
           </p>
-          <ul className="list-disc pl-6 space-y-1.5 text-[15px] text-neutral-800">
+          <ul className="list-disc pl-6 space-y-1.5 text-[16px] text-neutral-800">
             <li>Included hours and kilometres in your chosen slab</li>
             <li>Exact pickup point and odometer distance tracking</li>
             <li>Additional hour and extra kilometre per-unit charges</li>
@@ -437,7 +437,7 @@ export const HomePage: React.FC = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Why Choose {BRAND.name}?
           </h2>
-          <ul className="list-disc pl-6 space-y-2 text-[15px] text-neutral-800 leading-relaxed">
+          <ul className="list-disc pl-6 space-y-2 text-[16px] text-neutral-800 leading-relaxed">
             <li>
               <strong>Vijayawada-Based Assistance:</strong> Coordinate transportation directly with our head office team at {BRAND.headOffice.address}.
             </li>
@@ -463,13 +463,13 @@ export const HomePage: React.FC = () => {
           <h2 className="font-display text-2xl sm:text-3xl font-normal text-neutral-900">
             Book Your Car, Tempo or Bus Rental in Vijayawada
           </h2>
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Choose <strong>{BRAND.name}</strong> for punctual city rides, outstation highways, airport pickups, and organised group events across Andhra Pradesh &amp; Telangana.
           </p>
-          <p className="text-[15px] leading-relaxed text-neutral-800">
+          <p className="text-[16px] leading-relaxed text-neutral-800">
             Share your travel date, passenger count, pickup location, and planned drops to receive an instant confirmed fare on <strong>{BRAND.phoneDisplay}</strong>.
           </p>
-          <p className="text-[15px] font-bold text-neutral-950">
+          <p className="text-[16px] font-bold text-neutral-950">
             {BRAND.name} &ndash; Comfortable &amp; Trusted Travel Across Vijayawada, Guntur &amp; Hyderabad.
           </p>
 

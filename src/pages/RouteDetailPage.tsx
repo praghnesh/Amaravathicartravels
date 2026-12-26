@@ -29,9 +29,9 @@ export const RouteDetailPage: React.FC = () => {
     POPULAR_ROUTE_SPECS.find((r) => r.slug === slug) || POPULAR_ROUTE_SPECS[0];
 
   usePageSeo({
-    title: `${route.shortFrom} to ${route.shortTo} Cab — Book One-Way & Round-Trip | ${BRAND.name}`,
+    title: `${route.shortFrom} to ${route.shortTo} Cabs — Book One-Way & Round-Trip | ${BRAND.name}`,
     description: `Book one-way and round-trip cabs from ${route.shortFrom} to ${route.shortTo} (~${route.distanceKm} km, ${route.shortDuration}) with doorstep pickup and transparent fares. Call ${BRAND.phoneDisplay}.`,
-    keywords: `${route.title}, ${route.shortFrom} to ${route.shortTo} cab, ${route.shortFrom} to ${route.shortTo} taxi, ${route.highway}, ${BRAND.name}`,
+    keywords: `${route.title}, ${route.shortFrom} to ${route.shortTo} cabs, ${route.shortFrom} to ${route.shortTo} cab, ${route.shortFrom} to ${route.shortTo} taxi, ${route.highway}, ${BRAND.name}`,
   });
 
   const openRouteBooking = () => {
@@ -71,9 +71,9 @@ export const RouteDetailPage: React.FC = () => {
       r.slug !== route.slug &&
       r.slug !== 'hourly-local-packages' &&
       r.slug !== 'airport-transfer-cabs'
-  ).slice(0, 6);
+  );
 
-  const passengerCars = FLEET.slice(0, 5);
+  const passengerCars = FLEET;
 
   return (
     <div className="home-two-theme min-h-screen bg-white text-[#08172E] pb-16 lg:pb-0">
@@ -88,7 +88,7 @@ export const RouteDetailPage: React.FC = () => {
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
           <nav
             aria-label="Breadcrumb"
-            className="text-[13px] text-slate-300 flex flex-wrap items-center gap-1.5 font-medium"
+            className="text-[14px] text-slate-300 flex flex-wrap items-center gap-1.5 font-medium"
           >
             <Link to="/" className="hover:text-white transition-colors">
               Home
@@ -104,10 +104,10 @@ export const RouteDetailPage: React.FC = () => {
           </nav>
 
           <div className="space-y-3 max-w-2xl">
-            <h1 className="text-[34px] sm:text-[46px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
-              {route.shortFrom} to {route.shortTo} Cab
+            <h1 className="text-[36px] sm:text-[48px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
+              {route.shortFrom} to {route.shortTo} Cabs
             </h1>
-            <p className="text-[16px] sm:text-[18px] text-slate-300 leading-[1.6]">
+            <p className="text-[17px] sm:text-[19px] text-slate-300 leading-[1.6]">
               Book one-way and round-trip cabs from {route.shortFrom} to {route.shortTo} with
               doorstep pickup and comfortable travel.
             </p>
@@ -116,20 +116,20 @@ export const RouteDetailPage: React.FC = () => {
           {/* 3 Dark Metric Cards */}
           <div className="grid grid-cols-3 gap-3 max-w-2xl">
             <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 sm:p-5">
-              <div className="text-xs text-slate-400 font-medium">Distance</div>
-              <div className="text-[18px] sm:text-[22px] font-extrabold text-white mt-1.5 leading-tight">
+              <div className="text-[13px] text-slate-400 font-medium">Distance</div>
+              <div className="text-[19px] sm:text-[23px] font-extrabold text-white mt-1.5 leading-tight">
                 ~{route.distanceKm} km
               </div>
             </div>
             <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 sm:p-5">
-              <div className="text-xs text-slate-400 font-medium">Travel time</div>
-              <div className="text-[18px] sm:text-[22px] font-extrabold text-white mt-1.5 leading-tight">
+              <div className="text-[13px] text-slate-400 font-medium">Travel time</div>
+              <div className="text-[19px] sm:text-[23px] font-extrabold text-white mt-1.5 leading-tight">
                 {route.shortDuration}
               </div>
             </div>
             <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-3.5 sm:p-5">
-              <div className="text-xs text-slate-400 font-medium">Fares from</div>
-              <div className="text-[18px] sm:text-[22px] font-extrabold text-[#F36F21] mt-1.5 leading-tight">
+              <div className="text-[13px] text-slate-400 font-medium">Fares from</div>
+              <div className="text-[19px] sm:text-[23px] font-extrabold text-[#F36F21] mt-1.5 leading-tight">
                 {formatINR(route.startingFare)}
               </div>
             </div>
@@ -140,7 +140,7 @@ export const RouteDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={openRouteBooking}
-              className="px-6 py-3.5 rounded-xl bg-[#F36F21] hover:bg-[#e16015] text-white font-bold text-[15px] inline-flex items-center gap-2 shadow-lg shadow-orange-600/20 cursor-pointer transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-[#F36F21] hover:bg-[#e16015] text-white font-bold text-[16px] inline-flex items-center gap-2 shadow-lg shadow-orange-600/20 cursor-pointer transition-colors"
             >
               <span>Book this route</span>
               <ArrowRight className="w-4 h-4" />
@@ -148,7 +148,7 @@ export const RouteDetailPage: React.FC = () => {
 
             <a
               href={`tel:${BRAND.phoneRaw}`}
-              className="px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white font-bold text-[15px] inline-flex items-center gap-2 transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white font-bold text-[16px] inline-flex items-center gap-2 transition-colors"
             >
               <Phone className="w-4 h-4" />
               <span>Call Now</span>
@@ -177,14 +177,14 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* About the Trip */}
           <div className="space-y-4">
-            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.15]">
+            <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.15]">
               About the {route.shortFrom} to {route.shortTo} trip
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               Book a private cab from {route.shortFrom} to {route.shortTo} with doorstep pickup
               anywhere in {pickupText} and more – and drop at your address in {route.shortTo}.
             </p>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               The journey is about {route.distanceKm} km via {route.highway} and usually takes
               around {route.shortDuration}, depending on traffic and road conditions. It is a
               smooth highway drive, so a sedan works well for up to 4 people, while Ertiga or
@@ -194,10 +194,10 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* One way or round trip */}
           <div className="space-y-2.5">
-            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+            <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.015em] text-[#08172E]">
               One way or round trip
             </h3>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               Choose one way if you only need a drop in {route.shortTo}. For a round trip, the car
               can wait while you finish work, visit local places or attend a function, and bring you
               back to {route.shortFrom}.
@@ -206,14 +206,14 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* Booking */}
           <div className="space-y-3">
-            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+            <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.015em] text-[#08172E]">
               Booking
             </h3>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               Send your pickup point, date and time on WhatsApp. We confirm the car and the final
               fare before the trip.
             </p>
-            <p className="text-[15px] sm:text-[16px] font-semibold text-[#08172E]">
+            <p className="text-[16px] sm:text-[17px] font-semibold text-[#08172E]">
               Call or WhatsApp:{' '}
               <a href={`tel:${BRAND.phoneRaw}`} className="text-[#D95B16] hover:underline">
                 {BRAND.phoneDigitsZero.slice(1)}
@@ -224,15 +224,15 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* Vehicles & fares */}
           <div className="space-y-4 pt-4 border-t border-slate-100">
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
               Vehicles &amp; fares: {route.shortFrom} to {route.shortTo}
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               {route.fixedRates
                 ? `Fixed corridor rates start at ${formatINR(route.startingFare)} (Sedan ₹${route.fixedRates.sedan.toLocaleString('en-IN')}, SUV ₹${route.fixedRates.suv.toLocaleString('en-IN')}, Innova ₹${route.fixedRates.innova.toLocaleString('en-IN')}, Crysta ₹${route.fixedRates.crysta.toLocaleString('en-IN')}). Send an enquiry and we'll confirm the best price.`
                 : "Fares for this route are shared on request. Send an enquiry and we'll reply with the best price."}
             </p>
-            <p className="text-[13px] sm:text-[14px] text-slate-500 leading-[1.6]">
+            <p className="text-[14px] sm:text-[15px] text-slate-500 leading-[1.6]">
               Fares are indicative and exclude tolls, parking, interstate permit and driver night
               charges unless stated. Final fare is confirmed before the trip.
             </p>
@@ -245,11 +245,11 @@ export const RouteDetailPage: React.FC = () => {
                   className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 flex flex-col justify-between gap-3"
                 >
                   <div>
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#D95B16]">
+                    <div className="text-[12px] font-extrabold uppercase tracking-wider text-[#D95B16]">
                       {car.seating} • AC
                     </div>
-                    <div className="text-base font-extrabold text-[#08172E] mt-0.5">{car.name}</div>
-                    <div className="text-xs text-slate-500 mt-1">
+                    <div className="text-[17px] font-extrabold text-[#08172E] mt-0.5">{car.name}</div>
+                    <div className="text-[13px] text-slate-500 mt-1">
                       ₹{car.outstationRatePerKm}/km • Min {car.minKmPerDay} km/day
                     </div>
                   </div>
@@ -265,9 +265,9 @@ export const RouteDetailPage: React.FC = () => {
                         notes: `${route.shortFrom} to ${route.shortTo} — ${car.name}`,
                       })
                     }
-                    className="w-full py-2.5 px-3 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                    className="w-full py-2.5 px-3 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-[13px] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
-                    <WhatsAppIcon className="w-3.5 h-3.5" />
+                    <WhatsAppIcon className="w-4 h-4" />
                     <span>Book {car.shortName}</span>
                   </button>
                 </div>
@@ -277,8 +277,8 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* Route FAQs */}
           <div className="space-y-4 pt-4 border-t border-slate-100">
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
-              {route.shortFrom} to {route.shortTo} cab — FAQs
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
+              {route.shortFrom} to {route.shortTo} Cabs — FAQs
             </h2>
 
             <div className="bg-white rounded-[20px] border border-slate-200 divide-y divide-slate-200 overflow-hidden shadow-2xs">
@@ -292,7 +292,7 @@ export const RouteDetailPage: React.FC = () => {
                       onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                       className="w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 cursor-pointer transition-colors"
                     >
-                      <span className="font-bold text-[15px] sm:text-[16px] text-[#08172E]">
+                      <span className="font-bold text-[16px] sm:text-[17px] text-[#08172E]">
                         {faq.q}
                       </span>
                       <ChevronDown
@@ -302,7 +302,7 @@ export const RouteDetailPage: React.FC = () => {
                       />
                     </button>
                     {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                      <div className="px-5 sm:px-6 pb-5 text-[15px] sm:text-[16px] text-slate-600 leading-relaxed">
                         {faq.a}
                       </div>
                     )}
@@ -314,7 +314,7 @@ export const RouteDetailPage: React.FC = () => {
 
           {/* Other popular routes */}
           <div className="space-y-5 pt-4 border-t border-slate-100">
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.18]">
               Other popular routes
             </h2>
 
@@ -339,10 +339,10 @@ export const RouteDetailPage: React.FC = () => {
                     />
                     {!other.isBannerPoster && (
                       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/15 to-transparent p-3.5 text-white">
-                        <div className="flex items-center gap-1.5 font-extrabold text-[15px] tracking-tight drop-shadow">
+                        <div className="flex items-center gap-1.5 font-extrabold text-[16px] tracking-tight drop-shadow">
                           <span>{other.shortFrom}</span>
                           <ArrowRight className="w-3.5 h-3.5 text-[#FBBF24]" />
-                          <span className="text-[#FDE047]">{other.shortTo}</span>
+                          <span className="text-[#FDE047]">{other.shortTo} Cabs</span>
                         </div>
                       </div>
                     )}
@@ -350,12 +350,12 @@ export const RouteDetailPage: React.FC = () => {
 
                   <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                     <div>
-                      <h3 className="text-[17px] font-extrabold text-[#08172E] flex flex-wrap items-center gap-1.5">
+                      <h3 className="text-[18px] font-extrabold text-[#08172E] flex flex-wrap items-center gap-1.5">
                         <span>{other.shortFrom}</span>
                         <ArrowRight className="w-3.5 h-3.5 text-[#F36F21]" />
-                        <span>{other.shortTo}</span>
+                        <span>{other.shortTo} Cabs</span>
                       </h3>
-                      <div className="flex items-center gap-3 text-xs text-slate-500 font-medium mt-1.5">
+                      <div className="flex items-center gap-3 text-[13px] text-slate-500 font-medium mt-1.5">
                         <span className="inline-flex items-center gap-1">
                           <RouteIcon className="w-3.5 h-3.5 text-slate-400" />
                           <span>~{other.distanceKm} km</span>
@@ -369,8 +369,8 @@ export const RouteDetailPage: React.FC = () => {
 
                     <div className="flex items-end justify-between pt-2 border-t border-slate-100">
                       <div>
-                        <div className="text-[11px] text-slate-500 font-medium">Starting from</div>
-                        <div className="text-[22px] font-extrabold text-[#08172E] leading-tight">
+                        <div className="text-[12px] text-slate-500 font-medium">Starting from</div>
+                        <div className="text-[24px] font-extrabold text-[#08172E] leading-tight">
                           {formatINR(other.startingFare)}
                         </div>
                       </div>
@@ -393,7 +393,6 @@ export const RouteDetailPage: React.FC = () => {
       <HomeTwoFooter />
 
       <HomeTwoMobileBar
-        onBookClick={openRouteBooking}
         whatsappMessage={`Hello ${BRAND.name}, I would like to book a cab from ${route.shortFrom} to ${route.shortTo}.`}
       />
     </div>

@@ -8,6 +8,8 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 const SEARCH_INDEX = [
   ...POPULAR_ROUTE_SPECS.map((r) => ({ label: r.title, to: `/routes/${r.slug}` })),
   { label: 'Home Two — Main Landing Page', to: '/' },
+  { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
+  { label: 'Vijayawada Car Services & Vijayawada Car Taxi', to: '/vijayawada-car-services' },
   { label: 'Home Classic (Original)', to: '/home' },
   { label: 'Our Full Fleet (Cars, Tempo, Urbania & Buses)', to: '/fleet' },
   { label: 'Tariff & Fixed Hyderabad Corridor Rates', to: '/tariff' },
@@ -79,6 +81,8 @@ export const Navbar: React.FC = () => {
 
   const navItems = [
     { label: 'Home', to: '/' },
+    { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
+    { label: 'Vijayawada Car Services & Taxi', to: '/vijayawada-car-services' },
     { label: 'Home 1', to: '/home' },
     { label: 'Local Rentals', to: '/local-rentals' },
     { label: 'Outstation Cabs', to: '/outstation-cabs' },
@@ -273,6 +277,22 @@ export const Navbar: React.FC = () => {
               className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
             >
               Home 1 (Classic)
+            </Link>
+
+            <Link
+              to="/vijayawada-car-travels"
+              onClick={closeMenu}
+              className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
+            >
+              Vijayawada Car Travels
+            </Link>
+
+            <Link
+              to="/vijayawada-car-services"
+              onClick={closeMenu}
+              className="text-xl sm:text-2xl font-medium hover:text-blue-200 transition-colors"
+            >
+              Vijayawada Car Services &amp; Vijayawada Car Taxi
             </Link>
 
             <Link

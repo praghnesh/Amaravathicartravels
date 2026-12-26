@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Calendar, MapPin, Menu, Phone, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowRight, MapPin, Menu, Phone, X } from 'lucide-react';
 import { BRAND, buildWhatsAppUrl } from '../config/brand';
 import { POPULAR_ROUTE_SPECS } from '../data/popularRoutesData';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { WhatsAppBubbleLogo, WhatsAppIcon } from './WhatsAppIcon';
 
 interface HomeTwoHeaderProps {
   variant?: 'dark' | 'light';
@@ -30,13 +30,13 @@ export const HomeTwoLogo: React.FC<{ darkText?: boolean }> = ({ darkText = false
     </div>
     <div className="leading-none">
       <div
-        className={`text-[19px] font-extrabold tracking-tight ${
+        className={`text-[20px] font-extrabold tracking-tight ${
           darkText ? 'text-[#08172E]' : 'text-white'
         }`}
       >
         Amaravathi
       </div>
-      <div className="text-[10px] font-bold tracking-[0.22em] text-[#D95B16] uppercase mt-1">
+      <div className="text-[11px] font-bold tracking-[0.22em] text-[#D95B16] uppercase mt-1">
         CAR TRAVELS
       </div>
     </div>
@@ -47,11 +47,20 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
   variant = 'dark',
   onBookClick,
 }) => {
+  const { pathname } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const isLight = variant === 'light';
+  const navCls = (active: boolean) =>
+    active
+      ? 'text-[#F36F21] transition-colors'
+      : isLight
+        ? 'hover:text-[#08172E] transition-colors'
+        : 'hover:text-white transition-colors';
 
   const drawerLinks = [
     { label: 'Home (Main)', to: '/' },
+    { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
+    { label: 'Vijayawada Car Services & Vijayawada Car Taxi', to: '/vijayawada-car-services' },
     { label: 'Home 1 (Classic)', to: '/home' },
     { label: 'Our Fleet', to: '/fleet' },
     { label: 'Tariff & Fixed Rates', to: '/tariff' },
@@ -83,76 +92,63 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
           : 'bg-[#081529]/95 border-white/10 text-white'
       }`}
     >
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         <HomeTwoLogo darkText={isLight} />
 
         {/* Desktop Navigation */}
         <nav
-          className={`hidden lg:flex items-center gap-6 text-[14px] font-semibold ${
+          className={`hidden lg:flex items-center gap-3 xl:gap-5 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap ${
             isLight ? 'text-slate-600' : 'text-slate-300'
           }`}
         >
-          <Link
-            to="/"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
-          >
+          <Link to="/" className={navCls(pathname === '/')}>
             Home
           </Link>
           <Link
-            to="/home"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
+            to="/vijayawada-car-travels"
+            className={navCls(pathname === '/vijayawada-car-travels')}
           >
-            Home 1
+            Vijayawada Car Travels
+          </Link>
+          <Link
+            to="/vijayawada-car-services"
+            className={navCls(
+              pathname === '/vijayawada-car-services' || pathname === '/vijayawada-car-taxi'
+            )}
+          >
+            Vijayawada Car Services &amp; Taxi
           </Link>
           <Link
             to="/outstation-cabs"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
+            className={navCls(pathname === '/outstation-cabs')}
           >
             Routes
           </Link>
-          <Link
-            to="/fleet"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
-          >
+          <Link to="/fleet" className={navCls(pathname === '/fleet')}>
             Vehicles
           </Link>
-          <Link
-            to="/about"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
-          >
-            About
-          </Link>
-          <Link
-            to="/faqs"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
-          >
-            FAQs
-          </Link>
-          <Link
-            to="/contact"
-            className={isLight ? 'hover:text-[#08172E] transition-colors' : 'hover:text-white transition-colors'}
-          >
+          <Link to="/contact" className={navCls(pathname === '/contact')}>
             Contact
           </Link>
         </nav>
 
         {/* Desktop Quick Actions */}
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0 whitespace-nowrap">
           <a
             href={`tel:${BRAND.phoneRaw}`}
-            className={`px-4 py-2 rounded-xl border text-[13px] font-bold inline-flex items-center gap-2 transition-colors ${
+            className={`px-3 xl:px-4 py-2 rounded-xl border text-[13px] xl:text-[14px] font-bold inline-flex items-center gap-2 whitespace-nowrap transition-colors ${
               isLight
                 ? 'bg-slate-50 hover:bg-slate-100 border-slate-200 text-[#08172E]'
                 : 'bg-white/[0.07] hover:bg-white/[0.13] border-white/15 text-white'
             }`}
           >
-            <Phone className="w-3.5 h-3.5 text-[#F36F21]" />
+            <Phone className="w-4 h-4 text-[#F36F21]" />
             <span>{BRAND.phoneDisplay}</span>
           </a>
           <button
             type="button"
             onClick={handleBookClick}
-            className="px-4 py-2 rounded-xl bg-[#F36F21] hover:bg-[#df6016] text-white text-[13px] font-bold cursor-pointer shadow-sm transition-colors"
+            className="px-3.5 xl:px-4 py-2 rounded-xl bg-[#F36F21] hover:bg-[#df6016] text-white text-[13px] xl:text-[14px] font-bold cursor-pointer shadow-sm whitespace-nowrap transition-colors"
           >
             Book Now
           </button>
@@ -191,6 +187,28 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
             >
               Book Ride
             </button>
+            <Link
+              to="/vijayawada-car-travels"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`col-span-2 px-3.5 py-2.5 rounded-xl border transition-colors ${
+                pathname === '/vijayawada-car-travels'
+                  ? 'bg-[#F36F21]/20 text-white border-[#F36F21]'
+                  : 'bg-white/[0.08] text-white hover:bg-white/15 border-white/10'
+              }`}
+            >
+              Vijayawada Car Travels
+            </Link>
+            <Link
+              to="/vijayawada-car-services"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`col-span-2 px-3.5 py-2.5 rounded-xl border transition-colors ${
+                pathname === '/vijayawada-car-services' || pathname === '/vijayawada-car-taxi'
+                  ? 'bg-[#F36F21]/20 text-white border-[#F36F21]'
+                  : 'bg-white/[0.08] text-white hover:bg-white/15 border-white/10'
+              }`}
+            >
+              Vijayawada Car Services &amp; Vijayawada Car Taxi
+            </Link>
             <Link
               to="/#h2-routes"
               onClick={() => setMobileMenuOpen(false)}
@@ -234,7 +252,7 @@ export const HomeTwoHeader: React.FC<HomeTwoHeaderProps> = ({
 export const HomeTwoFooter: React.FC = () => {
   const footerRoutes = POPULAR_ROUTE_SPECS.filter(
     (r) => r.slug !== 'hourly-local-packages' && r.slug !== 'airport-transfer-cabs'
-  ).slice(0, 7);
+  );
 
   return (
     <footer className="bg-[#081529] text-white pt-12 pb-10 border-t border-white/10">
@@ -242,21 +260,21 @@ export const HomeTwoFooter: React.FC = () => {
         {/* Brand Column */}
         <div className="space-y-3">
           <HomeTwoLogo />
-          <p className="text-[14px] text-slate-300 leading-relaxed pt-1">
+          <p className="text-[15px] text-slate-300 leading-relaxed pt-1">
             Car Rentals &amp; Outstation Cabs from Vijayawada, Guntur &amp; Hyderabad
           </p>
         </div>
 
         {/* Popular Routes Column */}
         <div className="space-y-3.5">
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
+          <h3 className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">
             POPULAR ROUTES
           </h3>
-          <ul className="space-y-2.5 text-[14px] text-slate-300">
+          <ul className="space-y-2.5 text-[15px] text-slate-300">
             {footerRoutes.map((r) => (
               <li key={r.slug}>
                 <Link to={`/routes/${r.slug}`} className="hover:text-white transition-colors">
-                  {r.shortFrom} to {r.shortTo} cab
+                  {r.shortFrom} to {r.shortTo} Cabs
                 </Link>
               </li>
             ))}
@@ -274,11 +292,13 @@ export const HomeTwoFooter: React.FC = () => {
 
         {/* Quick Links Column */}
         <div className="space-y-3.5">
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
+          <h3 className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">
             QUICK LINKS
           </h3>
-          <ul className="space-y-2.5 text-[14px] text-slate-300">
+          <ul className="space-y-2.5 text-[15px] text-slate-300">
             {[
+              { label: 'Vijayawada Car Travels', to: '/vijayawada-car-travels' },
+              { label: 'Vijayawada Car Services & Car Taxi', to: '/vijayawada-car-services' },
               { label: 'Home (Classic)', to: '/home' },
               { label: 'Car Rentals in Vijayawada', to: '/local-rentals' },
               { label: 'Outstation Cabs in Vijayawada', to: '/outstation-cabs' },
@@ -301,10 +321,10 @@ export const HomeTwoFooter: React.FC = () => {
 
         {/* Contact Column */}
         <div className="space-y-3.5">
-          <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-white">
+          <h3 className="text-[13px] font-extrabold uppercase tracking-[0.14em] text-white">
             CONTACT
           </h3>
-          <ul className="space-y-3 text-[14px] text-slate-300">
+          <ul className="space-y-3 text-[15px] text-slate-300">
             <li className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#F36F21] shrink-0 mt-1" />
               <span>{BRAND.headOffice.address}</span>
@@ -346,38 +366,38 @@ export const HomeTwoFooter: React.FC = () => {
 };
 
 export const HomeTwoMobileBar: React.FC<{
-  onBookClick: () => void;
   whatsappMessage?: string;
 }> = ({
-  onBookClick,
   whatsappMessage = `Hello ${BRAND.name}, I would like to book a cab.`,
 }) => (
-  <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-white border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] grid grid-cols-3 h-16">
+  <>
+    {/* Floating Green WhatsApp Button with Badge above Bottom Call Bar */}
+    <div className="fixed bottom-[58px] lg:bottom-[74px] right-3 lg:right-5 z-40">
+      <a
+        href={buildWhatsAppUrl(whatsappMessage)}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Chat on WhatsApp"
+        className="relative inline-flex items-center justify-center hover:scale-105 transition-transform drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
+      >
+        <WhatsAppBubbleLogo className="w-13 h-13 sm:w-14 sm:h-14" />
+        <span
+          aria-hidden="true"
+          className="absolute top-0 right-0 w-5 h-5 rounded-full bg-[#EA3323] text-white text-[11px] font-extrabold leading-none flex items-center justify-center shadow-sm"
+        >
+          1
+        </span>
+      </a>
+    </div>
+
+    {/* Sticky Bottom Green Direct Call Bar (09393591444) */}
     <a
       href={`tel:${BRAND.phoneRaw}`}
-      className="flex flex-col items-center justify-center gap-1 text-[#08172E] hover:bg-slate-50 transition-colors"
+      aria-label={`Call ${BRAND.phoneDigitsZero}`}
+      className="fixed bottom-0 inset-x-0 lg:inset-x-auto lg:bottom-4 lg:right-5 z-40 h-12 lg:min-w-[230px] lg:px-7 bg-[#008A00] hover:bg-[#007500] active:bg-[#006600] text-white font-bold text-[17px] tracking-wide flex items-center justify-center gap-2.5 shadow-[0_-2px_12px_rgba(0,0,0,0.18)] lg:shadow-xl lg:rounded-lg transition-colors"
     >
-      <Phone className="w-5 h-5" />
-      <span className="text-[12px] font-bold">Call</span>
+      <Phone className="w-5 h-5 fill-white text-white shrink-0" />
+      <span>{BRAND.phoneDigitsZero}</span>
     </a>
-
-    <a
-      href={buildWhatsAppUrl(whatsappMessage)}
-      target="_blank"
-      rel="noreferrer"
-      className="flex flex-col items-center justify-center gap-1 text-[#22B14C] hover:bg-emerald-50/50 transition-colors border-l border-slate-100"
-    >
-      <WhatsAppIcon className="w-5 h-5" />
-      <span className="text-[12px] font-bold">WhatsApp</span>
-    </a>
-
-    <button
-      type="button"
-      onClick={onBookClick}
-      className="flex flex-col items-center justify-center gap-1 bg-[#F36F21] hover:bg-[#e16015] text-white cursor-pointer transition-colors"
-    >
-      <Calendar className="w-5 h-5" />
-      <span className="text-[12px] font-bold">Book Now</span>
-    </button>
-  </div>
+  </>
 );

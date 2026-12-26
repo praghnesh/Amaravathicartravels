@@ -275,13 +275,45 @@ const VEHICLE_BADGE_MAP: Record<string, string> = {
   'luxury-bus-40': 'LUXURY BUS',
 };
 
+interface HomeTwoContentConfig {
+  seoTitle: string;
+  seoDescription: string;
+  badge: string;
+  h1: string;
+  subtitle: string;
+  guideTitle: string;
+  guideIntro1: string;
+  guideIntro2: string;
+  oneWayText: string;
+  faresHeading: string;
+}
+
+const HOME_TWO_CONTENT: HomeTwoContentConfig = {
+  seoTitle:
+    'Vijayawada to Hyderabad Cabs | Amaravathi Car Travels — Car Rentals & Outstation Cabs',
+  seoDescription:
+    'Vijayawada to Hyderabad Cabs — Comfortable, affordable cars, Force Urbania, Tempo Travellers & buses with experienced drivers from Vijayawada & Guntur. One way, round trip, local & tour packages. Call +91 93935 91444.',
+  badge: 'Benz Circle, Vijayawada',
+  h1: 'Vijayawada to Hyderabad Cabs',
+  subtitle:
+    'Comfortable, affordable cars with experienced drivers from Vijayawada. One way, round trip, local and tour packages.',
+  guideTitle: 'About the Vijayawada to Hyderabad trip',
+  guideIntro1:
+    'Book a private cab from Vijayawada to Hyderabad (or Hyderabad to Vijayawada) with doorstep pickup anywhere in Vijayawada – Benz Circle, Kanuru, Patamata, Governorpet, Gannavaram, Mangalagiri and more – and drop at your address in Hyderabad (including Kukatpally, KPHB, Miyapur, Ameerpet, LB Nagar and Shamshabad Airport).',
+  guideIntro2:
+    'The journey is about 275 km on NH65 via Kodad and Suryapet and usually takes 5 to 6 hours with a short breakfast or tea stop. It is a smooth highway drive, so a sedan works well for up to 4 people, while Ertiga or Innova Crysta is better for families with luggage.',
+  oneWayText:
+    'Choose one way if you only need a drop in Hyderabad or Vijayawada. For a round trip, the car can wait while you finish work, visit Kanaka Durga temple or attend a function, and bring you back safely.',
+  faresHeading: 'Vehicles & fares: Vijayawada to Hyderabad',
+};
+
 export const HomeTwoPage: React.FC = () => {
   const { openBooking } = useBookingModal();
+  const cfg = HOME_TWO_CONTENT;
 
   usePageSeo({
-    title: 'Vijayawada to Hyderabad Cabs | Amaravathi Car Travels — Car Rentals & Outstation Cabs',
-    description:
-      'Vijayawada to Hyderabad Cabs — Comfortable, affordable cars, Force Urbania, Tempo Travellers & buses with experienced drivers from Vijayawada & Guntur. One way, round trip, local & tour packages. Call +91 93935 91444.',
+    title: cfg.seoTitle,
+    description: cfg.seoDescription,
   });
 
   const [tripType, setTripType] = useState<'oneway' | 'roundtrip' | 'local'>('oneway');
@@ -377,25 +409,24 @@ export const HomeTwoPage: React.FC = () => {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-7 pb-12 sm:pt-12 sm:pb-16 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-start">
           {/* Left Hero Headline & CTAs */}
           <div className="lg:col-span-6 space-y-6 lg:pt-4">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[13px] font-medium text-white/95">
-              <MapPin className="w-3.5 h-3.5 text-[#F36F21]" />
-              <span>Benz Circle, Vijayawada</span>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.06] border border-white/15 text-[14px] font-medium text-white/95">
+              <MapPin className="w-4 h-4 text-[#F36F21]" />
+              <span>{cfg.badge}</span>
             </div>
 
-            <h1 className="text-[35px] sm:text-[46px] lg:text-[52px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
-              Vijayawada to Hyderabad Cabs
+            <h1 className="text-[38px] sm:text-[48px] lg:text-[56px] font-extrabold text-white leading-[1.08] tracking-[-0.025em]">
+              {cfg.h1}
             </h1>
 
-            <p className="text-[17px] sm:text-[18px] text-slate-300 font-normal leading-[1.6] max-w-xl">
-              Comfortable, affordable cars with experienced drivers from Vijayawada. One way, round
-              trip, local and tour packages.
+            <p className="text-[18px] sm:text-[19px] text-slate-300 font-normal leading-[1.6] max-w-xl">
+              {cfg.subtitle}
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
                 onClick={scrollToBooking}
-                className="px-6 py-3.5 rounded-xl bg-[#F36F21] hover:bg-[#e16015] text-white font-bold text-[15px] inline-flex items-center gap-2 shadow-lg shadow-orange-600/20 cursor-pointer transition-colors"
+                className="px-6 py-3.5 rounded-xl bg-[#F36F21] hover:bg-[#e16015] text-white font-bold text-[16px] inline-flex items-center gap-2 shadow-lg shadow-orange-600/20 cursor-pointer transition-colors"
               >
                 <span>Book Your Car</span>
                 <ArrowRight className="w-4 h-4" />
@@ -403,7 +434,7 @@ export const HomeTwoPage: React.FC = () => {
 
               <a
                 href={`tel:${BRAND.phoneRaw}`}
-                className="px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white font-bold text-[15px] inline-flex items-center gap-2 transition-colors"
+                className="px-6 py-3.5 rounded-xl bg-white/[0.07] hover:bg-white/[0.13] border border-white/15 text-white font-bold text-[16px] inline-flex items-center gap-2 transition-colors"
               >
                 <Phone className="w-4 h-4 text-white" />
                 <span>Call Now</span>
@@ -415,7 +446,7 @@ export const HomeTwoPage: React.FC = () => {
                 )}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-[#22B14C] hover:bg-[#1c9c41] text-white font-bold text-[15px] inline-flex items-center gap-2 shadow-md transition-colors"
+                className="px-6 py-3.5 rounded-xl bg-[#22B14C] hover:bg-[#1c9c41] text-white font-bold text-[16px] inline-flex items-center gap-2 shadow-md transition-colors"
               >
                 <WhatsAppIcon className="w-4 h-4" />
                 <span>WhatsApp</span>
@@ -429,10 +460,10 @@ export const HomeTwoPage: React.FC = () => {
               onSubmit={handleRideSubmit}
               className="bg-white rounded-[22px] p-5 sm:p-7 shadow-[0_24px_60px_rgba(0,0,0,0.42)] text-[#08172E]"
             >
-              <h2 className="text-[22px] sm:text-[24px] font-extrabold tracking-[-0.02em] text-[#08172E]">
+              <h2 className="text-[24px] sm:text-[26px] font-extrabold tracking-[-0.02em] text-[#08172E]">
                 Book your ride
               </h2>
-              <p className="text-[14px] text-slate-500 mt-1">
+              <p className="text-[15px] text-slate-500 mt-1">
                 Get availability and the final fare on WhatsApp.
               </p>
 
@@ -447,7 +478,7 @@ export const HomeTwoPage: React.FC = () => {
                     key={tab.id}
                     type="button"
                     onClick={() => setTripType(tab.id)}
-                    className={`py-2.5 px-2 rounded-lg text-[13px] sm:text-[14px] cursor-pointer transition-all ${
+                    className={`py-2.5 px-2 rounded-lg text-[14px] sm:text-[15px] cursor-pointer transition-all ${
                       tripType === tab.id
                         ? 'bg-white text-[#08172E] font-bold shadow-xs'
                         : 'text-slate-500 font-semibold hover:text-[#08172E]'
@@ -460,26 +491,26 @@ export const HomeTwoPage: React.FC = () => {
 
               <div className="mt-5 space-y-4">
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                  <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                     Pickup Location
                   </label>
                   <LocationInput
                     value={pickup}
                     onChange={setPickup}
                     placeholder="Vijayawada, Guntur, Benz Circle..."
-                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E] placeholder:text-slate-400"
+                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E] placeholder:text-slate-400"
                   />
                 </div>
 
                 {tripType === 'local' ? (
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Local Package
                     </label>
                     <select
                       value={localPackage}
                       onChange={(e) => setLocalPackage(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E]"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E]"
                     >
                       {LOCAL_PACKAGES.map((pack) => (
                         <option key={pack} value={pack}>
@@ -490,21 +521,21 @@ export const HomeTwoPage: React.FC = () => {
                   </div>
                 ) : (
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Drop Location
                     </label>
                     <LocationInput
                       value={drop}
                       onChange={setDrop}
                       placeholder="e.g. Hyderabad, Guntur, Tirupati"
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E] placeholder:text-slate-400"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E] placeholder:text-slate-400"
                     />
                   </div>
                 )}
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Journey Date
                     </label>
                     <input
@@ -512,31 +543,31 @@ export const HomeTwoPage: React.FC = () => {
                       value={date}
                       min={new Date().toISOString().split('T')[0]}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[14px] font-medium text-[#08172E]"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[15px] font-medium text-[#08172E]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Journey Time
                     </label>
                     <input
                       type="time"
                       value={time}
                       onChange={(e) => setTime(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[14px] font-medium text-[#08172E]"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[15px] font-medium text-[#08172E]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Passengers
                     </label>
                     <select
                       value={passengers}
                       onChange={(e) => setPassengers(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[14px] font-medium text-[#08172E]"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[15px] font-medium text-[#08172E]"
                     >
                       {['1', '2', '3', '4', '6', '7', '12', '16', '26', '40'].map((n) => (
                         <option key={n} value={n}>
@@ -546,13 +577,13 @@ export const HomeTwoPage: React.FC = () => {
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                    <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                       Preferred Vehicle
                     </label>
                     <select
                       value={vehicleId}
                       onChange={(e) => setVehicleId(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[14px] font-medium text-[#08172E]"
+                      className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3 py-3 text-[15px] font-medium text-[#08172E]"
                     >
                       <option value="any">Any suitable vehicle</option>
                       {FLEET.map((car) => (
@@ -565,7 +596,7 @@ export const HomeTwoPage: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                  <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                     Your Name
                   </label>
                   <input
@@ -573,12 +604,12 @@ export const HomeTwoPage: React.FC = () => {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Enter your name"
-                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E] placeholder:text-slate-400"
+                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E] placeholder:text-slate-400"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                  <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                     Mobile Number
                   </label>
                   <input
@@ -587,19 +618,19 @@ export const HomeTwoPage: React.FC = () => {
                     value={mobile}
                     onChange={(e) => setMobile(e.target.value)}
                     placeholder="10-digit mobile"
-                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E] placeholder:text-slate-400"
+                    className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E] placeholder:text-slate-400"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-5 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-[15px] inline-flex items-center justify-center gap-2.5 shadow-md cursor-pointer transition-colors"
+                  className="w-full py-3.5 px-5 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-[16px] inline-flex items-center justify-center gap-2.5 shadow-md cursor-pointer transition-colors"
                 >
                   <WhatsAppIcon className="w-5 h-5 shrink-0" />
                   <span>Send Booking Enquiry on WhatsApp</span>
                 </button>
 
-                <p className="text-center text-[12px] text-slate-500 leading-relaxed pt-0.5">
+                <p className="text-center text-[13px] text-slate-500 leading-relaxed pt-0.5">
                   Prefer to talk?{' '}
                   <a
                     href={`tel:${BRAND.phoneRaw}`}
@@ -623,17 +654,17 @@ export const HomeTwoPage: React.FC = () => {
               <div className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D95B16]">
                 OUTSTATION
               </div>
-              <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1">
+              <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1">
                 Popular Routes
               </h2>
-              <p className="text-[15px] sm:text-[16px] text-slate-500 mt-1.5">
+              <p className="text-[16px] sm:text-[17px] text-slate-500 mt-1.5">
                 Outstation cabs from Vijayawada &amp; Guntur to top destinations
               </p>
             </div>
 
             <Link
               to="/outstation-cabs"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-[#08172E] text-sm font-bold text-[#08172E] self-start sm:self-auto transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 hover:border-[#08172E] text-[15px] font-bold text-[#08172E] self-start sm:self-auto transition-colors"
             >
               <span>All routes</span>
               <ArrowRight className="w-4 h-4" />
@@ -663,12 +694,12 @@ export const HomeTwoPage: React.FC = () => {
                     <>
                       <div className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-slate-950/15 to-transparent" />
                       <div className="absolute inset-x-0 top-0 p-4 text-white">
-                        <div className="flex items-center gap-1.5 font-extrabold text-[17px] tracking-tight drop-shadow">
+                        <div className="flex items-center gap-1.5 font-extrabold text-[18px] tracking-tight drop-shadow">
                           <span>{route.from}</span>
                           <ArrowRight className="w-4 h-4 text-[#FBBF24]" />
-                          <span className="text-[#FDE047]">{route.to}</span>
+                          <span className="text-[#FDE047]">{route.to} Cabs</span>
                         </div>
-                        <div className="flex items-center gap-1 text-[11px] text-white/90 font-medium mt-0.5 drop-shadow">
+                        <div className="flex items-center gap-1 text-[12px] text-white/90 font-medium mt-0.5 drop-shadow">
                           <MapPin className="w-3 h-3 text-[#FBBF24] shrink-0" />
                           <span>{route.landmarkNote}</span>
                         </div>
@@ -679,19 +710,19 @@ export const HomeTwoPage: React.FC = () => {
 
                 <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                   <div>
-                    <h3 className="text-[19px] font-extrabold text-[#08172E] flex flex-wrap items-center gap-1.5 tracking-[-0.015em]">
+                    <h3 className="text-[20px] font-extrabold text-[#08172E] flex flex-wrap items-center gap-1.5 tracking-[-0.015em]">
                       <span>{route.from}</span>
                       <ArrowRight className="w-4 h-4 text-[#F36F21]" />
-                      <span>{route.to}</span>
+                      <span>{route.to} Cabs</span>
                     </h3>
 
-                    <div className="flex items-center gap-4 text-[13px] text-slate-500 font-medium mt-2">
+                    <div className="flex items-center gap-4 text-[14px] text-slate-500 font-medium mt-2">
                       <span className="inline-flex items-center gap-1.5">
-                        <RouteIcon className="w-3.5 h-3.5 text-slate-400" />
+                        <RouteIcon className="w-4 h-4 text-slate-400" />
                         <span>{route.distanceLabel}</span>
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-slate-400" />
+                        <Clock className="w-4 h-4 text-slate-400" />
                         <span>{route.durationLabel}</span>
                       </span>
                     </div>
@@ -699,8 +730,8 @@ export const HomeTwoPage: React.FC = () => {
 
                   <div className="flex items-end justify-between pt-2 border-t border-slate-100">
                     <div>
-                      <div className="text-xs text-slate-500 font-medium">Starting from</div>
-                      <div className="text-[26px] font-extrabold text-[#08172E] leading-tight tracking-tight">
+                      <div className="text-[13px] text-slate-500 font-medium">Starting from</div>
+                      <div className="text-[28px] font-extrabold text-[#08172E] leading-tight tracking-tight">
                         {formatINR(route.startingFare)}
                       </div>
                     </div>
@@ -725,17 +756,17 @@ export const HomeTwoPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
-              <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight">
+              <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight">
                 Our Vehicles
               </h2>
-              <p className="text-[15px] sm:text-[16px] text-slate-500 mt-1.5">
+              <p className="text-[16px] sm:text-[17px] text-slate-500 mt-1.5">
                 Choose the right car for your group and luggage
               </p>
             </div>
 
             <Link
               to="/fleet"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#08172E] text-sm font-bold text-[#08172E] self-start sm:self-auto transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-[#08172E] text-[15px] font-bold text-[#08172E] self-start sm:self-auto transition-colors"
             >
               <span>All vehicles</span>
               <ArrowRight className="w-4 h-4" />
@@ -786,19 +817,19 @@ export const HomeTwoPage: React.FC = () => {
                         alt={car.name}
                         className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-300"
                       />
-                      <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white text-[#08172E] text-[11px] font-extrabold uppercase tracking-wide shadow-sm">
+                      <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white text-[#08172E] text-[12px] font-extrabold uppercase tracking-wide shadow-sm">
                         {badgeText}
                       </span>
                     </Link>
 
                     <div className="p-5 sm:p-6 space-y-3.5">
                       <Link to={detailLink} className="block">
-                        <h3 className="text-[20px] font-extrabold text-[#08172E] hover:text-[#F36F21] transition-colors tracking-[-0.015em]">
+                        <h3 className="text-[21px] font-extrabold text-[#08172E] hover:text-[#F36F21] transition-colors tracking-[-0.015em]">
                           {car.name}
                         </h3>
                       </Link>
 
-                      <div className="grid grid-cols-2 gap-y-2.5 gap-x-3 text-[13px] text-slate-600 font-medium">
+                      <div className="grid grid-cols-2 gap-y-2.5 gap-x-3 text-[14px] text-slate-600 font-medium">
                         <span className="inline-flex items-center gap-1.5">
                           <Users className="w-4 h-4 text-slate-400 shrink-0" />
                           <span>{car.seating}</span>
@@ -817,11 +848,11 @@ export const HomeTwoPage: React.FC = () => {
 
                   <div className="px-5 sm:px-6 pb-5 sm:pb-6 space-y-4">
                     <div className="border-t border-slate-100 pt-4">
-                      <div className="text-[28px] font-extrabold text-[#08172E] leading-none tracking-tight">
+                      <div className="text-[30px] font-extrabold text-[#08172E] leading-none tracking-tight">
                         ₹{car.outstationRatePerKm}
                       </div>
-                      <div className="text-xs text-slate-500 mt-1">per km</div>
-                      <div className="text-xs text-slate-500 mt-1">
+                      <div className="text-[13px] text-slate-500 mt-1">per km</div>
+                      <div className="text-[13px] text-slate-500 mt-1">
                         Min {car.minKmPerDay} km/day · Driver allowance ₹{car.driverBatta}/day
                       </div>
                     </div>
@@ -830,7 +861,7 @@ export const HomeTwoPage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openBooking({ vehicleId: car.id })}
-                        className="flex-1 py-3 px-4 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-sm inline-flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
+                        className="flex-1 py-3 px-4 rounded-xl bg-[#22B14C] hover:bg-[#1a9c40] text-white font-bold text-[15px] inline-flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs"
                       >
                         <WhatsAppIcon className="w-4 h-4" />
                         <span>Book</span>
@@ -881,10 +912,10 @@ export const HomeTwoPage: React.FC = () => {
                 <div className="w-12 h-12 rounded-xl bg-[#08172E] text-[#F36F21] flex items-center justify-center">
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-[20px] font-extrabold text-[#08172E] tracking-[-0.015em]">
+                <h3 className="text-[21px] font-extrabold text-[#08172E] tracking-[-0.015em]">
                   {item.title}
                 </h3>
-                <p className="text-[15px] text-slate-500 leading-[1.6]">{item.body}</p>
+                <p className="text-[16px] text-slate-500 leading-[1.6]">{item.body}</p>
               </div>
             );
           })}
@@ -895,53 +926,45 @@ export const HomeTwoPage: React.FC = () => {
       <section id="h2-trip-guide" className="bg-white py-12 sm:py-16 border-t border-slate-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="space-y-4">
-            <h2 className="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.15]">
-              About the Vijayawada to Hyderabad trip
+            <h2 className="text-[30px] sm:text-[36px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.15]">
+              {cfg.guideTitle}
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
-              Book a private cab from Vijayawada to Hyderabad (or Hyderabad to Vijayawada) with
-              doorstep pickup anywhere in Vijayawada – Benz Circle, Kanuru, Patamata, Governorpet,
-              Gannavaram, Mangalagiri and more – and drop at your address in Hyderabad (including
-              Kukatpally, KPHB, Miyapur, Ameerpet, LB Nagar and Shamshabad Airport).
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
+              {cfg.guideIntro1}
             </p>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
-              The journey is about 275 km on NH65 via Kodad and Suryapet and usually takes 5 to 6
-              hours with a short breakfast or tea stop. It is a smooth highway drive, so a sedan
-              works well for up to 4 people, while Ertiga or Innova Crysta is better for families
-              with luggage.
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
+              {cfg.guideIntro2}
             </p>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+            <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.015em] text-[#08172E]">
               One way or round trip
             </h3>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
-              Choose one way if you only need a drop in Hyderabad or Vijayawada. For a round trip,
-              the car can wait while you finish work, visit Kanaka Durga temple or attend a
-              function, and bring you back safely.
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
+              {cfg.oneWayText}
             </p>
           </div>
 
           <div className="space-y-2.5">
-            <h3 className="text-[20px] sm:text-[22px] font-extrabold tracking-[-0.015em] text-[#08172E]">
+            <h3 className="text-[21px] sm:text-[23px] font-extrabold tracking-[-0.015em] text-[#08172E]">
               Booking
             </h3>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               Send your pickup point, date and time on WhatsApp. We confirm the car and the final
               fare before the trip.
             </p>
           </div>
 
           <div className="space-y-3 pt-2 border-t border-slate-100">
-            <h2 className="text-[24px] sm:text-[30px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.2]">
-              Vehicles &amp; fares: Vijayawada to Hyderabad
+            <h2 className="text-[26px] sm:text-[32px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-[1.2]">
+              {cfg.faresHeading}
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-slate-600 leading-[1.7]">
+            <p className="text-[16px] sm:text-[17px] text-slate-600 leading-[1.7]">
               Fares for this route are shared on request. Send an enquiry and we&rsquo;ll reply
               with the best price.
             </p>
-            <p className="text-[13px] sm:text-[14px] text-slate-500 leading-[1.6]">
+            <p className="text-[14px] sm:text-[15px] text-slate-500 leading-[1.6]">
               Fares are indicative and exclude tolls, parking, interstate permit and driver night
               charges unless stated. Final fare is confirmed before the trip.
             </p>
@@ -956,14 +979,14 @@ export const HomeTwoPage: React.FC = () => {
             <div className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F36F21]">
               ABOUT US
             </div>
-            <h2 className="text-[32px] sm:text-[42px] font-extrabold tracking-[-0.025em] leading-[1.12] text-white">
+            <h2 className="text-[34px] sm:text-[44px] font-extrabold tracking-[-0.025em] leading-[1.12] text-white">
               About Amaravathi Car Travels
             </h2>
-            <p className="text-[18px] text-white/95 font-medium leading-[1.6]">
+            <p className="text-[19px] text-white/95 font-medium leading-[1.6]">
               Amaravathi Car Travels is a car rental and outstation cab service based in Benz Circle,
               Vijayawada.
             </p>
-            <p className="text-[15px] sm:text-[16px] text-slate-300 leading-[1.65]">
+            <p className="text-[16px] sm:text-[17px] text-slate-300 leading-[1.65]">
               Amaravathi Car Travels is an owner-operated car, Force Urbania, Tempo Traveller and
               luxury bus service based in Vijayawada. We provide cars with experienced drivers for
               outstation trips, one-way drops to Hyderabad &amp; Guntur, round trips, airport
@@ -973,7 +996,7 @@ export const HomeTwoPage: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/about"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-sm transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-white font-bold text-[15px] transition-colors"
               >
                 <span>More about us</span>
                 <ArrowRight className="w-4 h-4" />
@@ -995,7 +1018,7 @@ export const HomeTwoPage: React.FC = () => {
                 <div className="text-3xl sm:text-4xl font-extrabold text-[#F36F21] tracking-tight">
                   {stat.value}
                 </div>
-                <div className="text-xs sm:text-sm font-medium text-slate-300">{stat.label}</div>
+                <div className="text-[14px] font-medium text-slate-300">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -1009,7 +1032,7 @@ export const HomeTwoPage: React.FC = () => {
             <div className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D95B16]">
               REVIEWS
             </div>
-            <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
+            <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
               What Our Customers Say
             </h2>
           </div>
@@ -1029,14 +1052,14 @@ export const HomeTwoPage: React.FC = () => {
                       />
                     ))}
                   </div>
-                  <p className="text-[15px] text-slate-600 leading-[1.6]">{review.quote}</p>
+                  <p className="text-[16px] text-slate-600 leading-[1.6]">{review.quote}</p>
                 </div>
 
                 <div className="flex items-center gap-3 pt-1">
-                  <div className="w-10 h-10 rounded-full bg-[#E8EEFA] text-[#08172E] font-extrabold text-sm flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#E8EEFA] text-[#08172E] font-extrabold text-[15px] flex items-center justify-center shrink-0">
                     {review.initial}
                   </div>
-                  <div className="font-bold text-sm text-[#08172E]">{review.name}</div>
+                  <div className="font-bold text-[15px] text-[#08172E]">{review.name}</div>
                 </div>
               </div>
             ))}
@@ -1051,7 +1074,7 @@ export const HomeTwoPage: React.FC = () => {
             <div className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D95B16]">
               FAQ
             </div>
-            <h2 className="text-[30px] sm:text-[38px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
+            <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
               Frequently Asked Questions
             </h2>
           </div>
@@ -1067,7 +1090,7 @@ export const HomeTwoPage: React.FC = () => {
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
                     className="w-full px-5 sm:px-6 py-4.5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/70 cursor-pointer transition-colors"
                   >
-                    <span className="font-bold text-[15px] sm:text-[16px] text-[#08172E]">
+                    <span className="font-bold text-[16px] sm:text-[17px] text-[#08172E]">
                       {item.q}
                     </span>
                     <ChevronDown
@@ -1077,7 +1100,7 @@ export const HomeTwoPage: React.FC = () => {
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 sm:px-6 pb-5 text-sm sm:text-[15px] text-slate-600 leading-relaxed">
+                    <div className="px-5 sm:px-6 pb-5 text-[15px] sm:text-[16px] text-slate-600 leading-relaxed">
                       {item.a}
                     </div>
                   )}
@@ -1095,10 +1118,10 @@ export const HomeTwoPage: React.FC = () => {
             <div className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#D95B16]">
               GET IN TOUCH
             </div>
-            <h2 className="text-[32px] sm:text-[40px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
+            <h2 className="text-[34px] sm:text-[42px] font-extrabold tracking-[-0.025em] text-[#08172E] leading-tight mt-1.5">
               Contact Us
             </h2>
-            <p className="text-[16px] text-slate-500 mt-1.5">
+            <p className="text-[17px] text-slate-500 mt-1.5">
               Call, WhatsApp or send us a message
             </p>
           </div>
@@ -1113,13 +1136,13 @@ export const HomeTwoPage: React.FC = () => {
                   <Phone className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
+                  <div className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
                     CALL
                   </div>
-                  <div className="text-lg font-extrabold text-[#08172E] mt-0.5">
+                  <div className="text-[19px] font-extrabold text-[#08172E] mt-0.5">
                     {BRAND.phoneDisplay}
                   </div>
-                  <div className="text-sm text-slate-500">{BRAND.phoneDigitsZero}</div>
+                  <div className="text-[15px] text-slate-500">{BRAND.phoneDigitsZero}</div>
                 </div>
               </a>
 
@@ -1135,10 +1158,10 @@ export const HomeTwoPage: React.FC = () => {
                   <WhatsAppIcon className="w-6 h-6" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
+                  <div className="text-[12px] font-extrabold uppercase tracking-[0.12em] text-slate-400">
                     WHATSAPP
                   </div>
-                  <div className="text-lg font-extrabold text-[#08172E] mt-0.5">
+                  <div className="text-[19px] font-extrabold text-[#08172E] mt-0.5">
                     {BRAND.phoneDisplay}
                   </div>
                 </div>
@@ -1147,15 +1170,15 @@ export const HomeTwoPage: React.FC = () => {
               <div className="rounded-[20px] border border-slate-200 bg-white p-5 flex items-start gap-3.5 shadow-2xs">
                 <MapPin className="w-5 h-5 text-[#D95B16] shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="font-bold text-[15px] text-[#08172E]">{BRAND.name}</div>
-                  <div className="text-[14px] text-slate-600 leading-relaxed">
+                  <div className="font-bold text-[16px] text-[#08172E]">{BRAND.name}</div>
+                  <div className="text-[15px] text-slate-600 leading-relaxed">
                     {BRAND.headOffice.address}
                   </div>
                   <a
                     href="https://maps.google.com/?q=Benz+Circle+Vijayawada+520010"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block text-sm font-bold text-[#D95B16] hover:underline pt-0.5"
+                    className="inline-block text-[15px] font-bold text-[#D95B16] hover:underline pt-0.5"
                   >
                     Get directions
                   </a>
@@ -1178,28 +1201,28 @@ export const HomeTwoPage: React.FC = () => {
               className="lg:col-span-6 rounded-[22px] border border-slate-200 bg-white p-6 sm:p-8 shadow-xs space-y-4"
             >
               <div>
-                <h3 className="text-[22px] font-extrabold text-[#08172E] tracking-tight">
+                <h3 className="text-[24px] font-extrabold text-[#08172E] tracking-tight">
                   Send us a message
                 </h3>
-                <p className="text-sm text-slate-500 mt-1">
+                <p className="text-[15px] text-slate-500 mt-1">
                   For bookings, the WhatsApp form is the fastest way to reach us.
                 </p>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                   NAME
                 </label>
                 <input
                   type="text"
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E]"
+                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                   MOBILE
                 </label>
                 <input
@@ -1207,37 +1230,37 @@ export const HomeTwoPage: React.FC = () => {
                   required
                   value={contactPhone}
                   onChange={(e) => setContactPhone(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E]"
+                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                   EMAIL (OPTIONAL)
                 </label>
                 <input
                   type="email"
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E]"
+                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E]"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
+                <label className="block text-[12px] font-bold uppercase tracking-[0.06em] text-[#475569] mb-1.5">
                   MESSAGE
                 </label>
                 <textarea
                   rows={4}
                   value={contactMsg}
                   onChange={(e) => setContactMsg(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[15px] font-medium text-[#08172E]"
+                  className="w-full rounded-xl border border-slate-200 bg-white focus:border-[#F36F21] focus:outline-none px-3.5 py-3 text-[16px] font-medium text-[#08172E]"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 px-5 rounded-xl bg-[#08172E] hover:bg-[#0f2549] text-white font-bold text-[15px] inline-flex items-center justify-center cursor-pointer transition-colors"
+                className="w-full py-3.5 px-5 rounded-xl bg-[#08172E] hover:bg-[#0f2549] text-white font-bold text-[16px] inline-flex items-center justify-center cursor-pointer transition-colors"
               >
                 <span>Send Message</span>
               </button>
@@ -1248,7 +1271,7 @@ export const HomeTwoPage: React.FC = () => {
 
       <HomeTwoFooter />
 
-      <HomeTwoMobileBar onBookClick={scrollToBooking} />
+      <HomeTwoMobileBar />
     </div>
   );
 };

@@ -23,6 +23,9 @@ import destTirupatiImg from './images/dest-tirupati.jpg';
 import destSrisailamImg from './images/dest-srisailam.jpg';
 import destVizagImg from './images/dest-vizag.jpg';
 import destAmaravatiImg from './images/dest-amaravati.jpg';
+import destVijayawadaDurgaImg from './images/dest-vijayawada-durga.jpg';
+import destVijayawadaWeddingImg from './images/dest-vijayawada-wedding.jpg';
+import destVijayawadaAirportImg from './images/dest-vijayawada-airport.jpg';
 import promoVjaHyd4999Img from './images/promo-vja-hyd-4999.jpg';
 import promoGntHyd4999Img from './images/promo-gnt-hyd-4999.jpg';
 import promoHydGnt4999Img from './images/promo-hyd-gnt-4999.jpg';
@@ -76,6 +79,9 @@ export const MEDIA = {
   destSrisailam: destSrisailamImg,
   destVizag: destVizagImg,
   destAmaravati: destAmaravatiImg,
+  destVijayawadaDurga: destVijayawadaDurgaImg,
+  destVijayawadaWedding: destVijayawadaWeddingImg,
+  destVijayawadaAirport: destVijayawadaAirportImg,
   aboutAllBuses: aboutAllBusesImg,
   aboutTempo16: aboutTempo16Img,
   promoVjaHyd4999: promoVjaHyd4999Img,

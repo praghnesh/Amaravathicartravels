@@ -7,6 +7,17 @@ import { QuickBookingModal } from './components/QuickBookingModal';
 import { BookingModalProvider } from './context/BookingModalContext';
 import { HomeTwoPage } from './pages/HomeTwoPage';
 
+const VijayawadaCarTravelsPage = lazy(() =>
+  import('./pages/VijayawadaCarTravelsPage').then((m) => ({
+    default: m.VijayawadaCarTravelsPage,
+  }))
+);
+const VijayawadaCarServicesTaxiPage = lazy(() =>
+  import('./pages/VijayawadaCarServicesTaxiPage').then((m) => ({
+    default: m.VijayawadaCarServicesTaxiPage,
+  }))
+);
+
 const HomePage = lazy(() =>
   import('./pages/HomePage').then((m) => ({ default: m.HomePage }))
 );
@@ -109,7 +120,10 @@ const AppShell: React.FC = () => {
   const isHomeTwo = !isClassicLayout;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans">
+    <div
+      className={`min-h-screen flex flex-col bg-white text-slate-900 font-sans ${!isHomeTwo ? 'pb-16 lg:pb-0' : ''
+        }`}
+    >
       {!isHomeTwo && <Navbar />}
       <main className="flex-1">
         <Suspense fallback={<PageLoader />}>
@@ -117,6 +131,18 @@ const AppShell: React.FC = () => {
             <Route path="/" element={<HomeTwoPage />} />
             <Route path="/home-two" element={<HomeTwoPage />} />
             <Route path="/home2" element={<HomeTwoPage />} />
+            <Route
+              path="/vijayawada-car-travels"
+              element={<VijayawadaCarTravelsPage />}
+            />
+            <Route
+              path="/vijayawada-car-services"
+              element={<VijayawadaCarServicesTaxiPage />}
+            />
+            <Route
+              path="/vijayawada-car-taxi"
+              element={<VijayawadaCarServicesTaxiPage />}
+            />
             <Route path="/home" element={<HomePage />} />
             <Route path="/home-one" element={<HomePage />} />
             <Route path="/local-rentals" element={<LocalRentalsPage />} />
